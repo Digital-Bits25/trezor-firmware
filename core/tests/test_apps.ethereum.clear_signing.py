@@ -22,8 +22,10 @@ if not utils.BITCOIN_ONLY:
     from apps.ethereum.clear_signing import (
         ABIValue,
         AddressNameFormatter,
+        AmountFormatter,
         Array,
         Atomic,
+        BindingContext,
         CalldataFormatter,
         ClearSigningFailed,
         ContainerPath,
@@ -1661,6 +1663,70 @@ class TestEthereumClearSigning(unittest.TestCase):
         with self.assertRaises(InvalidFormatDefinition):
             FieldDefinition.from_proto(info)
 
+    def test_from_proto_calldata_params(self):
+        spender = b"\x55" * 20
+        info = EthereumERC7730FieldInfo(
+            path=EthereumERC7730Path(path=[1]),
+            label="Wrapped call",
+            formatter=FT.FORMATTER_CALLDATA,
+            const_callee=self.CALLEE,
+            selector_path=EthereumERC7730Path(path=[2]),
+            const_amount=(10**18).to_bytes(9, "big"),
+            spender_path=EthereumERC7730Path(container_path=ContainerPath.From),
+            chain_id_path=EthereumERC7730Path(path=[3]),
+        )
+        fmt = FieldDefinition.from_proto(info).get_formatter()
+        self.assertIsInstance(fmt, CalldataFormatter)
+        self.assertIsNone(fmt.callee.path)
+        self.assertEqual(fmt.callee.const, self.CALLEE)
+        self.assertEqual(fmt.selector.path, (2,))
+        self.assertIsNone(fmt.selector.const)
+        self.assertIsNone(fmt.amount.path)
+        self.assertEqual(fmt.amount.const, 10**18)
+        self.assertEqual(fmt.spender.path, ContainerPath.From)
+        self.assertIsNone(fmt.spender.const)
+        self.assertEqual(fmt.chain_id.path, (3,))
+
+        info = EthereumERC7730FieldInfo(
+            path=EthereumERC7730Path(path=[1]),
+            label="Wrapped call",
+            formatter=FT.FORMATTER_CALLDATA,
+            callee_path=EthereumERC7730Path(path=[0]),
+            amount_path=EthereumERC7730Path(container_path=ContainerPath.Value),
+            const_spender=spender,
+        )
+        fmt = FieldDefinition.from_proto(info).get_formatter()
+        self.assertEqual(fmt.callee.path, (0,))
+        self.assertEqual(fmt.amount.path, ContainerPath.Value)
+        self.assertIsNone(fmt.amount.const)
+        self.assertEqual(fmt.spender.const, spender)
+
+    def test_from_proto_calldata_params_rejected(self):
+        path = EthereumERC7730Path(path=[0])
+        bad = [
+            # `<param>Path` and `<param>` are mutually exclusive
+            {"callee_path": path, "const_callee": self.CALLEE},
+            {"selector_path": path, "selector": self.TRANSFER_SIG},
+            {"amount_path": path, "const_amount": b"\x01"},
+            {"spender_path": path, "const_spender": self.RECIPIENT},
+            {"chain_id_path": path, "const_chain_id": 137},
+            # constants of the wrong size
+            {"const_callee": self.CALLEE[:19]},
+            {"const_spender": self.RECIPIENT + b"\x00"},
+            {"const_amount": b"\x01" * 33},
+        ]
+        for params in bad:
+            if "callee_path" not in params and "const_callee" not in params:
+                params["callee_path"] = path
+            info = EthereumERC7730FieldInfo(
+                path=EthereumERC7730Path(path=[1]),
+                label="Wrapped call",
+                formatter=FT.FORMATTER_CALLDATA,
+                **params,
+            )
+            with self.assertRaises(InvalidFormatDefinition):
+                FieldDefinition.from_proto(info)
+
     def test_calldata_nested_transfer(self):
         # End to end: the embedded blob is an ERC-20 transfer, resolved against
         # the built-in TRANSFER format - offline, no definition requests. The
@@ -1927,6 +1993,263 @@ class TestEthereumClearSigning(unittest.TestCase):
         self.assertTrue(fv.is_unknown_token())
         self.assertIsNone(fv.token_address)
 
+    # --- `calldata` params: the embedded call's container values ---
+
+    INNER_SIG = b"\x12\x34\x56\x78"
+    SPENDER = bytes.fromhex("5555555555555555555555555555555555555555")
+    POLYGON = 137  # a built-in network
+    UNKNOWN_CHAIN_ID = 7777777777  # no built-in network
+
+    def _expand_params(
+        self,
+        formatter,
+        formats,
+        blob=b"",
+        amount=0,
+        spender=b"\x00" * 20,
+        selector=b"\x00" * 4,
+        chain_id=1,
+    ):
+        """Like `_expand`, with the outer call
+        `wrapper(address callee, uint256 amount, address spender,
+        bytes4 selector, uint256 chainId, bytes data)` - so the `calldata`
+        params have parameters (0,)..(4,) to point at - and the built-in
+        display formats replaced by `formats`."""
+        display_format = DisplayFormat(
+            binding_context=None,
+            func_sig=b"\x00\x00\x00\x00",
+            intent="Test",
+            parameter_definitions=[
+                Atomic(parse_address),
+                Atomic(parse_uint256),
+                Atomic(parse_address),
+                Atomic(parse_bytes4),
+                Atomic(parse_uint256),
+                DynamicLeaf(parse_bytes),
+            ],
+            field_definitions=[FieldDefinition((5,), "Wrapped call", formatter)],
+        )
+        calldata = (
+            b"\x00" * 12
+            + self.CALLEE
+            + to_bytes(amount)
+            + b"\x00" * 12
+            + spender
+            + selector
+            + b"\x00" * 28
+            + to_bytes(chain_id)
+            + to_bytes(6 * 32)  # pointer to `data`
+            + to_bytes(len(blob))
+            + blob
+            + b"\x00" * (-len(blob) % 32)
+        )
+        original = clear_signing_definitions.all_display_formats
+        clear_signing_definitions.all_display_formats = lambda: iter(formats)
+        try:
+            _, fields = await_result(
+                display_format.parse_calldata(
+                    memoryview(calldata), self._msg(), self._defs()
+                )
+            )
+        finally:
+            clear_signing_definitions.all_display_formats = original
+        return fields
+
+    def _container_format(self):
+        """An args-only inner format displaying its call's container values."""
+        return DisplayFormat(
+            binding_context=None,
+            func_sig=self.INNER_SIG,
+            intent="Inner",
+            parameter_definitions=[],
+            field_definitions=[
+                FieldDefinition(ContainerPath.To, "To", RawFormatter),
+                FieldDefinition(ContainerPath.From, "From", AddressNameFormatter()),
+                FieldDefinition(ContainerPath.Value, "Value", AmountFormatter),
+                FieldDefinition(ContainerPath.ChainId, "Chain", RawFormatter),
+            ],
+        )
+
+    def _assert_container_rows(self, fields):
+        self.assertEqual(len(fields), 6)
+        self.assertEqual(_row(fields[0]), ("(Subcall) Provider", self.CALLEE_STR))
+        self.assertEqual(_row(fields[1]), ("(Subcall) Intent", "Inner"))
+        self.assertEqual(_row(fields[2]), ("(Subcall) To", self.CALLEE.hex()))
+        label, formatted = _row(fields[3])
+        self.assertEqual(label, "(Subcall) From")
+        self.assertEqual(formatted.lower(), "0x" + self.SPENDER.hex())
+        self.assertEqual(_row(fields[4]), ("(Subcall) Value", "1 FAKE"))
+        self.assertEqual(_row(fields[5]), ("(Subcall) Chain", "1"))
+
+    def test_calldata_params_from_paths(self):
+        # callee, amount, spender and selector walked from the outer call set
+        # the inner `@.to`, `@.value`, `@.from`; the chain defaults to the
+        # outer one (and gets no row of its own).
+        fmt = CalldataFormatter(
+            callee=PathOrConst((0,)),
+            amount=PathOrConst((1,)),
+            spender=PathOrConst((2,)),
+            selector=PathOrConst((3,)),
+        )
+        fields = self._expand_params(
+            fmt,
+            [self._container_format()],
+            amount=10**18,
+            spender=self.SPENDER,
+            selector=self.INNER_SIG,
+        )
+        self._assert_container_rows(fields)
+
+    def test_calldata_params_constant(self):
+        # the same from constants; the outer call's values are ignored
+        fmt = CalldataFormatter(
+            callee=PathOrConst(const=self.CALLEE),
+            amount=PathOrConst(const=10**18),
+            spender=PathOrConst(const=self.SPENDER),
+            selector=PathOrConst(const=self.INNER_SIG),
+            chain_id=PathOrConst(const=1),
+        )
+        fields = self._expand_params(
+            fmt, [self._container_format()], amount=5, selector=b"\xff" * 4
+        )
+        self._assert_container_rows(fields)
+
+    def test_calldata_params_amount_from_outer_value(self):
+        # `amountPath: @.value` forwards the transaction's value
+        fmt = CalldataFormatter(
+            callee=PathOrConst((0,)),
+            amount=PathOrConst(ContainerPath.Value),
+            spender=PathOrConst(const=self.SPENDER),
+            selector=PathOrConst(const=self.INNER_SIG),
+        )
+        display_format = self._outer_format(fmt)
+        original = clear_signing_definitions.all_display_formats
+        clear_signing_definitions.all_display_formats = lambda: iter(
+            [self._container_format()]
+        )
+        try:
+            _, fields = await_result(
+                display_format.parse_calldata(
+                    memoryview(self._outer_calldata(b"")),
+                    self._msg(value=(10**18).to_bytes(8, "big")),
+                    self._defs(),
+                )
+            )
+        finally:
+            clear_signing_definitions.all_display_formats = original
+        self._assert_container_rows(fields)
+
+    def _token_on_chain_format(self, chain_id):
+        """An args-only inner format bound to CALLEE on `chain_id`, showing
+        its `@.chainId` and a tokenless amount."""
+        return DisplayFormat(
+            binding_context=BindingContext([(chain_id, self.CALLEE)]),
+            func_sig=self.INNER_SIG,
+            intent="Inner",
+            parameter_definitions=[Atomic(parse_uint256)],
+            field_definitions=[
+                FieldDefinition(ContainerPath.ChainId, "Chain", RawFormatter),
+                FieldDefinition((0,), "Amount", TokenAmountFormatter()),
+            ],
+        )
+
+    def test_calldata_other_chain(self):
+        # The inner display format is looked up on the subcall's chain, its
+        # fields formatted with that chain's definitions; a row names the
+        # chain, and unknown tokens are tagged with it.
+        fmt = CalldataFormatter(
+            callee=PathOrConst((0,)),
+            selector=PathOrConst(const=self.INNER_SIG),
+            chain_id=PathOrConst((4,)),
+        )
+        fields = self._expand_params(
+            fmt,
+            [self._token_on_chain_format(self.POLYGON)],
+            blob=to_bytes(995),
+            chain_id=self.POLYGON,
+        )
+
+        self.assertEqual(len(fields), 5)
+        self.assertEqual(_row(fields[0]), ("(Subcall) Provider", self.CALLEE_STR))
+        self.assertEqual(_row(fields[1]), ("(Subcall) Intent", "Inner"))
+        self.assertEqual(_row(fields[2]), ("(Subcall) Network", "Polygon"))
+        self.assertEqual(_row(fields[3]), ("(Subcall) Chain", str(self.POLYGON)))
+        label, fv = fields[4]
+        formatted = fv.formatted_value
+        self.assertEqual(label, "(Subcall) Amount")
+        self.assertEqual(formatted, "995 Wei UNKN")
+        self.assertTrue(fv.is_unknown_token())
+        self.assertEqual(fv.other_chain, "Polygon")
+        self.assertIsNone(fv.token_address)
+
+        # the format bound to Polygon does not match the same call on chain 1
+        blob = to_bytes(995)
+        fields = self._expand_params(
+            fmt, [self._token_on_chain_format(self.POLYGON)], blob=blob, chain_id=1
+        )
+        self._assert_raw_fallback(fields, blob)
+
+    def test_calldata_other_chain_raw_fallback(self):
+        # no inner format on an unknown chain: the chain ID is shown between
+        # the callee and the raw blob
+        blob = b"\xde\xad\xbe\xef"
+        fmt = CalldataFormatter(
+            callee=PathOrConst((0,)), chain_id=PathOrConst(const=self.UNKNOWN_CHAIN_ID)
+        )
+        fields = self._expand_params(fmt, [], blob=blob)
+
+        self.assertEqual(len(fields), 3)
+        self.assertEqual(_row(fields[0]), ("Subcall to", self.CALLEE_STR))
+        self.assertEqual(
+            _row(fields[1]), ("(Subcall) Chain ID", str(self.UNKNOWN_CHAIN_ID))
+        )
+        self.assertEqual(_row(fields[2]), ("Wrapped call", blob.hex()))
+
+    def test_calldata_invalid_params_rejected(self):
+        msg, defs = self._msg(), self._defs()
+        fmt = CalldataFormatter(
+            callee=PathOrConst((1,)),
+            amount=PathOrConst((2,)),
+            spender=PathOrConst((3,)),
+            selector=PathOrConst((4,)),
+            chain_id=PathOrConst((5,)),
+        )
+        fd = FieldDefinition((0,), "Wrapped call", fmt)
+        valid = {
+            (0,): b"",
+            (1,): self.CALLEE,
+            (2,): 0,
+            (3,): self.SPENDER,
+            (4,): self.INNER_SIG,
+            (5,): 1,
+            ContainerPath.ChainId: 1,
+        }
+        cases = [
+            # amount: a uint
+            {(2,): -1},
+            {(2,): b"\x01"},
+            # spender: an address
+            {(3,): self.SPENDER[:2]},
+            {(3,): 5},
+            # selector: 4 bytes
+            {(4,): self.INNER_SIG[:2]},
+            {(4,): 0x12345678},
+            # chain ID: a uint64 > 0
+            {(5,): 0},
+            {(5,): 1 << 64},
+            # a single blob takes single params, not arrays
+            {(2,): [0]},
+        ]
+        for case in cases:
+            values = dict(valid)
+            values.update(case)
+            with self.assertRaises(InvalidFormatDefinition):
+                await_result(
+                    _expand_calldata_field(
+                        fd, fmt, lambda path: values[path], msg, defs, False
+                    )
+                )
+
     # --- arrays of subcalls (`bytes[] data`, e.g. a multicall) ---
 
     @staticmethod
@@ -2027,6 +2350,59 @@ class TestEthereumClearSigning(unittest.TestCase):
             ("(Subcall #1) Wrapped call", bad_blob.hex()),
         )
         self.assertEqual(_row(fields[2]), ("(Subcall #2) Provider", self.CALLEE_STR))
+
+    def test_calldata_array_parallel_params(self):
+        # Params resolve per subcall from arrays parallel to the subcall
+        # array, or are shared by all subcalls.
+        inner_format = DisplayFormat(
+            binding_context=None,
+            func_sig=self.INNER_SIG,
+            intent="Inner",
+            parameter_definitions=[],
+            field_definitions=[
+                FieldDefinition(ContainerPath.Value, "Value", AmountFormatter)
+            ],
+        )
+        fmt = CalldataFormatter(
+            callee=PathOrConst((1,)),
+            amount=PathOrConst((2,)),
+            selector=PathOrConst(const=self.INNER_SIG),
+        )
+        fd = FieldDefinition((0,), "Wrapped call", fmt)
+        values = {
+            (0,): [b"", b""],
+            (1,): self.CALLEE,
+            (2,): [10**18, 2 * 10**18],
+            ContainerPath.ChainId: 1,
+        }
+
+        original = clear_signing_definitions.all_display_formats
+        clear_signing_definitions.all_display_formats = lambda: iter([inner_format])
+        try:
+            fields = await_result(
+                _expand_calldata_field(
+                    fd, fmt, lambda path: values[path], self._msg(), self._defs(), False
+                )
+            )
+            self.assertEqual(len(fields), 6)
+            self.assertEqual(_row(fields[2]), ("(Subcall #1) Value", "1 FAKE"))
+            self.assertEqual(_row(fields[5]), ("(Subcall #2) Value", "2 FAKE"))
+
+            # a param array must match the subcall array's length
+            values[(2,)] = [10**18]
+            with self.assertRaises(InvalidFormatDefinition):
+                await_result(
+                    _expand_calldata_field(
+                        fd,
+                        fmt,
+                        lambda path: values[path],
+                        self._msg(),
+                        self._defs(),
+                        False,
+                    )
+                )
+        finally:
+            clear_signing_definitions.all_display_formats = original
 
     def test_calldata_array_empty(self):
         # An empty subcall array legitimately contributes no rows.
