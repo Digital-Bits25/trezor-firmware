@@ -707,6 +707,35 @@ class DurationFormatter(FieldFormatter):
         raise InvalidFormatDefinition
 
 
+class ChainIdFormatter(FieldFormatter):
+    async def format(
+        self,
+        value: AnyValue,
+        msg: MsgInSignTx,
+        defs: Definitions,
+        path_walker: PathWalker,
+    ) -> FormattedValue:
+        from .networks import UNKNOWN_NETWORK
+
+        if value is None:
+            return FormattedValue(None)
+        # only (u)int values; rejects bytes slices, bools, 0, > uint64
+        chain_id = _validate_chain_id(value)
+        if chain_id == _validate_chain_id(path_walker(ContainerPath.ChainId)):
+            network = defs.network
+        else:
+            network = (
+                await _definitions_for_another_chain(
+                    chain_id=chain_id,
+                    token_address=None,
+                    supports_definition_request=msg.supports_definition_request,
+                )
+            ).network
+        if network is UNKNOWN_NETWORK:
+            return FormattedValue(str(chain_id))
+        return FormattedValue(network.name)
+
+
 class CalldataFormatter(RawFormatter):
     """ERC-7730 `calldata` format: the field's value is the embedded calldata
     of a nested call, rendered with the display format of the called contract
@@ -1187,6 +1216,8 @@ class FieldDefinition:
             formatter = DateFormatter
         elif fmt_type == FT.FORMATTER_DURATION:
             formatter = DurationFormatter
+        elif fmt_type == FT.FORMATTER_CHAIN_ID:
+            formatter = ChainIdFormatter
         elif fmt_type == FT.FORMATTER_CALLDATA:
             callee = param(info.callee_path, info.const_callee, _ADDRESS_BYTES)
             if callee is None:
