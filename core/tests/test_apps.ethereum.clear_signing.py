@@ -36,6 +36,7 @@ if not utils.BITCOIN_ONLY:
         InvalidFormatDefinition,
         MustMatchViolation,
         OutOfBounds,
+        PathOrConst,
         RawFormatter,
         TokenAmountFormatter,
         Tuple,
@@ -1135,7 +1136,7 @@ class TestEthereumClearSigning(unittest.TestCase):
             def get_token(self, address):
                 return make_eth_token(symbol="TST", decimals=6, address=address)
 
-        fmt = TokenAmountFormatter(const_token_address=token_addr)
+        fmt = TokenAmountFormatter(token=PathOrConst(const=token_addr))
         fv = await_result(
             _format_field_value(fmt, [1_000_000, 2_000_000], None, _Defs(), None)
         )
@@ -1399,8 +1400,27 @@ class TestEthereumClearSigning(unittest.TestCase):
         )
         fmt = FieldDefinition.from_proto(info).get_formatter()
         self.assertIsInstance(fmt, TokenAmountFormatter)
-        self.assertEqual(fmt.const_token_address, token_addr)
-        self.assertIsNone(fmt.token_path)
+        self.assertEqual(fmt.token.const, token_addr)
+        self.assertIsNone(fmt.token.path)
+
+        # `tokenPath` and `token` are mutually exclusive
+        info.token_path = EthereumERC7730Path(path=[1])
+        with self.assertRaises(InvalidFormatDefinition):
+            FieldDefinition.from_proto(info)
+
+    def test_path_or_const(self):
+        # exactly one of the two is set
+        with self.assertRaises(InvalidFormatDefinition):
+            PathOrConst()
+        with self.assertRaises(InvalidFormatDefinition):
+            PathOrConst((0,), b"\x01")
+
+        # a constant never walks
+        self.assertEqual(PathOrConst(const=5).resolve(None), 5)
+        self.assertEqual(PathOrConst((0,)).resolve({(0,): 7}.get), 7)
+        # a path resolving to nothing does not fall back to a default
+        with self.assertRaises(InvalidFormatDefinition):
+            PathOrConst((0,)).resolve({}.get)
 
     def test_token_amount_constant_token_format(self):
         # The token is resolved from `defs` by the constant address, without
@@ -1413,7 +1433,7 @@ class TestEthereumClearSigning(unittest.TestCase):
             def get_token(self, address):
                 return make_eth_token(symbol="stETH", decimals=18, address=address)
 
-        fmt = TokenAmountFormatter(const_token_address=token_addr)
+        fmt = TokenAmountFormatter(token=PathOrConst(const=token_addr))
         fv = await_result(fmt.format(2 * 10**18, None, _Defs(), None))
         formatted = fv.formatted_value
         self.assertEqual(fv.token_address, token_addr)
@@ -1421,7 +1441,7 @@ class TestEthereumClearSigning(unittest.TestCase):
         self.assertIn("stETH", formatted)
         self.assertIn("2", formatted)
 
-    # --- tokenAmount without a token (neither token_path nor const_token_address) ---
+    # --- tokenAmount without a token (neither tokenPath nor token) ---
 
     ZERO_ADDRESS = b"\x00" * 20
     NATIVE_SENTINEL = b"\xee" * 20
@@ -1445,8 +1465,7 @@ class TestEthereumClearSigning(unittest.TestCase):
         )
         fmt = FieldDefinition.from_proto(info).get_formatter()
         self.assertIsInstance(fmt, TokenAmountFormatter)
-        self.assertIsNone(fmt.token_path)
-        self.assertIsNone(fmt.const_token_address)
+        self.assertIsNone(fmt.token)
 
     def test_token_amount_without_token_is_unknown(self):
         # Rendered as the raw integer with the unknown-token ticker, and no
@@ -1501,7 +1520,7 @@ class TestEthereumClearSigning(unittest.TestCase):
         # An explicit `token: 0x000...` listed in nativeCurrencyAddress is a
         # legitimate way to denote the native currency.
         fmt = TokenAmountFormatter(
-            const_token_address=self.ZERO_ADDRESS,
+            token=PathOrConst(const=self.ZERO_ADDRESS),
             native_currency_address=[self.ZERO_ADDRESS, self.NATIVE_SENTINEL],
         )
         fv = await_result(fmt.format(2 * 10**18, None, self._eth_defs(), None))
@@ -2400,7 +2419,7 @@ class TestABIValueFromProto(unittest.TestCase):
                 FieldDefinition(
                     (0, 3, 7),
                     "Amount to Send",
-                    TokenAmountFormatter(token_path=(0, 3, 0)),
+                    TokenAmountFormatter(token=PathOrConst((0, 3, 0))),
                 ),
                 FieldDefinition((0, 3, 6), "Beneficiary", AddressNameFormatter),
             ],
