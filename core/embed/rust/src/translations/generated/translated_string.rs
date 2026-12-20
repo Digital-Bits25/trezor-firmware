@@ -1526,6 +1526,7 @@ pub enum TranslatedString {
     bitcoin__title_key_template = 1339,  // "Key @{0}"
     bitcoin__title_register_policy = 1340,  // "Register policy"
     bitcoin__view_descriptor = 1341,  // "View descriptor"
+    confirm_total__min_fee_rate = 1342,  // "Min. fee rate"
 }
 
 impl TranslatedString {
@@ -2875,6 +2876,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -4222,6 +4224,7 @@ impl TranslatedString {
                 18134,
                 18149,
                 18164,
+                18177,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -5568,6 +5571,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -6915,6 +6919,7 @@ impl TranslatedString {
                 18134,
                 18149,
                 18164,
+                18177,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -8261,6 +8266,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -9608,6 +9614,7 @@ impl TranslatedString {
                 18134,
                 18149,
                 18164,
+                18177,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -10954,6 +10961,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -12301,6 +12309,7 @@ impl TranslatedString {
                 18134,
                 18149,
                 18164,
+                18177,
             ];
 
         } else if #[cfg(feature = "layout_caesar")] {
@@ -13648,6 +13657,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -14995,6 +15005,7 @@ impl TranslatedString {
                 17393,
                 17408,
                 17423,
+                17436,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -16341,6 +16352,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -17688,6 +17700,7 @@ impl TranslatedString {
                 17393,
                 17408,
                 17423,
+                17436,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -19034,6 +19047,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -20381,6 +20395,7 @@ impl TranslatedString {
                 17393,
                 17408,
                 17423,
+                17436,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -21727,6 +21742,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -23074,6 +23090,7 @@ impl TranslatedString {
                 17393,
                 17408,
                 17423,
+                17436,
             ];
 
         } else if #[cfg(feature = "layout_delizia")] {
@@ -24421,6 +24438,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -25768,6 +25786,7 @@ impl TranslatedString {
                 19626,
                 19641,
                 19656,
+                19669,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -27114,6 +27133,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -28461,6 +28481,7 @@ impl TranslatedString {
                 19626,
                 19641,
                 19656,
+                19669,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -29807,6 +29828,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -31154,6 +31176,7 @@ impl TranslatedString {
                 19626,
                 19641,
                 19656,
+                19669,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -32500,6 +32523,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -33847,6 +33871,7 @@ impl TranslatedString {
                 19626,
                 19641,
                 19656,
+                19669,
             ];
 
         } else if #[cfg(feature = "layout_eckhart")] {
@@ -35194,6 +35219,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -36541,6 +36567,7 @@ impl TranslatedString {
                 20725,
                 20740,
                 20755,
+                20768,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -37887,6 +37914,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -39234,6 +39262,7 @@ impl TranslatedString {
                 20725,
                 20740,
                 20755,
+                20768,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -40580,6 +40609,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -41927,6 +41957,7 @@ impl TranslatedString {
                 20725,
                 20740,
                 20755,
+                20768,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -43273,6 +43304,7 @@ impl TranslatedString {
                 "Key @{0}",
                 "Register policy",
                 "View descriptor",
+                "Min. fee rate",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -44620,6 +44652,7 @@ impl TranslatedString {
                 20725,
                 20740,
                 20755,
+                20768,
             ];
 
         }
@@ -45044,6 +45077,7 @@ impl TranslatedString {
         (Qstr::MP_QSTR_coinjoin__title_progress, Self::coinjoin__title_progress),
         (Qstr::MP_QSTR_coinjoin__waiting_for_others, Self::coinjoin__waiting_for_others),
         (Qstr::MP_QSTR_confirm_total__fee_rate, Self::confirm_total__fee_rate),
+        (Qstr::MP_QSTR_confirm_total__min_fee_rate, Self::confirm_total__min_fee_rate),
         (Qstr::MP_QSTR_confirm_total__title_fee, Self::confirm_total__title_fee),
         (Qstr::MP_QSTR_confirm_total__title_sending_from, Self::confirm_total__title_sending_from),
         #[cfg(feature = "debug")]
