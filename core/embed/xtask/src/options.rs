@@ -169,6 +169,10 @@ build_options! {
     #[arg(long, num_args = 0..=1, default_missing_value = "true")]
     map btc_only: bool,
 
+    /// Build Bitcoin Cash-only firmware
+    #[arg(long, num_args = 0..=1, default_missing_value = "true")]
+    map bch_only: bool,
+
     /// Enable production build
     #[arg(long, num_args = 0..=1, default_missing_value = "true")]
     map production: bool,

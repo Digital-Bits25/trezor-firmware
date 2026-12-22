@@ -2,10 +2,12 @@ from typing import TYPE_CHECKING
 
 from ..writers import (
     TX_HASH_SIZE,
+    write_bch_token_prefix,
     write_bytes_fixed,
     write_bytes_prefixed,
     write_bytes_reversed,
     write_tx_output,
+    write_tx_utxo,
     write_uint32,
     write_uint64,
 )
@@ -50,13 +52,14 @@ if TYPE_CHECKING:
         ) -> bytes: ...
 
 
-# BIP-0143 hash
+# BIP-0143 hash (with BCH SIGHASH_UTXOS and CashTokens extensions)
 class BitcoinSigHasher:
     def __init__(self) -> None:
         from trezor.crypto.hashlib import sha256
         from trezor.utils import HashWriter
 
         self.h_prevouts = HashWriter(sha256())
+        self.h_utxos = HashWriter(sha256())
         self.h_amounts = HashWriter(sha256())
         self.h_scriptpubkeys = HashWriter(sha256())
         self.h_sequences = HashWriter(sha256())
@@ -65,6 +68,7 @@ class BitcoinSigHasher:
     def add_input(self, txi: TxInput, script_pubkey: AnyBytes) -> None:
         write_bytes_reversed(self.h_prevouts, txi.prev_hash, TX_HASH_SIZE)
         write_uint32(self.h_prevouts, txi.prev_index)
+        write_tx_utxo(self.h_utxos, txi, script_pubkey)
         write_uint64(self.h_amounts, txi.amount)
         write_bytes_prefixed(self.h_scriptpubkeys, script_pubkey)
         write_uint32(self.h_sequences, txi.sequence)
@@ -83,8 +87,10 @@ class BitcoinSigHasher:
     ) -> bytes:
         from trezor.crypto.hashlib import sha256
         from trezor.utils import HashWriter
+        from trezor.wire import DataError
 
         from .. import scripts
+        from ..common import SigHashType
         from ..writers import get_tx_hash
 
         h_preimage = HashWriter(sha256())
@@ -96,6 +102,13 @@ class BitcoinSigHasher:
         prevouts_hash = get_tx_hash(self.h_prevouts, double=coin.sign_hash_double)
         write_bytes_fixed(h_preimage, prevouts_hash, TX_HASH_SIZE)
 
+        # hashUtxos (CHIP-2022-02 SIGHASH_UTXOS, immediately after hashPrevouts)
+        if hash_type & SigHashType.SIGHASH_UTXOS:
+            if not (hash_type & SigHashType.SIGHASH_FORKID) or (hash_type & 0x80):
+                raise DataError("Invalid SIGHASH_UTXOS combination")
+            utxos_hash = get_tx_hash(self.h_utxos, double=coin.sign_hash_double)
+            write_bytes_fixed(h_preimage, utxos_hash, TX_HASH_SIZE)
+
         # hashSequence
         sequence_hash = get_tx_hash(self.h_sequences, double=coin.sign_hash_double)
         write_bytes_fixed(h_preimage, sequence_hash, TX_HASH_SIZE)
@@ -103,6 +116,9 @@ class BitcoinSigHasher:
         # outpoint
         write_bytes_reversed(h_preimage, txi.prev_hash, TX_HASH_SIZE)
         write_uint32(h_preimage, txi.prev_index)
+
+        # CashToken prefix of the spent UTXO (CHIP-2022-02: immediately before scriptCode)
+        write_bch_token_prefix(h_preimage, getattr(txi, "bch_token", None))
 
         # scriptCode
         scripts.write_bip143_script_code_prefixed(

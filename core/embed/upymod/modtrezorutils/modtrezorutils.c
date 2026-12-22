@@ -917,6 +917,8 @@ static const mp_obj_tuple_t mod_trezorutils_version_obj = {
 /// """Whether the firmware is running in the emulator."""
 /// BITCOIN_ONLY: bool
 /// """Whether the firmware is Bitcoin-only."""
+/// BCH_ONLY: bool
+/// """Whether the firmware is Bitcoin Cash-only."""
 /// UI_LAYOUT: str
 /// """UI layout identifier (BOLT/CAESAR/DELIZIA/ECKHART)."""
 /// USE_THP: bool
@@ -1169,6 +1171,11 @@ static const mp_rom_map_elem_t mp_module_trezorutils_globals_table[] = {
     {MP_ROM_QSTR(MP_QSTR_BITCOIN_ONLY), mp_const_true},
 #else
     {MP_ROM_QSTR(MP_QSTR_BITCOIN_ONLY), mp_const_false},
+#endif
+#if BCH_ONLY
+    {MP_ROM_QSTR(MP_QSTR_BCH_ONLY), mp_const_true},
+#else
+    {MP_ROM_QSTR(MP_QSTR_BCH_ONLY), mp_const_false},
 #endif
 #ifdef USE_THP
     {MP_ROM_QSTR(MP_QSTR_USE_THP), mp_const_true},

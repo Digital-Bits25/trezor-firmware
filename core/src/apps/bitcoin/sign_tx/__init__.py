@@ -46,8 +46,12 @@ async def sign_tx(
     if authorization:
         approver = approvers.CoinJoinApprover(msg, coin, authorization)
 
-    if utils.BITCOIN_ONLY or coin.coin_name in BITCOIN_NAMES:
-        signer_class: type[SignerClass] = bitcoin.Bitcoin
+    if utils.BCH_ONLY:
+        from . import bitcoinlike
+
+        signer_class: type[SignerClass] = bitcoinlike.Bitcoinlike
+    elif utils.BITCOIN_ONLY or coin.coin_name in BITCOIN_NAMES:
+        signer_class = bitcoin.Bitcoin
     else:
         if coin.decred:
             from . import decred

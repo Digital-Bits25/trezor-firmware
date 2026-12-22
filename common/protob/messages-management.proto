@@ -147,6 +147,7 @@ message Features {
     optional bool wireless_connected = 60;                         // Wireless charger connected
     optional bool tap_to_wake = 63;                                // tap to wake is enabled (None = not supported)
     optional uint32 max_passphrase_len = 64 [default = 50];        // maximal passphrase length (in bytes)
+    optional bool bch_only = 200;                                  // firmware is BCH-only (non-conflicting tag <= 255)
 
     enum BackupAvailability {
         /// Device is already backed up, or a previous backup has failed.
@@ -196,6 +197,12 @@ message Features {
         reserved 27;                                          // reserved for internal use
         Capability_Ethereum_EIP7702 = 28;                     // Experimental EIP-7702 support
         Capability_Miniscript = 29 [(bitcoin_only) = true];   // Experimental Miniscript support
+
+        // BCH-only firmware and modern Bitcoin Cash extensions (non-conflicting range 100+)
+        Capability_BchOnly = 100 [(bitcoin_only) = true];          // BCH-only firmware profile
+        Capability_BchCashTokens = 101 [(bitcoin_only) = true];    // CashTokens (CHIP-2022-02)
+        Capability_BchSighashUtxos = 102 [(bitcoin_only) = true];  // SIGHASH_UTXOS (0x20 | 0x40)
+        Capability_BchP2sh32 = 103 [(bitcoin_only) = true];        // P2SH32 (CHIP-2022-05)
     }
 }
 

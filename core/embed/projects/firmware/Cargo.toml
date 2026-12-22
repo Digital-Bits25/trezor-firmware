@@ -25,6 +25,7 @@ upymod.workspace = true
 # --------------------------------------------------------------------------
 
 asan = ["models/asan"]
+bch_only = ["upymod/bch_only"]
 benchmark = ["upymod/benchmark", "crypto/aes_gcm"]
 block_on_vcp = ["sys/block_on_vcp"]
 bootloader_devel = ["sec/bootloader_devel"]

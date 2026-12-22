@@ -29,11 +29,22 @@ def _address_to_script_type(address: str, coin: CoinInfo) -> InputScriptType:
             raise DataError("Invalid address")
 
     if (
-        not utils.BITCOIN_ONLY
+        (not utils.BITCOIN_ONLY or utils.BCH_ONLY)
         and coin.cashaddr_prefix is not None
         and address.startswith(coin.cashaddr_prefix + ":")
     ):
-        return InputScriptType.SPENDADDRESS
+        from trezor.crypto import cashaddr
+
+        prefix, _, addr_part = address.partition(":")
+        if ":" in addr_part:
+            raise DataError("Invalid address")
+        try:
+            version, _ = cashaddr.decode(prefix, addr_part)
+        except ValueError:
+            raise DataError("Invalid address")
+        if version in (cashaddr.ADDRESS_TYPE_P2KH, cashaddr.ADDRESS_TYPE_P2KH_TOKENS):
+            return InputScriptType.SPENDADDRESS
+        raise DataError("Invalid address")
 
     try:
         raw_address = base58.decode_check(address, coin.b58_hash)
@@ -67,12 +78,13 @@ async def verify_message(msg: VerifyMessage) -> Success:
         address_pkh,
         address_short,
         address_to_cashaddr,
+        cashaddr_is_token_aware,
     )
 
     message = msg.message
     address = msg.address
     signature = msg.signature
-    coin_name = msg.coin_name or "Bitcoin"
+    coin_name = msg.coin_name or ("Bcash" if utils.BCH_ONLY else "Bitcoin")
     coin = coins.by_name(coin_name)
 
     digest = message_digest(coin, message)
@@ -98,8 +110,11 @@ async def verify_message(msg: VerifyMessage) -> Success:
 
     if script_type == InputScriptType.SPENDADDRESS:
         addr = address_pkh(pubkey, coin)
-        if not utils.BITCOIN_ONLY and coin.cashaddr_prefix is not None:
-            addr = address_to_cashaddr(addr, coin)
+        if (
+            not utils.BITCOIN_ONLY or utils.BCH_ONLY
+        ) and coin.cashaddr_prefix is not None:
+            token_aware = cashaddr_is_token_aware(address, coin)
+            addr = address_to_cashaddr(addr, coin, token_aware=token_aware)
     elif script_type == InputScriptType.SPENDP2SHWITNESS:
         addr = address_p2wpkh_in_p2sh(pubkey, coin)
     elif script_type == InputScriptType.SPENDWITNESS:

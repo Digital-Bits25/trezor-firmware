@@ -34,6 +34,7 @@ mcu_stm32u5a = ["io/mcu_stm32u5a", "mcu_stm32u5"]
 
 app_loading = ["io/app_loading", "io/ipc"]
 backlight = ["io/backlight"]
+bch_only = []
 benchmark = []
 ble = ["io/ble"]
 button = ["io/button"]

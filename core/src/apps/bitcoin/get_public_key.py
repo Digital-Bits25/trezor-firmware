@@ -14,7 +14,7 @@ async def get_public_key(
     auth_msg: MessageType | None = None,
     keychain: Keychain | None = None,
 ) -> PublicKey:
-    from trezor import TR, wire
+    from trezor import TR, utils, wire
     from trezor.enums import InputScriptType
     from trezor.messages import HDNodeType, PublicKey, UnlockPath
 
@@ -23,7 +23,7 @@ async def get_public_key(
 
     lock_manager.touch_idle_timer_if_ble()
 
-    coin_name = msg.coin_name or "Bitcoin"
+    coin_name = msg.coin_name or ("Bcash" if utils.BCH_ONLY else "Bitcoin")
     script_type = msg.script_type or InputScriptType.SPENDADDRESS
     coin = coininfo.by_name(coin_name)
     curve_name = msg.ecdsa_curve_name or coin.curve_name

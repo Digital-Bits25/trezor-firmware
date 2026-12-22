@@ -75,7 +75,15 @@ async def get_address(msg: GetAddress, keychain: Keychain, coin: CoinInfo) -> Ad
 
     node = keychain.derive(address_n)
 
-    address = addresses.get_address(script_type, coin, node, multisig)
+    token_aware = bool(getattr(msg, "bch_token_aware", False))
+    if token_aware and coin.cashaddr_prefix is None:
+        from trezor.wire import DataError
+
+        raise DataError("Token-aware addresses not supported on this coin")
+
+    address = addresses.get_address(
+        script_type, coin, node, multisig, token_aware=token_aware
+    )
     address_short = addresses.address_short(coin, address)
 
     address_case_sensitive = True

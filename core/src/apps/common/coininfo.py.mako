@@ -124,31 +124,47 @@ ATTRIBUTES = (
 )
 
 btc_names = ["Bitcoin", "Testnet", "Regtest", "Signet"]
+bch_names = ["Bcash", "Bcash Testnet"]
 
 coins = {}
 for model in ALL_MODELS:
     coins.setdefault('btc', {})[model] = [c for c in supported_on(model, bitcoin) if c.name in btc_names]
+    coins.setdefault('bch', {})[model] = [c for c in supported_on(model, bitcoin) if c.name in bch_names]
     coins.setdefault('alt', {})[model] = [c for c in supported_on(model, bitcoin) if c.name not in btc_names]
 %>\
 def by_name(name: str) -> CoinInfo:
 % for model in ALL_MODELS:
     if utils.INTERNAL_MODEL == "${model}":
-% for coin in coins['btc'][model]:
-        if name == ${black_repr(coin["coin_name"])}:
-            return CoinInfo(
-                % for attr, func in ATTRIBUTES:
-                ${func(coin[attr])},  # ${attr}
-                % endfor
-            )
-% endfor
-        if not utils.BITCOIN_ONLY:
-% for coin in coins['alt'][model]:
+        if utils.BCH_ONLY:
+% if coins['bch'][model]:
+% for coin in coins['bch'][model]:
             if name == ${black_repr(coin["coin_name"])}:
                 return CoinInfo(
                     % for attr, func in ATTRIBUTES:
                     ${func(coin[attr])},  # ${attr}
                     % endfor
                 )
+% endfor
+% else:
+            pass
+% endif
+        else:
+% for coin in coins['btc'][model]:
+            if name == ${black_repr(coin["coin_name"])}:
+                return CoinInfo(
+                    % for attr, func in ATTRIBUTES:
+                    ${func(coin[attr])},  # ${attr}
+                    % endfor
+                )
+% endfor
+            if not utils.BITCOIN_ONLY:
+% for coin in coins['alt'][model]:
+                if name == ${black_repr(coin["coin_name"])}:
+                    return CoinInfo(
+                        % for attr, func in ATTRIBUTES:
+                        ${func(coin[attr])},  # ${attr}
+                        % endfor
+                    )
 % endfor
         raise ValueError  # Unknown coin name
 % endfor

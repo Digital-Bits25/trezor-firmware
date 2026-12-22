@@ -36,6 +36,12 @@ fn main() -> Result<()> {
             lib.add_define("BITCOIN_ONLY", Some("1"));
         }
 
+        if cfg!(feature = "bch_only") {
+            lib.add_define("BCH_ONLY", Some("1"));
+        } else {
+            lib.add_define("BCH_ONLY", Some("0"));
+        }
+
         if cfg!(feature = "layout_bolt") {
             lib.add_define("UI_LAYOUT_BOLT", None);
         } else if cfg!(feature = "layout_caesar") {
@@ -956,6 +962,7 @@ impl<'a> MpyBuilder<'a> {
         let py_bool = |cond: bool| if cond { "True" } else { "False" };
 
         let backlight = py_bool(cfg!(feature = "backlight"));
+        let bch_only = py_bool(cfg!(feature = "bch_only"));
         let ble = py_bool(cfg!(feature = "ble"));
         let btc_only = py_bool(cfg!(not(feature = "universal_fw")));
         let button = py_bool(cfg!(feature = "button"));
@@ -986,6 +993,7 @@ impl<'a> MpyBuilder<'a> {
         let layout_eckhart = py_bool(cfg!(feature = "layout_eckhart"));
 
         let mut exprs: Vec<String> = vec![
+            format!(r"s/utils\.BCH_ONLY/{bch_only}/g"),
             format!(r"s/utils\.BITCOIN_ONLY/{btc_only}/g"),
             format!(r"s/utils\.EMULATOR/{emulator}/g"),
             format!(r"s/utils\.USE_BACKLIGHT/{backlight}/g"),
@@ -1268,9 +1276,12 @@ impl<'a> MpyBuilder<'a> {
                 files.add(src, "apps/bitcoin/sign_tx/decred.py")?;
             }
 
-            files.add(src, "apps/bitcoin/sign_tx/bitcoinlike.py")?;
             files.add(src, "apps/bitcoin/sign_tx/zcash_v4.py")?;
             files.add(src, "trezor/enums/Zcash*.py")?;
+        }
+
+        if cfg!(any(feature = "universal_fw", feature = "bch_only")) {
+            files.add(src, "apps/bitcoin/sign_tx/bitcoinlike.py")?;
         }
 
         if cfg!(not(feature = "pyopt")) && cfg!(feature = "emulator") {

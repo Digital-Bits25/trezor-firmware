@@ -22,6 +22,10 @@ pub struct ResolvedBuildFeatures {
 /// features tied to build mechanics (model selection, emulator, asan) are
 /// added directly here.
 pub fn resolve_features(args: &ResolvedBuildArgs) -> Result<ResolvedBuildFeatures> {
+    if args.btc_only && args.bch_only {
+        bail!("btc_only and bch_only cannot be used together");
+    }
+
     if args.production {
         if args.storage_insecure_testing_mode {
             bail!("storage_insecure_testing_mode cannot be used in production builds");
@@ -44,6 +48,10 @@ pub fn resolve_features(args: &ResolvedBuildArgs) -> Result<ResolvedBuildFeature
 
     for activated in project_config.options.resolve(args) {
         features.push(activated.feature);
+    }
+
+    if args.bch_only {
+        features.retain(|f| f != "universal_fw");
     }
 
     let model_config = args.model.config()?;
@@ -238,5 +246,31 @@ mod tests {
 
         let features = resolve_features(&args).unwrap().features;
         assert!(!features.contains(&"disable_animation".to_string()));
+    }
+
+    #[test]
+    fn bch_only_disables_universal_fw_and_enables_bch_only() {
+        let args = ResolvedBuildArgs {
+            project: Project::Firmware,
+            bch_only: true,
+            ..ResolvedBuildArgs::default()
+        };
+
+        let features = resolve_features(&args).unwrap().features;
+        assert!(features.contains(&"bch_only".to_string()));
+        assert!(!features.contains(&"universal_fw".to_string()));
+    }
+
+    #[test]
+    fn rejects_btc_only_and_bch_only_together() {
+        let args = ResolvedBuildArgs {
+            project: Project::Firmware,
+            btc_only: true,
+            bch_only: true,
+            ..ResolvedBuildArgs::default()
+        };
+
+        let error = resolve_features(&args).unwrap_err();
+        assert!(error.to_string().contains("bch_only"));
     }
 }

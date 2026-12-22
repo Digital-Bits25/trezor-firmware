@@ -27,7 +27,11 @@ def get_address(
     coin: CoinInfo,
     node: bip32.HDNode,
     multisig: MultisigRedeemScriptType | None = None,
+    token_aware: bool = False,
 ) -> str:
+    if token_aware and coin.cashaddr_prefix is None:
+        raise ProcessError("Token-aware addresses not supported on this coin")
+
     node_public_key = node.public_key()  # result_cache
 
     if multisig:
@@ -42,7 +46,7 @@ def get_address(
             pubkeys = multisig_get_pubkeys(multisig)
             address = _address_multisig_p2sh(pubkeys, multisig.m, coin)
             if coin.cashaddr_prefix is not None:
-                address = address_to_cashaddr(address, coin)
+                address = address_to_cashaddr(address, coin, token_aware=token_aware)
             return address
         if script_type == InputScriptType.SPENDMULTISIG:
             raise ProcessError("Multisig details required")
@@ -50,7 +54,7 @@ def get_address(
         # p2pkh
         address = node.address(coin.address_type)
         if coin.cashaddr_prefix is not None:
-            address = address_to_cashaddr(address, coin)
+            address = address_to_cashaddr(address, coin, token_aware=token_aware)
         return address
 
     elif script_type == InputScriptType.SPENDWITNESS:  # native p2wpkh or native p2wsh
@@ -157,19 +161,79 @@ def _address_p2tr(pubkey: bytes, coin: CoinInfo) -> str:
     return encode_bech32_address(coin.bech32_prefix, 1, output_pubkey)
 
 
-def address_to_cashaddr(address: str, coin: CoinInfo) -> str:
+def address_p2sh32(
+    redeem_script_hash: bytes, coin: CoinInfo, token_aware: bool = False
+) -> str:
+    from trezor.crypto import cashaddr
+
+    if coin.cashaddr_prefix is None:
+        raise ProcessError("P2SH32 not enabled on this coin")
+    if len(redeem_script_hash) != 32:
+        raise ProcessError("Invalid P2SH32 script hash length")
+    version = (
+        cashaddr.ADDRESS_TYPE_P2SH32_TOKENS
+        if token_aware
+        else cashaddr.ADDRESS_TYPE_P2SH32
+    )
+    return cashaddr.encode(coin.cashaddr_prefix, version, redeem_script_hash)
+
+
+def address_multisig_p2sh32(
+    pubkeys: Sequence[AnyBytes],
+    m: int,
+    coin: CoinInfo,
+    token_aware: bool = False,
+) -> str:
+    if coin.cashaddr_prefix is None or coin.address_type_p2sh is None:
+        raise ProcessError("P2SH32 multisig not enabled on this coin")
+    redeem_script_h = HashWriter(sha256())
+    write_output_script_multisig(redeem_script_h, pubkeys, m)
+    # CHIP-2022-05: P2SH32 uses OP_HASH256 (double SHA-256)
+    script_hash32 = sha256(redeem_script_h.get_digest()).digest()
+    return address_p2sh32(script_hash32, coin, token_aware=token_aware)
+
+
+def address_to_cashaddr(
+    address: str, coin: CoinInfo, token_aware: bool = False
+) -> str:
     from trezor.crypto import cashaddr
 
     assert coin.cashaddr_prefix is not None
     raw = base58.decode_check(address, coin.b58_hash)
     version, data = raw[0], raw[1:]
     if version == coin.address_type:
-        version = cashaddr.ADDRESS_TYPE_P2KH
+        version = (
+            cashaddr.ADDRESS_TYPE_P2KH_TOKENS
+            if token_aware
+            else cashaddr.ADDRESS_TYPE_P2KH
+        )
     elif version == coin.address_type_p2sh:
-        version = cashaddr.ADDRESS_TYPE_P2SH
+        version = (
+            cashaddr.ADDRESS_TYPE_P2SH_TOKENS
+            if token_aware
+            else cashaddr.ADDRESS_TYPE_P2SH
+        )
     else:
         raise ValueError("Unknown cashaddr address type")
     return cashaddr.encode(coin.cashaddr_prefix, version, data)
+
+
+def cashaddr_is_token_aware(address: str, coin: CoinInfo) -> bool:
+    from trezor.crypto import cashaddr
+
+    if coin.cashaddr_prefix is None:
+        return False
+    prefix_with_sep = coin.cashaddr_prefix + ":"
+    if not address.startswith(prefix_with_sep):
+        return False
+    prefix, _, addr = address.partition(":")
+    if ":" in addr:
+        return False
+    try:
+        version, _ = cashaddr.decode(prefix, addr)
+    except ValueError:
+        return False
+    return cashaddr.is_token_aware_version(version)
 
 
 def address_short(coin: CoinInfo, address: str) -> str:

@@ -1,6 +1,7 @@
 import gc
 import sys
 from trezorutils import (  # noqa: F401
+    BCH_ONLY,
     BITCOIN_ONLY,
     EMULATOR,
     HOMESCREEN_MAXSIZE,

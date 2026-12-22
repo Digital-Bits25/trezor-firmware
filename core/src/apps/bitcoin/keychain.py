@@ -313,12 +313,12 @@ def get_schemas_from_patterns(
 
 
 def _get_coin_by_name(coin_name: str | None) -> coininfo.CoinInfo:
-    from trezor import wire
+    from trezor import utils, wire
 
     from apps.common import coininfo
 
     if coin_name is None:
-        coin_name = "Bitcoin"
+        coin_name = "Bcash" if utils.BCH_ONLY else "Bitcoin"
 
     try:
         return coininfo.by_name(coin_name)

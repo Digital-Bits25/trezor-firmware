@@ -59,62 +59,123 @@ def account_label(coin: CoinInfo, address_n: Bip32Path | None) -> str:
         ) or address_n_to_str(address_n)
 
 
-def confirm_output(
+def _format_bch_token_category(category: AnyBytes) -> str:
+    cat_hex = bytes(category).hex()
+    if len(cat_hex) > 27:
+        return cat_hex[:12] + "..." + cat_hex[-12:]
+    return cat_hex
+
+
+def _format_bch_token_capability(capability: int) -> str:
+    if capability == 0:
+        return "None (immutable)"
+    if capability == 1:
+        return "Mutable"
+    if capability == 2:
+        return "Minting"
+    return f"Unknown ({capability})"
+
+
+async def warn_bch_token_non_token_aware_address(address: str, coin: CoinInfo) -> None:
+    await layouts.show_warning(
+        "bch_token_non_token_aware",
+        "Address is not CashTokens-aware. Tokens may be lost.",
+        subheader=addresses.address_short(coin, address),
+        br_code=ButtonRequestType.Warning,
+    )
+
+
+async def confirm_bch_token_output(output: TxOutput) -> None:
+    token = getattr(output, "bch_token", None)
+    if token is None:
+        return
+
+    props: list[StrPropertyType] = [
+        ("Category", _format_bch_token_category(token.category), True),
+    ]
+    amount = getattr(token, "amount", None)
+    if amount is not None:
+        props.append(("Token amount", format_amount(amount, 0), True))
+
+    capability = getattr(token, "capability", None)
+    if capability is not None:
+        props.append(("NFT capability", _format_bch_token_capability(capability), False))
+        commitment = getattr(token, "commitment", None)
+        if commitment:
+            props.append(("NFT commitment", bytes(commitment).hex(), True))
+
+    await layouts.confirm_properties(
+        "confirm_bch_token",
+        "CashToken",
+        props,
+        br_code=ButtonRequestType.ConfirmOutput,
+    )
+
+
+async def confirm_output(
     output: TxOutput,
     coin: CoinInfo,
     amount_unit: AmountUnit,
     output_index: int,
     chunkify: bool,
     address_n: Bip32Path | None,
-) -> Awaitable[None]:
+) -> None:
     from trezor.enums import OutputScriptType
 
     if output.script_type == OutputScriptType.PAYTOOPRETURN:
         data = output.op_return_data
         assert data is not None
         # generic OP_RETURN
-        layout = layouts.confirm_blob(
+        await layouts.confirm_blob(
             "op_return",
             "OP_RETURN",
             data,
             br_code=ButtonRequestType.ConfirmOutput,
         )
+        return
+
+    assert output.address is not None
+    bch_token = getattr(output, "bch_token", None)
+    if bch_token is not None and not addresses.cashaddr_is_token_aware(
+        output.address, coin
+    ):
+        await warn_bch_token_non_token_aware_address(output.address, coin)
+
+    address_short = addresses.address_short(coin, output.address)
+    if output.payment_req_index is not None:
+        title = TR.bitcoin__title_confirm_details
     else:
-        assert output.address is not None
-        address_short = addresses.address_short(coin, output.address)
-        if output.payment_req_index is not None:
-            title = TR.bitcoin__title_confirm_details
-        else:
-            title = None
+        title = None
 
-        address_label = None
-        if output.address_n and not output.multisig:
-            from trezor import utils
+    address_label = None
+    if output.address_n and not output.multisig:
+        from trezor import utils
 
-            # Showing the account string only for layout Caesar (TS3)
-            # TODO expose layout_type so that we can check for it, instead of listing
-            # all models that use the layout?
-            show_account_str = utils.UI_LAYOUT == "CAESAR"
-            script_type = CHANGE_OUTPUT_TO_INPUT_SCRIPT_TYPES[output.script_type]
-            address_label = address_n_to_name(
-                coin,
-                output.address_n,
-                script_type,
-                show_account_str=show_account_str,
-            ) or address_n_to_str(output.address_n)
+        # Showing the account string only for layout Caesar (TS3)
+        # TODO expose layout_type so that we can check for it, instead of listing
+        # all models that use the layout?
+        show_account_str = utils.UI_LAYOUT == "CAESAR"
+        script_type = CHANGE_OUTPUT_TO_INPUT_SCRIPT_TYPES[output.script_type]
+        address_label = address_n_to_name(
+            coin,
+            output.address_n,
+            script_type,
+            show_account_str=show_account_str,
+        ) or address_n_to_str(output.address_n)
 
-        layout = layouts.confirm_output(
-            address_short,
-            format_coin_amount(output.amount, coin, amount_unit),
-            title=title,
-            address_label=address_label,
-            output_index=output_index,
-            chunkify=chunkify,
-            source_account=account_label(coin, address_n),
-            source_account_path=address_n_to_str(address_n) if address_n else None,
-        )
+    await layouts.confirm_output(
+        address_short,
+        format_coin_amount(output.amount, coin, amount_unit),
+        title=title,
+        address_label=address_label,
+        output_index=output_index,
+        chunkify=chunkify,
+        source_account=account_label(coin, address_n),
+        source_account_path=address_n_to_str(address_n) if address_n else None,
+    )
 
-    return layout
+    if bch_token is not None:
+        await confirm_bch_token_output(output)
 
 
 async def confirm_decred_sstx_submission(

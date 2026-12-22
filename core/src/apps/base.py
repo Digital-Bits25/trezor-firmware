@@ -112,7 +112,21 @@ def get_features() -> Features:
     else:
         f.homescreen_format = HomescreenFormat.Jpeg
 
-    if utils.BITCOIN_ONLY:
+    if utils.BCH_ONLY:
+        f.bch_only = True
+        f.capabilities = [
+            Capability.Bitcoin,
+            Capability.BchOnly,
+            Capability.BchCashTokens,
+            Capability.BchSighashUtxos,
+            Capability.BchP2sh32,
+            Capability.Crypto,
+            Capability.Shamir,
+            Capability.ShamirGroups,
+            Capability.PassphraseEntry,
+            Capability.Translations,
+        ]
+    elif utils.BITCOIN_ONLY:
         f.capabilities = [
             Capability.Bitcoin,
             Capability.Crypto,

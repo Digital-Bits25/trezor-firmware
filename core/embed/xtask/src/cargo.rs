@@ -147,8 +147,17 @@ fn build_impl(args: ResolvedBuildArgs, is_dependency: bool) -> Result<()> {
         // Copy the final binary to the `pub` directory
         if !(is_kernel || (is_secmon && is_dependency)) {
             let version_file = helpers::get_version_file(args.project)?;
-            let infix =
-                (matches!(args.project, Project::Firmware) && args.btc_only).then_some("btconly");
+            let infix = if matches!(args.project, Project::Firmware) {
+                if args.bch_only {
+                    Some("bchonly")
+                } else if args.btc_only {
+                    Some("btconly")
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
             postbuild::publish_artifact(
                 &bin,
                 args.project,

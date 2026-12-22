@@ -87,22 +87,40 @@ def output_derive_script(address: str, coin: CoinInfo) -> AnyBytes:
         return output_script_native_segwit(witver, witprog)
 
     if (
-        not utils.BITCOIN_ONLY
+        (not utils.BITCOIN_ONLY or utils.BCH_ONLY)
         and coin.cashaddr_prefix is not None
         and address.startswith(coin.cashaddr_prefix + ":")
     ):
+        prefix, _, addr = address.partition(":")
+        if ":" in addr:
+            raise DataError("Invalid cashaddr address")
         try:
-            prefix, addr = address.split(":")
             version, data = cashaddr.decode(prefix, addr)
         except ValueError:
             raise DataError("Invalid cashaddr address")
-        if version == cashaddr.ADDRESS_TYPE_P2KH:
-            version = coin.address_type
-        elif version == cashaddr.ADDRESS_TYPE_P2SH:
-            version = coin.address_type_p2sh
+
+        # CashAddr version byte: bit 7 reserved (0), bits 6..3 type, bits 2..0 size
+        if version in (cashaddr.ADDRESS_TYPE_P2KH, cashaddr.ADDRESS_TYPE_P2KH_TOKENS):
+            if len(data) != 20:
+                raise DataError("Invalid cashaddr payload length")
+            return output_script_p2pkh(data)
+        elif version in (cashaddr.ADDRESS_TYPE_P2SH, cashaddr.ADDRESS_TYPE_P2SH_TOKENS):
+            if coin.address_type_p2sh is None:
+                raise DataError("Invalid address type")
+            if len(data) != 20:
+                raise DataError("Invalid cashaddr payload length")
+            return output_script_p2sh(data)
+        elif version in (
+            cashaddr.ADDRESS_TYPE_P2SH32,
+            cashaddr.ADDRESS_TYPE_P2SH32_TOKENS,
+        ):
+            if coin.address_type_p2sh is None:
+                raise DataError("Invalid address type")
+            if len(data) != 32:
+                raise DataError("Invalid cashaddr payload length")
+            return output_script_p2sh32(data)
         else:
             raise DataError("Unknown cashaddr address type")
-        raw_address = bytes([version]) + data
     else:
         try:
             raw_address = base58.decode_check(address, coin.b58_hash)
@@ -213,6 +231,17 @@ def output_script_p2sh(scripthash: AnyBytes) -> bytearray:
     s[1] = 0x14  # pushing 20 bytes
     s[2:22] = scripthash
     s[22] = 0x87  # OP_EQUAL
+    return s
+
+
+def output_script_p2sh32(scripthash: AnyBytes) -> bytearray:
+    # AA 20 <32-byte-scripthash> 87 (CHIP-2022-05 P2SH32)
+    utils.ensure(len(scripthash) == 32)
+    s = bytearray(35)
+    s[0] = 0xAA  # OP_HASH256
+    s[1] = 0x20  # pushing 32 bytes
+    s[2:34] = scripthash
+    s[34] = 0x87  # OP_EQUAL
     return s
 
 

@@ -39,6 +39,10 @@ class SigHashType(IntEnum):
     # outputs of the transaction.
     SIGHASH_ALL = 0x01
 
+    # BCH signature hash flag (CHIP-2022-02) committing to all spent UTXOs
+    # (hashUtxos). Must always be combined with SIGHASH_FORKID.
+    SIGHASH_UTXOS = 0x20
+
     # Signature hash flag used in some Bitcoin-like altcoins for replay
     # protection.
     SIGHASH_FORKID = 0x40
@@ -46,6 +50,9 @@ class SigHashType(IntEnum):
     # Signature hash type with the same semantics as SIGHASH_ALL. Used in some
     # Bitcoin-like altcoins for replay protection.
     SIGHASH_ALL_FORKID = 0x41
+
+    # BCH SIGHASH_ALL | SIGHASH_UTXOS | SIGHASH_FORKID (0x01 | 0x20 | 0x40).
+    SIGHASH_ALL_UTXOS_FORKID = 0x61
 
     @classmethod
     def from_int(cls, sighash_type: int) -> "SigHashType":

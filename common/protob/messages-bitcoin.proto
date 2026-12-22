@@ -60,6 +60,26 @@ enum MultisigPubkeysOrder {
 }
 
 /**
+ * Non-fungible token capability for BCH CashTokens (CHIP-2022-02)
+ */
+enum BchTokenCapability {
+    BchTokenCapability_NONE = 0;     // Immutable NFT (0x00)
+    BchTokenCapability_MUTABLE = 1;  // Mutable NFT (0x01)
+    BchTokenCapability_MINTING = 2;  // Minting NFT (0x02)
+}
+
+/**
+ * CashToken data attached to a BCH transaction input or output (CHIP-2022-02)
+ * @embed
+ */
+message BchTokenData {
+    required bytes category = 1;                 // 32-byte token category ID (big-endian / txid display order; reversed on wire)
+    optional uint64 amount = 2;                  // fungible token amount (1..9223372036854775807); omitted if no fungible tokens
+    optional BchTokenCapability capability = 3;  // NFT capability; omitted if no NFT is present
+    optional bytes commitment = 4;               // NFT commitment (0..40 bytes); only valid when capability is set
+}
+
+/**
  * Type of redeem script used in input
  * @embed
  */
@@ -122,6 +142,7 @@ message GetAddress {
         [default = SPENDADDRESS];  // used to distinguish between various address formats (non-segwit, segwit, etc.)
     optional bool ignore_xpub_magic = 6;  // ignore SLIP-0132 XPUB magic, use xpub/tpub prefix for all account types
     optional bool chunkify = 7;           // display the address in chunks of 4 characters
+    optional bool bch_token_aware = 8;    // encode BCH CashAddr as token-aware (z/r) per CHIP-2022-02
 }
 
 /**
@@ -347,6 +368,8 @@ message TxAck {
             optional bytes script_pubkey = 19;                  // scriptPubKey of the previous output spent by this
                                                                 // input, only set of EXTERNAL inputs
             optional uint32 coinjoin_flags = 20 [default = 0];  // bit field of CoinJoin-specific flags
+            optional BchTokenData bch_token = 21;               // BCH CashTokens data of the UTXO spent by this input
+            optional uint32 bch_sighash_type = 22;              // BCH sighash type override (e.g. 0x61 = SIGHASH_ALL|UTXOS|FORKID)
         }
         /**
          * Structure representing compiled transaction output
@@ -355,6 +378,7 @@ message TxAck {
             required uint64 amount = 1;
             required bytes script_pubkey = 2;
             optional uint32 decred_script_version = 3;  // only for Decred, currently only 0 is supported
+            optional BchTokenData bch_token = 4;        // BCH CashTokens data attached to this output
         }
         /**
          * Structure representing transaction output
@@ -377,6 +401,7 @@ message TxAck {
             optional uint32 orig_index = 11;  // index of the output in the original transaction
                                               // (used when creating a replacement transaction)
             optional uint32 payment_req_index = 12;  // index of the PaymentRequest containing this output
+            optional BchTokenData bch_token = 13;    // BCH CashTokens data attached to this output
         }
     }
 }
@@ -410,6 +435,8 @@ message TxInput {
     optional bytes script_pubkey =
         19;  // scriptPubKey of the previous output spent by this input, only set of EXTERNAL inputs
     optional uint32 coinjoin_flags = 20 [default = 0];  // bit field of CoinJoin-specific flags
+    optional BchTokenData bch_token = 21;               // BCH CashTokens data of the UTXO spent by this input
+    optional uint32 bch_sighash_type = 22;              // BCH sighash type override (e.g. 0x61 = SIGHASH_ALL|UTXOS|FORKID)
 }
 
 /** Data type for transaction output to be signed.
@@ -428,6 +455,7 @@ message TxOutput {
     optional uint32 orig_index = 11;    // index of the output in the original transaction (used when
                                         // creating a replacement transaction)
     optional uint32 payment_req_index = 12;  // index of the PaymentRequest containing this output
+    optional BchTokenData bch_token = 13;    // BCH CashTokens data attached to this output
 }
 
 /** Data type for metadata about previous transaction which contains the UTXO being spent.
@@ -461,7 +489,7 @@ message PrevInput {
     optional uint32 decred_tree = 9;  // only for Decred
 
     // fields that are in use, or have been in the past, in TxInputType
-    reserved 1, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19;
+    reserved 1, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22;
 }
 
 /** Data type for outputs of previous transactions.
@@ -471,6 +499,7 @@ message PrevOutput {
     required uint64 amount = 1;                 // amount sent to this output
     required bytes script_pubkey = 2;           // scriptPubkey of this output
     optional uint32 decred_script_version = 3;  // only for Decred
+    optional BchTokenData bch_token = 4;        // BCH CashTokens data attached to this output
 }
 
 /**
