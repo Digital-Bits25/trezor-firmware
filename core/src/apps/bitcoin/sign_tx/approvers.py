@@ -54,6 +54,26 @@ class Approver:
         # output numbering to be used in confirmation dialogs
         self.external_output_index = 0
 
+        # BCH CashTokens totals per category: category -> [ft_sum, nft_count]
+        self.bch_tokens_in: dict[bytes, list[int]] = {}
+        self.bch_tokens_out: dict[bytes, list[int]] = {}
+
+    def _accumulate_bch_token(
+        self, totals: dict[bytes, list[int]], token: object | None
+    ) -> None:
+        if token is None:
+            return
+        category = bytes(getattr(token, "category"))
+        entry = totals.get(category)
+        if entry is None:
+            entry = [0, 0]
+            totals[category] = entry
+        amount = getattr(token, "amount", None)
+        if amount is not None:
+            entry[0] += amount
+        if getattr(token, "capability", None) is not None:
+            entry[1] += 1
+
     def is_payjoin(self) -> bool:
         # A PayJoin is a replacement transaction which manipulates the external inputs of the
         # original transaction. A replacement transaction is not allowed to remove any inputs from
@@ -65,6 +85,7 @@ class Approver:
         self.total_in += txi.amount
         if txi.orig_hash:
             self.orig_total_in += txi.amount
+        self._accumulate_bch_token(self.bch_tokens_in, getattr(txi, "bch_token", None))
 
     async def add_internal_input(self, txi: TxInput, node: bip32.HDNode) -> None:
         self._add_input(txi)
@@ -87,6 +108,7 @@ class Approver:
     async def _add_output(self, txo: TxOutput, script_pubkey: AnyBytes) -> None:
         self.weight.add_output(script_pubkey)
         self.total_out += txo.amount
+        self._accumulate_bch_token(self.bch_tokens_out, getattr(txo, "bch_token", None))
 
     async def add_payment_request(
         self,
@@ -362,6 +384,14 @@ class BasicApprover(Approver):
 
         if self.change_count > self.MAX_SILENT_CHANGE_COUNT:
             await layout.confirm_change_count_over_threshold(self.change_count)
+
+        if self.bch_tokens_in:
+            for category, (in_ft, in_nft) in self.bch_tokens_in.items():
+                out_ft, out_nft = self.bch_tokens_out.get(category, (0, 0))
+                burned_ft = in_ft - out_ft if in_ft > out_ft else 0
+                burned_nft = in_nft - out_nft if in_nft > out_nft else 0
+                if burned_ft > 0 or burned_nft > 0:
+                    await layout.warn_bch_token_burn(category, burned_ft, burned_nft)
 
         if orig_txs:
             # Replacement transaction.

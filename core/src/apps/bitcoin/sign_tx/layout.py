@@ -85,6 +85,23 @@ async def warn_bch_token_non_token_aware_address(address: str, coin: CoinInfo) -
     )
 
 
+async def warn_bch_token_burn(
+    category: AnyBytes, burned_ft: int, burned_nft: int
+) -> None:
+    parts: list[str] = []
+    if burned_ft > 0:
+        parts.append(f"{format_amount(burned_ft, 0)} FT")
+    if burned_nft > 0:
+        parts.append(f"{burned_nft} NFT")
+    details = ", ".join(parts)
+    await layouts.show_warning(
+        "bch_token_burn",
+        f"CashTokens will be burned ({details}).",
+        subheader=_format_bch_token_category(category),
+        br_code=ButtonRequestType.Warning,
+    )
+
+
 async def confirm_bch_token_output(output: TxOutput) -> None:
     token = getattr(output, "bch_token", None)
     if token is None:
