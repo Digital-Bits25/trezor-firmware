@@ -129,7 +129,7 @@ bch_names = ["Bcash", "Bcash Testnet"]
 coins = {}
 for model in ALL_MODELS:
     coins.setdefault('btc', {})[model] = [c for c in supported_on(model, bitcoin) if c.name in btc_names]
-    coins.setdefault('bch', {})[model] = [c for c in supported_on(model, bitcoin) if c.name in bch_names]
+    coins.setdefault('bch', {})[model] = [c for c in supported_on(model, bitcoin) if c['coin_name'] in bch_names]
     coins.setdefault('alt', {})[model] = [c for c in supported_on(model, bitcoin) if c.name not in btc_names]
 %>\
 def by_name(name: str) -> CoinInfo:
