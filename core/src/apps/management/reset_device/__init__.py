@@ -167,6 +167,7 @@ async def reset_device(msg: ResetDevice) -> Success:
 
 async def _entropy_check(secret: bytes) -> bool:
     """Returns True to indicate that entropy check loop should end."""
+    from trezor import utils
     from trezor.messages import EntropyCheckContinue, EntropyCheckReady, GetPublicKey
     from trezor.wire.context import call_any
 
@@ -191,6 +192,9 @@ async def _entropy_check(secret: bytes) -> bool:
 
         assert GetPublicKey.is_type_of(req)
         req.show_display = False
+        if utils.BCH_ONLY and (not req.coin_name or req.coin_name == "Bitcoin"):
+            req.coin_name = "Bcash"
+            req.ignore_xpub_magic = True
         curve_name = req.ecdsa_curve_name or coininfo.by_name(req.coin_name).curve_name
         keychain = Keychain(seed, curve_name, [paths.AlwaysMatchingSchema])
         msg = await get_public_key(req, keychain=keychain)
