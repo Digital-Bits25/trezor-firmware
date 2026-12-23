@@ -116,6 +116,7 @@ def get_features() -> Features:
         f.bch_only = True
         f.capabilities = [
             Capability.Bitcoin,
+            Capability.Bitcoin_like,
             Capability.BchOnly,
             Capability.BchCashTokens,
             Capability.BchSighashUtxos,

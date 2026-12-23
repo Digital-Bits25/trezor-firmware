@@ -5,6 +5,7 @@
 from trezor import utils
 
 Bitcoin = 1
+Bitcoin_like = 2
 Crypto = 5
 Shamir = 15
 ShamirGroups = 16
@@ -18,7 +19,6 @@ K1N1 = 25
 TouchWakeup = 26
 Miniscript = 29
 if not utils.BITCOIN_ONLY:
-    Bitcoin_like = 2
     Binance = 3
     Cardano = 4
     Ethereum = 7
