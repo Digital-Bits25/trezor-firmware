@@ -176,6 +176,11 @@ def cli() -> None:
     help="Sort pubkeys lexicographically using BIP-67",
 )
 @click.option("-C", "--chunkify", is_flag=True)
+@click.option(
+    "--token-aware",
+    is_flag=True,
+    help="Request CashTokens-aware BCH CashAddr (z/r)",
+)
 @with_session
 def get_address(
     session: Session,
@@ -188,6 +193,7 @@ def get_address(
     multisig_suffix_length: int,
     multisig_sort_pubkeys: bool,
     chunkify: bool,
+    token_aware: bool,
 ) -> str:
     """Get address for specified path.
 
@@ -245,6 +251,7 @@ def get_address(
         multisig=multisig,
         unlock_path=get_unlock_path(address_n),
         chunkify=chunkify,
+        bch_token_aware=token_aware,
     )
 
 
