@@ -382,7 +382,16 @@ def with_keychain(func: HandlerWithCoinInfo[MsgOut]) -> Handler[MsgIn, MsgOut]:
         msg: BitcoinMessage,
         auth_msg: MessageType | None = None,
     ) -> MsgOut:
-        coin = _get_coin_by_name(msg.coin_name)
+        from trezor import utils
+
+        coin_name = msg.coin_name
+        if utils.BCH_ONLY and coin_name == "Testnet":
+            from trezor.messages import GetAddress
+
+            if GetAddress.is_type_of(msg) and not msg.show_display:
+                coin_name = "Bcash Testnet"
+
+        coin = _get_coin_by_name(coin_name)
         extra_schemas = _get_unlock_schemas(msg, auth_msg, coin)
         if SignMessage.is_type_of(msg):
             # Only the export points need granting; leaf patterns are already

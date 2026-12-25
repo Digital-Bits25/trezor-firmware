@@ -25,9 +25,13 @@ async def get_public_key(
 
     coin_name = msg.coin_name or ("Bcash" if utils.BCH_ONLY else "Bitcoin")
     ignore_xpub_magic = msg.ignore_xpub_magic  # local_cache_attribute
-    if utils.BCH_ONLY and coin_name == "Bitcoin":
-        coin_name = "Bcash"
-        ignore_xpub_magic = True
+    if utils.BCH_ONLY:
+        if coin_name == "Bitcoin":
+            coin_name = "Bcash"
+            ignore_xpub_magic = True
+        elif coin_name == "Testnet":
+            coin_name = "Bcash Testnet"
+            ignore_xpub_magic = True
     script_type = msg.script_type or InputScriptType.SPENDADDRESS
     try:
         coin = coininfo.by_name(coin_name)
