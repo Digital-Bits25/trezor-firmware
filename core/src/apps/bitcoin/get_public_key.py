@@ -24,13 +24,17 @@ async def get_public_key(
     lock_manager.touch_idle_timer_if_ble()
 
     coin_name = msg.coin_name or ("Bcash" if utils.BCH_ONLY else "Bitcoin")
-    if utils.BCH_ONLY and msg.ignore_xpub_magic and coin_name == "Bitcoin":
+    ignore_xpub_magic = msg.ignore_xpub_magic  # local_cache_attribute
+    if utils.BCH_ONLY and coin_name == "Bitcoin":
         coin_name = "Bcash"
+        ignore_xpub_magic = True
     script_type = msg.script_type or InputScriptType.SPENDADDRESS
-    coin = coininfo.by_name(coin_name)
+    try:
+        coin = coininfo.by_name(coin_name)
+    except ValueError:
+        raise wire.DataError("Unsupported coin type")
     curve_name = msg.ecdsa_curve_name or coin.curve_name
     address_n = msg.address_n  # local_cache_attribute
-    ignore_xpub_magic = msg.ignore_xpub_magic  # local_cache_attribute
     xpub_magic = coin.xpub_magic  # local_cache_attribute
 
     if msg.show_display and curve_name != coin.curve_name:
