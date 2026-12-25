@@ -99,6 +99,12 @@ class MultisigPubkeysOrder(IntEnum):
     LEXICOGRAPHIC = 1
 
 
+class BchTokenCapability(IntEnum):
+    NONE = 0
+    MUTABLE = 1
+    MINTING = 2
+
+
 class RequestType(IntEnum):
     TXINPUT = 0
     TXOUTPUT = 1
@@ -275,6 +281,10 @@ class Capability(IntEnum):
     TouchWakeup = 26
     Ethereum_EIP7702 = 28
     Miniscript = 29
+    BchOnly = 100
+    BchCashTokens = 101
+    BchSighashUtxos = 102
+    BchP2sh32 = 103
 
 
 class SdProtectOperationType(IntEnum):
@@ -1155,6 +1165,29 @@ class CoinPurchaseMemo(protobuf.MessageType):
         self.mac = mac
 
 
+class BchTokenData(protobuf.MessageType):
+    MESSAGE_WIRE_TYPE = None
+    FIELDS = {
+        1: protobuf.Field("category", "bytes", repeated=False, required=True),
+        2: protobuf.Field("amount", "uint64", repeated=False, required=False, default=None),
+        3: protobuf.Field("capability", "BchTokenCapability", repeated=False, required=False, default=None),
+        4: protobuf.Field("commitment", "bytes", repeated=False, required=False, default=None),
+    }
+
+    def __init__(
+        self,
+        *,
+        category: bytes,
+        amount: int | None = None,
+        capability: BchTokenCapability | None = None,
+        commitment: bytes | None = None,
+    ) -> None:
+        self.category = category
+        self.amount = amount
+        self.capability = capability
+        self.commitment = commitment
+
+
 class MultisigRedeemScriptType(protobuf.MessageType):
     MESSAGE_WIRE_TYPE = None
     FIELDS = {
@@ -1246,6 +1279,7 @@ class GetAddress(protobuf.MessageType):
         5: protobuf.Field("script_type", "InputScriptType", repeated=False, required=False, default=InputScriptType.SPENDADDRESS),
         6: protobuf.Field("ignore_xpub_magic", "bool", repeated=False, required=False, default=None),
         7: protobuf.Field("chunkify", "bool", repeated=False, required=False, default=None),
+        8: protobuf.Field("bch_token_aware", "bool", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -1258,6 +1292,7 @@ class GetAddress(protobuf.MessageType):
         script_type: InputScriptType | None = InputScriptType.SPENDADDRESS,
         ignore_xpub_magic: bool | None = None,
         chunkify: bool | None = None,
+        bch_token_aware: bool | None = None,
     ) -> None:
         self.address_n: Sequence[int] = address_n if address_n is not None else []
         self.coin_name = coin_name
@@ -1266,6 +1301,7 @@ class GetAddress(protobuf.MessageType):
         self.script_type = script_type
         self.ignore_xpub_magic = ignore_xpub_magic
         self.chunkify = chunkify
+        self.bch_token_aware = bch_token_aware
 
 
 class Address(protobuf.MessageType):
@@ -1504,6 +1540,8 @@ class TxInput(protobuf.MessageType):
         18: protobuf.Field("decred_staking_spend", "DecredStakingSpendType", repeated=False, required=False, default=None),
         19: protobuf.Field("script_pubkey", "bytes", repeated=False, required=False, default=None),
         20: protobuf.Field("coinjoin_flags", "uint32", repeated=False, required=False, default=0),
+        21: protobuf.Field("bch_token", "BchTokenData", repeated=False, required=False, default=None),
+        22: protobuf.Field("bch_sighash_type", "uint32", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -1526,6 +1564,8 @@ class TxInput(protobuf.MessageType):
         decred_staking_spend: DecredStakingSpendType | None = None,
         script_pubkey: bytes | None = None,
         coinjoin_flags: int | None = 0,
+        bch_token: BchTokenData | None = None,
+        bch_sighash_type: int | None = None,
     ) -> None:
         self.address_n: Sequence[int] = address_n if address_n is not None else []
         self.prev_hash = prev_hash
@@ -1544,6 +1584,8 @@ class TxInput(protobuf.MessageType):
         self.decred_staking_spend = decred_staking_spend
         self.script_pubkey = script_pubkey
         self.coinjoin_flags = coinjoin_flags
+        self.bch_token = bch_token
+        self.bch_sighash_type = bch_sighash_type
 
 
 class TxOutput(protobuf.MessageType):
@@ -1558,6 +1600,7 @@ class TxOutput(protobuf.MessageType):
         10: protobuf.Field("orig_hash", "bytes", repeated=False, required=False, default=None),
         11: protobuf.Field("orig_index", "uint32", repeated=False, required=False, default=None),
         12: protobuf.Field("payment_req_index", "uint32", repeated=False, required=False, default=None),
+        13: protobuf.Field("bch_token", "BchTokenData", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -1572,6 +1615,7 @@ class TxOutput(protobuf.MessageType):
         orig_hash: bytes | None = None,
         orig_index: int | None = None,
         payment_req_index: int | None = None,
+        bch_token: BchTokenData | None = None,
     ) -> None:
         self.address_n: Sequence[int] = address_n if address_n is not None else []
         self.amount = amount
@@ -1582,6 +1626,7 @@ class TxOutput(protobuf.MessageType):
         self.orig_hash = orig_hash
         self.orig_index = orig_index
         self.payment_req_index = payment_req_index
+        self.bch_token = bch_token
 
 
 class PrevTx(protobuf.MessageType):
@@ -1654,6 +1699,7 @@ class PrevOutput(protobuf.MessageType):
         1: protobuf.Field("amount", "uint64", repeated=False, required=True),
         2: protobuf.Field("script_pubkey", "bytes", repeated=False, required=True),
         3: protobuf.Field("decred_script_version", "uint32", repeated=False, required=False, default=None),
+        4: protobuf.Field("bch_token", "BchTokenData", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -1662,10 +1708,12 @@ class PrevOutput(protobuf.MessageType):
         amount: int,
         script_pubkey: bytes,
         decred_script_version: int | None = None,
+        bch_token: BchTokenData | None = None,
     ) -> None:
         self.amount = amount
         self.script_pubkey = script_pubkey
         self.decred_script_version = decred_script_version
+        self.bch_token = bch_token
 
 
 class TxAckInput(protobuf.MessageType):
@@ -1995,6 +2043,8 @@ class TxInputType(protobuf.MessageType):
         18: protobuf.Field("decred_staking_spend", "DecredStakingSpendType", repeated=False, required=False, default=None),
         19: protobuf.Field("script_pubkey", "bytes", repeated=False, required=False, default=None),
         20: protobuf.Field("coinjoin_flags", "uint32", repeated=False, required=False, default=0),
+        21: protobuf.Field("bch_token", "BchTokenData", repeated=False, required=False, default=None),
+        22: protobuf.Field("bch_sighash_type", "uint32", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -2017,6 +2067,8 @@ class TxInputType(protobuf.MessageType):
         decred_staking_spend: DecredStakingSpendType | None = None,
         script_pubkey: bytes | None = None,
         coinjoin_flags: int | None = 0,
+        bch_token: BchTokenData | None = None,
+        bch_sighash_type: int | None = None,
     ) -> None:
         self.address_n: Sequence[int] = address_n if address_n is not None else []
         self.prev_hash = prev_hash
@@ -2035,6 +2087,8 @@ class TxInputType(protobuf.MessageType):
         self.decred_staking_spend = decred_staking_spend
         self.script_pubkey = script_pubkey
         self.coinjoin_flags = coinjoin_flags
+        self.bch_token = bch_token
+        self.bch_sighash_type = bch_sighash_type
 
 
 class TxOutputBinType(protobuf.MessageType):
@@ -2043,6 +2097,7 @@ class TxOutputBinType(protobuf.MessageType):
         1: protobuf.Field("amount", "uint64", repeated=False, required=True),
         2: protobuf.Field("script_pubkey", "bytes", repeated=False, required=True),
         3: protobuf.Field("decred_script_version", "uint32", repeated=False, required=False, default=None),
+        4: protobuf.Field("bch_token", "BchTokenData", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -2051,10 +2106,12 @@ class TxOutputBinType(protobuf.MessageType):
         amount: int,
         script_pubkey: bytes,
         decred_script_version: int | None = None,
+        bch_token: BchTokenData | None = None,
     ) -> None:
         self.amount = amount
         self.script_pubkey = script_pubkey
         self.decred_script_version = decred_script_version
+        self.bch_token = bch_token
 
 
 class TxOutputType(protobuf.MessageType):
@@ -2069,6 +2126,7 @@ class TxOutputType(protobuf.MessageType):
         10: protobuf.Field("orig_hash", "bytes", repeated=False, required=False, default=None),
         11: protobuf.Field("orig_index", "uint32", repeated=False, required=False, default=None),
         12: protobuf.Field("payment_req_index", "uint32", repeated=False, required=False, default=None),
+        13: protobuf.Field("bch_token", "BchTokenData", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -2083,6 +2141,7 @@ class TxOutputType(protobuf.MessageType):
         orig_hash: bytes | None = None,
         orig_index: int | None = None,
         payment_req_index: int | None = None,
+        bch_token: BchTokenData | None = None,
     ) -> None:
         self.address_n: Sequence[int] = address_n if address_n is not None else []
         self.amount = amount
@@ -2093,6 +2152,7 @@ class TxOutputType(protobuf.MessageType):
         self.orig_hash = orig_hash
         self.orig_index = orig_index
         self.payment_req_index = payment_req_index
+        self.bch_token = bch_token
 
 
 class TxAckInputWrapper(protobuf.MessageType):
@@ -3382,6 +3442,7 @@ class Features(protobuf.MessageType):
         60: protobuf.Field("wireless_connected", "bool", repeated=False, required=False, default=None),
         63: protobuf.Field("tap_to_wake", "bool", repeated=False, required=False, default=None),
         64: protobuf.Field("max_passphrase_len", "uint32", repeated=False, required=False, default=50),
+        200: protobuf.Field("bch_only", "bool", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -3449,6 +3510,7 @@ class Features(protobuf.MessageType):
         wireless_connected: bool | None = None,
         tap_to_wake: bool | None = None,
         max_passphrase_len: int | None = 50,
+        bch_only: bool | None = None,
     ) -> None:
         self.capabilities: Sequence[Capability] = capabilities if capabilities is not None else []
         self.major_version = major_version
@@ -3512,6 +3574,7 @@ class Features(protobuf.MessageType):
         self.wireless_connected = wireless_connected
         self.tap_to_wake = tap_to_wake
         self.max_passphrase_len = max_passphrase_len
+        self.bch_only = bch_only
 
 
 class LockDevice(protobuf.MessageType):

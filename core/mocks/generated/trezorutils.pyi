@@ -314,6 +314,8 @@ EMULATOR: bool
 """Whether the firmware is running in the emulator."""
 BITCOIN_ONLY: bool
 """Whether the firmware is Bitcoin-only."""
+BCH_ONLY: bool
+"""Whether the firmware is Bitcoin Cash-only."""
 UI_LAYOUT: str
 """UI layout identifier (BOLT/CAESAR/DELIZIA/ECKHART)."""
 USE_THP: bool

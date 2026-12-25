@@ -88,6 +88,11 @@ if TYPE_CHECKING:
         PRESERVED = 0
         LEXICOGRAPHIC = 1
 
+    class BchTokenCapability(IntEnum):
+        NONE = 0
+        MUTABLE = 1
+        MINTING = 2
+
     class RequestType(IntEnum):
         TXINPUT = 0
         TXOUTPUT = 1
@@ -243,6 +248,10 @@ if TYPE_CHECKING:
         TouchWakeup = 26
         Ethereum_EIP7702 = 28
         Miniscript = 29
+        BchOnly = 100
+        BchCashTokens = 101
+        BchSighashUtxos = 102
+        BchP2sh32 = 103
 
     class SdProtectOperationType(IntEnum):
         DISABLE = 0

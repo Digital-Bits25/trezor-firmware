@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from trezor.enums import BackupAvailability  # noqa: F401
     from trezor.enums import BackupMethod  # noqa: F401
     from trezor.enums import BackupType  # noqa: F401
+    from trezor.enums import BchTokenCapability  # noqa: F401
     from trezor.enums import BootCommand  # noqa: F401
     from trezor.enums import ButtonRequestType  # noqa: F401
     from trezor.enums import Capability  # noqa: F401
@@ -389,6 +390,26 @@ if TYPE_CHECKING:
         def is_type_of(cls, msg: Any) -> TypeGuard["CoinPurchaseMemo"]:
             return isinstance(msg, cls)
 
+    class BchTokenData(protobuf.MessageType):
+        category: "AnyBytes"
+        amount: "int | None"
+        capability: "BchTokenCapability | None"
+        commitment: "AnyBytes | None"
+
+        def __init__(
+            self,
+            *,
+            category: "AnyBytes",
+            amount: "int | None" = None,
+            capability: "BchTokenCapability | None" = None,
+            commitment: "AnyBytes | None" = None,
+        ) -> None:
+            pass
+
+        @classmethod
+        def is_type_of(cls, msg: Any) -> TypeGuard["BchTokenData"]:
+            return isinstance(msg, cls)
+
     class MultisigRedeemScriptType(protobuf.MessageType):
         pubkeys: "list[HDNodePathType]"
         signatures: "list[AnyBytes]"
@@ -465,6 +486,7 @@ if TYPE_CHECKING:
         script_type: "InputScriptType"
         ignore_xpub_magic: "bool | None"
         chunkify: "bool | None"
+        bch_token_aware: "bool | None"
 
         def __init__(
             self,
@@ -476,6 +498,7 @@ if TYPE_CHECKING:
             script_type: "InputScriptType | None" = None,
             ignore_xpub_magic: "bool | None" = None,
             chunkify: "bool | None" = None,
+            bch_token_aware: "bool | None" = None,
         ) -> None:
             pass
 
@@ -671,6 +694,8 @@ if TYPE_CHECKING:
         decred_staking_spend: "DecredStakingSpendType | None"
         script_pubkey: "AnyBytes | None"
         coinjoin_flags: "int"
+        bch_token: "BchTokenData | None"
+        bch_sighash_type: "int | None"
 
         def __init__(
             self,
@@ -692,6 +717,8 @@ if TYPE_CHECKING:
             decred_staking_spend: "DecredStakingSpendType | None" = None,
             script_pubkey: "AnyBytes | None" = None,
             coinjoin_flags: "int | None" = None,
+            bch_token: "BchTokenData | None" = None,
+            bch_sighash_type: "int | None" = None,
         ) -> None:
             pass
 
@@ -709,6 +736,7 @@ if TYPE_CHECKING:
         orig_hash: "AnyBytes | None"
         orig_index: "int | None"
         payment_req_index: "int | None"
+        bch_token: "BchTokenData | None"
 
         def __init__(
             self,
@@ -722,6 +750,7 @@ if TYPE_CHECKING:
             orig_hash: "AnyBytes | None" = None,
             orig_index: "int | None" = None,
             payment_req_index: "int | None" = None,
+            bch_token: "BchTokenData | None" = None,
         ) -> None:
             pass
 
@@ -785,6 +814,7 @@ if TYPE_CHECKING:
         amount: "int"
         script_pubkey: "AnyBytes"
         decred_script_version: "int | None"
+        bch_token: "BchTokenData | None"
 
         def __init__(
             self,
@@ -792,6 +822,7 @@ if TYPE_CHECKING:
             amount: "int",
             script_pubkey: "AnyBytes",
             decred_script_version: "int | None" = None,
+            bch_token: "BchTokenData | None" = None,
         ) -> None:
             pass
 
@@ -2123,6 +2154,7 @@ if TYPE_CHECKING:
         wireless_connected: "bool | None"
         tap_to_wake: "bool | None"
         max_passphrase_len: "int"
+        bch_only: "bool | None"
 
         def __init__(
             self,
@@ -2188,6 +2220,7 @@ if TYPE_CHECKING:
             wireless_connected: "bool | None" = None,
             tap_to_wake: "bool | None" = None,
             max_passphrase_len: "int | None" = None,
+            bch_only: "bool | None" = None,
         ) -> None:
             pass
 

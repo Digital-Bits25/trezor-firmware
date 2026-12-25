@@ -18,6 +18,10 @@ NFC = 23
 K1N1 = 25
 TouchWakeup = 26
 Miniscript = 29
+BchOnly = 100
+BchCashTokens = 101
+BchSighashUtxos = 102
+BchP2sh32 = 103
 if not utils.BITCOIN_ONLY:
     Binance = 3
     Cardano = 4
