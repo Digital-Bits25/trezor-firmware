@@ -76,7 +76,7 @@ message BchTokenData {
     required bytes category = 1;                 // 32-byte token category ID (big-endian / txid display order; reversed on wire)
     optional uint64 amount = 2;                  // fungible token amount (1..9223372036854775807); omitted if no fungible tokens
     optional BchTokenCapability capability = 3;  // NFT capability; omitted if no NFT is present
-    optional bytes commitment = 4;               // NFT commitment (0..40 bytes); only valid when capability is set
+    optional bytes commitment = 4;               // NFT commitment (0..128 bytes); only valid when capability is set
 }
 
 /**

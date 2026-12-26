@@ -37,7 +37,7 @@ BCH_TOKEN_PREFIX = const(0xEF)
 BCH_TOKEN_HAS_AMOUNT = const(0x10)
 BCH_TOKEN_HAS_NFT = const(0x20)
 BCH_TOKEN_HAS_COMMITMENT_LENGTH = const(0x40)
-BCH_TOKEN_MAX_COMMITMENT_LEN = const(40)
+BCH_TOKEN_MAX_COMMITMENT_LEN = const(128)  # May 2026 BCH upgrade (originally 40)
 BCH_TOKEN_MAX_AMOUNT = 0x7FFF_FFFF_FFFF_FFFF  # 9223372036854775807
 
 
@@ -93,8 +93,8 @@ def bch_token_prefix_bytes(token: object | None) -> bytes:
             raise DataError("Invalid CashToken fungible amount")
         bitfield |= BCH_TOKEN_HAS_AMOUNT
 
-    # Max prefix size: 1 (0xEF) + 32 (category) + 1 (bitfield) + 1 (len) + 40 (commitment) + 9 (amount) = 84
-    buf = empty_bytearray(84)
+    # Max prefix size: 1 (0xEF) + 32 (category) + 1 (bitfield) + 1 (len) + 128 (commitment) + 9 (amount) = 172
+    buf = empty_bytearray(172)
     write_uint8(buf, BCH_TOKEN_PREFIX)
     write_bytes_reversed(buf, category, TX_HASH_SIZE)
     write_uint8(buf, bitfield)
