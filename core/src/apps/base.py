@@ -121,6 +121,7 @@ def get_features() -> Features:
             Capability.BchCashTokens,
             Capability.BchSighashUtxos,
             Capability.BchP2sh32,
+            Capability.BchTokenMetadata,
             Capability.Crypto,
             Capability.Shamir,
             Capability.ShamirGroups,

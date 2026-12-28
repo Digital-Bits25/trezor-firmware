@@ -59,27 +59,18 @@ def account_label(coin: CoinInfo, address_n: Bip32Path | None) -> str:
         ) or address_n_to_str(address_n)
 
 
-def _format_bch_token_category(category: AnyBytes) -> str:
-    cat_hex = bytes(category).hex()
-    if len(cat_hex) > 27:
-        return cat_hex[:12] + "..." + cat_hex[-12:]
-    return cat_hex
-
-
-def _format_bch_token_capability(capability: int) -> str:
-    if capability == 0:
-        return "None (immutable)"
-    if capability == 1:
-        return "Mutable"
-    if capability == 2:
-        return "Minting"
-    return f"Unknown ({capability})"
-
-
 async def warn_bch_token_non_token_aware_address(address: str, coin: CoinInfo) -> None:
+    from .. import bch_token_ui
+
+    es = bch_token_ui.is_spanish()
+    msg = (
+        "La dirección no soporta CashTokens. Los tokens podrían perderse."
+        if es
+        else "Address is not CashTokens-aware. Tokens may be lost."
+    )
     await layouts.show_warning(
         "bch_token_non_token_aware",
-        "Address is not CashTokens-aware. Tokens may be lost.",
+        msg,
         subheader=addresses.address_short(coin, address),
         br_code=ButtonRequestType.Warning,
     )
@@ -88,16 +79,24 @@ async def warn_bch_token_non_token_aware_address(address: str, coin: CoinInfo) -
 async def warn_bch_token_burn(
     category: AnyBytes, burned_ft: int, burned_nft: int
 ) -> None:
+    from .. import bch_token_ui
+
+    es = bch_token_ui.is_spanish()
     parts: list[str] = []
     if burned_ft > 0:
         parts.append(f"{format_amount(burned_ft, 0)} FT")
     if burned_nft > 0:
         parts.append(f"{burned_nft} NFT")
     details = ", ".join(parts)
+    msg = (
+        f"Se quemarán CashTokens ({details})."
+        if es
+        else f"CashTokens will be burned ({details})."
+    )
     await layouts.show_warning(
         "bch_token_burn",
-        f"CashTokens will be burned ({details}).",
-        subheader=_format_bch_token_category(category),
+        msg,
+        subheader=bch_token_ui.format_category_short(category),
         br_code=ButtonRequestType.Warning,
     )
 
@@ -107,19 +106,67 @@ async def confirm_bch_token_output(output: TxOutput) -> None:
     if token is None:
         return
 
+    from .. import bch_token_ui
+
+    es = bch_token_ui.is_spanish()
     props: list[StrPropertyType] = [
-        ("Category", _format_bch_token_category(token.category), True),
+        (
+            "Categoría" if es else "Category",
+            bch_token_ui.format_category_short(token.category),
+            True,
+        ),
     ]
     amount = getattr(token, "amount", None)
     if amount is not None:
-        props.append(("Token amount", format_amount(amount, 0), True))
+        decimals = bch_token_ui.parse_host_decimals(getattr(token, "decimals", None))
+        symbol = bch_token_ui.sanitize_host_text(
+            getattr(token, "symbol", None), bch_token_ui.MAX_SYMBOL_LEN
+        )
+        host_amt = bch_token_ui.format_host_amount(amount, decimals, symbol)
+        if host_amt is not None:
+            props.append(
+                (
+                    "Monto (no verif.)" if es else "Amount (unverified)",
+                    host_amt,
+                    True,
+                )
+            )
+            props.append(
+                (
+                    "Monto exacto (raw)" if es else "Raw amount",
+                    format_amount(amount, 0),
+                    True,
+                )
+            )
+        else:
+            props.append(
+                (
+                    "Monto del token" if es else "Token amount",
+                    format_amount(amount, 0),
+                    True,
+                )
+            )
 
     capability = getattr(token, "capability", None)
     if capability is not None:
-        props.append(("NFT capability", _format_bch_token_capability(capability), False))
+        props.append(
+            (
+                "Capacidad NFT" if es else "NFT capability",
+                bch_token_ui.format_capability(capability, es),
+                False,
+            )
+        )
         commitment = getattr(token, "commitment", None)
         if commitment:
-            props.append(("NFT commitment", bytes(commitment).hex(), True))
+            props.append(
+                (
+                    "Commitment NFT" if es else "NFT commitment",
+                    bytes(commitment).hex(),
+                    True,
+                )
+            )
+
+    props.extend(bch_token_ui.build_host_metadata_props(token, es, mark_unverified=True))
 
     await layouts.confirm_properties(
         "confirm_bch_token",

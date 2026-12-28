@@ -1208,6 +1208,8 @@ impl<'a> MpyBuilder<'a> {
         files.remove(src, "apps/bitcoin/sign_tx/decred.py");
         files.remove(src, "apps/bitcoin/sign_tx/bitcoinlike.py");
         files.remove(src, "apps/bitcoin/sign_tx/zcash_v4.py");
+        files.remove(src, "apps/bitcoin/bch_token_ui.py");
+        files.remove(src, "apps/bitcoin/verify_bch_token.py");
 
         files.add(src, "apps/evolu/*.py")?;
 
@@ -1282,6 +1284,8 @@ impl<'a> MpyBuilder<'a> {
 
         if cfg!(any(feature = "universal_fw", feature = "bch_only")) {
             files.add(src, "apps/bitcoin/sign_tx/bitcoinlike.py")?;
+            files.add(src, "apps/bitcoin/bch_token_ui.py")?;
+            files.add(src, "apps/bitcoin/verify_bch_token.py")?;
         }
 
         if cfg!(not(feature = "pyopt")) && cfg!(feature = "emulator") {

@@ -22,6 +22,7 @@ BchOnly = 100
 BchCashTokens = 101
 BchSighashUtxos = 102
 BchP2sh32 = 103
+BchTokenMetadata = 104
 if not utils.BITCOIN_ONLY:
     Binance = 3
     Cardano = 4

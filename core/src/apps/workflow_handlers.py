@@ -97,6 +97,8 @@ def _find_message_handler_module(msg_type: int) -> str:
         return "apps.bitcoin.sign_message"
     if msg_type == MessageType.VerifyMessage:
         return "apps.bitcoin.verify_message"
+    if (not utils.BITCOIN_ONLY or utils.BCH_ONLY) and msg_type == MessageType.BchVerifyToken:
+        return "apps.bitcoin.verify_bch_token"
 
     # extapp
     if utils.USE_APP_LOADING:

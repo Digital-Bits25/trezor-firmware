@@ -203,6 +203,7 @@ message Features {
         Capability_BchCashTokens = 101 [(bitcoin_only) = true];    // CashTokens (CHIP-2022-02)
         Capability_BchSighashUtxos = 102 [(bitcoin_only) = true];  // SIGHASH_UTXOS (0x20 | 0x40)
         Capability_BchP2sh32 = 103 [(bitcoin_only) = true];        // P2SH32 (CHIP-2022-05)
+        Capability_BchTokenMetadata = 104 [(bitcoin_only) = true];  // Host CashToken metadata display & BchVerifyToken
     }
 }
 

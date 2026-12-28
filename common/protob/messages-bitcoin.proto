@@ -77,6 +77,11 @@ message BchTokenData {
     optional uint64 amount = 2;                  // fungible token amount (1..9223372036854775807); omitted if no fungible tokens
     optional BchTokenCapability capability = 3;  // NFT capability; omitted if no NFT is present
     optional bytes commitment = 4;               // NFT commitment (0..128 bytes); only valid when capability is set
+    optional string name = 5;                    // optional unverified host/BCMR display name (max 40 chars)
+    optional string symbol = 6;                  // optional unverified host/BCMR ticker symbol (max 26 chars)
+    optional uint32 decimals = 7;                // optional unverified host/BCMR decimals (0..18)
+    optional string description = 8;             // optional unverified host/BCMR description (max 140 chars)
+    optional string bcmr_status = 9;             // optional unverified host BCMR status/source note (max 64 chars)
 }
 
 /**
@@ -656,4 +661,37 @@ message AuthorizeCoinJoin {
     optional InputScriptType script_type = 7
         [default = SPENDADDRESS];  // used to distinguish between various address formats (non-segwit, segwit, etc.)
     optional AmountUnit amount_unit = 8 [default = BITCOIN];  // show amounts in
+}
+
+/**
+ * Request: Cryptographically verify BCH token-aware address and CashToken UTXO on device
+ * @start
+ * @next BchVerifiedToken
+ * @next Failure
+ */
+message BchVerifyToken {
+    repeated uint32 address_n = 1;                       // BIP-32 path to derive token-aware address
+    optional string coin_name = 2 [default = 'Bcash'];   // coin to use (Bcash / Bcash Testnet)
+    optional MultisigRedeemScriptType multisig = 3;      // multisig details if P2SH multisig address
+    optional InputScriptType script_type = 4
+        [default = SPENDADDRESS];                        // input script type matching the derived address
+    optional BchTokenData token = 5;                     // expected category + optional unverified host/BCMR metadata
+    optional bytes prev_tx = 6;                          // raw serialized BCH tx holding the token output (max 32768 B)
+    optional uint32 prev_index = 7;                      // output index inside prev_tx holding the token
+    optional bytes expected_tx_hash = 8;                 // optional 32-byte display-order txid to check against sha256d(prev_tx)
+    optional bool chunkify = 9;                          // display address in chunks of 4 characters
+}
+
+/**
+ * Response: Cryptographically verified token-aware address and CashToken details
+ * @end
+ */
+message BchVerifiedToken {
+    required string address = 1;                 // derived token-aware CashAddr (z/r)
+    optional bytes category = 2;                 // 32-byte category ID (display order)
+    optional bytes tx_hash = 3;                  // verified 32-byte display-order txid (when prev_tx verified)
+    optional uint64 amount = 4;                  // fungible token raw integer amount
+    optional BchTokenCapability capability = 5;  // NFT capability
+    optional bytes commitment = 6;               // NFT commitment
+    required bool utxo_verified = 7;             // true iff prev_tx + vout + scriptPubKey + 0xEF prefix were verified on device
 }
