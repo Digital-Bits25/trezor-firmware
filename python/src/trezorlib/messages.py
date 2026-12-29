@@ -285,6 +285,7 @@ class Capability(IntEnum):
     BchCashTokens = 101
     BchSighashUtxos = 102
     BchP2sh32 = 103
+    BchTokenMetadata = 104
 
 
 class SdProtectOperationType(IntEnum):
@@ -623,6 +624,8 @@ class MessageType(IntEnum):
     GetOwnershipProof = 49
     OwnershipProof = 50
     AuthorizeCoinJoin = 51
+    BchVerifyToken = 2300
+    BchVerifiedToken = 2301
     CipherKeyValue = 23
     CipheredKeyValue = 48
     SignIdentity = 53
@@ -1172,6 +1175,11 @@ class BchTokenData(protobuf.MessageType):
         2: protobuf.Field("amount", "uint64", repeated=False, required=False, default=None),
         3: protobuf.Field("capability", "BchTokenCapability", repeated=False, required=False, default=None),
         4: protobuf.Field("commitment", "bytes", repeated=False, required=False, default=None),
+        5: protobuf.Field("name", "string", repeated=False, required=False, default=None),
+        6: protobuf.Field("symbol", "string", repeated=False, required=False, default=None),
+        7: protobuf.Field("decimals", "uint32", repeated=False, required=False, default=None),
+        8: protobuf.Field("description", "string", repeated=False, required=False, default=None),
+        9: protobuf.Field("bcmr_status", "string", repeated=False, required=False, default=None),
     }
 
     def __init__(
@@ -1181,11 +1189,21 @@ class BchTokenData(protobuf.MessageType):
         amount: int | None = None,
         capability: BchTokenCapability | None = None,
         commitment: bytes | None = None,
+        name: str | None = None,
+        symbol: str | None = None,
+        decimals: int | None = None,
+        description: str | None = None,
+        bcmr_status: str | None = None,
     ) -> None:
         self.category = category
         self.amount = amount
         self.capability = capability
         self.commitment = commitment
+        self.name = name
+        self.symbol = symbol
+        self.decimals = decimals
+        self.description = description
+        self.bcmr_status = bcmr_status
 
 
 class MultisigRedeemScriptType(protobuf.MessageType):
@@ -1882,6 +1900,76 @@ class AuthorizeCoinJoin(protobuf.MessageType):
         self.coin_name = coin_name
         self.script_type = script_type
         self.amount_unit = amount_unit
+
+
+class BchVerifyToken(protobuf.MessageType):
+    MESSAGE_WIRE_TYPE = 2300
+    FIELDS = {
+        1: protobuf.Field("address_n", "uint32", repeated=True, required=False, default=None),
+        2: protobuf.Field("coin_name", "string", repeated=False, required=False, default='Bcash'),
+        3: protobuf.Field("multisig", "MultisigRedeemScriptType", repeated=False, required=False, default=None),
+        4: protobuf.Field("script_type", "InputScriptType", repeated=False, required=False, default=InputScriptType.SPENDADDRESS),
+        5: protobuf.Field("token", "BchTokenData", repeated=False, required=False, default=None),
+        6: protobuf.Field("prev_tx", "bytes", repeated=False, required=False, default=None),
+        7: protobuf.Field("prev_index", "uint32", repeated=False, required=False, default=None),
+        8: protobuf.Field("expected_tx_hash", "bytes", repeated=False, required=False, default=None),
+        9: protobuf.Field("chunkify", "bool", repeated=False, required=False, default=None),
+    }
+
+    def __init__(
+        self,
+        *,
+        address_n: Sequence[int] | None = None,
+        coin_name: str | None = 'Bcash',
+        multisig: MultisigRedeemScriptType | None = None,
+        script_type: InputScriptType | None = InputScriptType.SPENDADDRESS,
+        token: BchTokenData | None = None,
+        prev_tx: bytes | None = None,
+        prev_index: int | None = None,
+        expected_tx_hash: bytes | None = None,
+        chunkify: bool | None = None,
+    ) -> None:
+        self.address_n: Sequence[int] = address_n if address_n is not None else []
+        self.coin_name = coin_name
+        self.multisig = multisig
+        self.script_type = script_type
+        self.token = token
+        self.prev_tx = prev_tx
+        self.prev_index = prev_index
+        self.expected_tx_hash = expected_tx_hash
+        self.chunkify = chunkify
+
+
+class BchVerifiedToken(protobuf.MessageType):
+    MESSAGE_WIRE_TYPE = 2301
+    FIELDS = {
+        1: protobuf.Field("address", "string", repeated=False, required=True),
+        2: protobuf.Field("category", "bytes", repeated=False, required=False, default=None),
+        3: protobuf.Field("tx_hash", "bytes", repeated=False, required=False, default=None),
+        4: protobuf.Field("amount", "uint64", repeated=False, required=False, default=None),
+        5: protobuf.Field("capability", "BchTokenCapability", repeated=False, required=False, default=None),
+        6: protobuf.Field("commitment", "bytes", repeated=False, required=False, default=None),
+        7: protobuf.Field("utxo_verified", "bool", repeated=False, required=True),
+    }
+
+    def __init__(
+        self,
+        *,
+        address: str,
+        utxo_verified: bool,
+        category: bytes | None = None,
+        tx_hash: bytes | None = None,
+        amount: int | None = None,
+        capability: BchTokenCapability | None = None,
+        commitment: bytes | None = None,
+    ) -> None:
+        self.address = address
+        self.utxo_verified = utxo_verified
+        self.category = category
+        self.tx_hash = tx_hash
+        self.amount = amount
+        self.capability = capability
+        self.commitment = commitment
 
 
 class HDNodePathType(protobuf.MessageType):

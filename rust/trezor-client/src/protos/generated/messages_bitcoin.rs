@@ -36,6 +36,16 @@ pub struct BchTokenData {
     pub capability: ::std::option::Option<::protobuf::EnumOrUnknown<BchTokenCapability>>,
     // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchTokenData.commitment)
     pub commitment: ::std::option::Option<::std::vec::Vec<u8>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchTokenData.name)
+    pub name: ::std::option::Option<::std::string::String>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchTokenData.symbol)
+    pub symbol: ::std::option::Option<::std::string::String>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchTokenData.decimals)
+    pub decimals: ::std::option::Option<u32>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchTokenData.description)
+    pub description: ::std::option::Option<::std::string::String>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchTokenData.bcmr_status)
+    pub bcmr_status: ::std::option::Option<::std::string::String>,
     // special fields
     // @@protoc_insertion_point(special_field:hw.trezor.messages.bitcoin.BchTokenData.special_fields)
     pub special_fields: ::protobuf::SpecialFields,
@@ -165,8 +175,171 @@ impl BchTokenData {
         self.commitment.take().unwrap_or_else(|| ::std::vec::Vec::new())
     }
 
+    // optional string name = 5;
+
+    pub fn name(&self) -> &str {
+        match self.name.as_ref() {
+            Some(v) => v,
+            None => "",
+        }
+    }
+
+    pub fn clear_name(&mut self) {
+        self.name = ::std::option::Option::None;
+    }
+
+    pub fn has_name(&self) -> bool {
+        self.name.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_name(&mut self, v: ::std::string::String) {
+        self.name = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_name(&mut self) -> &mut ::std::string::String {
+        if self.name.is_none() {
+            self.name = ::std::option::Option::Some(::std::string::String::new());
+        }
+        self.name.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_name(&mut self) -> ::std::string::String {
+        self.name.take().unwrap_or_else(|| ::std::string::String::new())
+    }
+
+    // optional string symbol = 6;
+
+    pub fn symbol(&self) -> &str {
+        match self.symbol.as_ref() {
+            Some(v) => v,
+            None => "",
+        }
+    }
+
+    pub fn clear_symbol(&mut self) {
+        self.symbol = ::std::option::Option::None;
+    }
+
+    pub fn has_symbol(&self) -> bool {
+        self.symbol.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_symbol(&mut self, v: ::std::string::String) {
+        self.symbol = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_symbol(&mut self) -> &mut ::std::string::String {
+        if self.symbol.is_none() {
+            self.symbol = ::std::option::Option::Some(::std::string::String::new());
+        }
+        self.symbol.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_symbol(&mut self) -> ::std::string::String {
+        self.symbol.take().unwrap_or_else(|| ::std::string::String::new())
+    }
+
+    // optional uint32 decimals = 7;
+
+    pub fn decimals(&self) -> u32 {
+        self.decimals.unwrap_or(0)
+    }
+
+    pub fn clear_decimals(&mut self) {
+        self.decimals = ::std::option::Option::None;
+    }
+
+    pub fn has_decimals(&self) -> bool {
+        self.decimals.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_decimals(&mut self, v: u32) {
+        self.decimals = ::std::option::Option::Some(v);
+    }
+
+    // optional string description = 8;
+
+    pub fn description(&self) -> &str {
+        match self.description.as_ref() {
+            Some(v) => v,
+            None => "",
+        }
+    }
+
+    pub fn clear_description(&mut self) {
+        self.description = ::std::option::Option::None;
+    }
+
+    pub fn has_description(&self) -> bool {
+        self.description.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_description(&mut self, v: ::std::string::String) {
+        self.description = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_description(&mut self) -> &mut ::std::string::String {
+        if self.description.is_none() {
+            self.description = ::std::option::Option::Some(::std::string::String::new());
+        }
+        self.description.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_description(&mut self) -> ::std::string::String {
+        self.description.take().unwrap_or_else(|| ::std::string::String::new())
+    }
+
+    // optional string bcmr_status = 9;
+
+    pub fn bcmr_status(&self) -> &str {
+        match self.bcmr_status.as_ref() {
+            Some(v) => v,
+            None => "",
+        }
+    }
+
+    pub fn clear_bcmr_status(&mut self) {
+        self.bcmr_status = ::std::option::Option::None;
+    }
+
+    pub fn has_bcmr_status(&self) -> bool {
+        self.bcmr_status.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_bcmr_status(&mut self, v: ::std::string::String) {
+        self.bcmr_status = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_bcmr_status(&mut self) -> &mut ::std::string::String {
+        if self.bcmr_status.is_none() {
+            self.bcmr_status = ::std::option::Option::Some(::std::string::String::new());
+        }
+        self.bcmr_status.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_bcmr_status(&mut self) -> ::std::string::String {
+        self.bcmr_status.take().unwrap_or_else(|| ::std::string::String::new())
+    }
+
     fn generated_message_descriptor_data() -> ::protobuf::reflect::GeneratedMessageDescriptorData {
-        let mut fields = ::std::vec::Vec::with_capacity(4);
+        let mut fields = ::std::vec::Vec::with_capacity(9);
         let mut oneofs = ::std::vec::Vec::with_capacity(0);
         fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
             "category",
@@ -187,6 +360,31 @@ impl BchTokenData {
             "commitment",
             |m: &BchTokenData| { &m.commitment },
             |m: &mut BchTokenData| { &mut m.commitment },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "name",
+            |m: &BchTokenData| { &m.name },
+            |m: &mut BchTokenData| { &mut m.name },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "symbol",
+            |m: &BchTokenData| { &m.symbol },
+            |m: &mut BchTokenData| { &mut m.symbol },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "decimals",
+            |m: &BchTokenData| { &m.decimals },
+            |m: &mut BchTokenData| { &mut m.decimals },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "description",
+            |m: &BchTokenData| { &m.description },
+            |m: &mut BchTokenData| { &mut m.description },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "bcmr_status",
+            |m: &BchTokenData| { &m.bcmr_status },
+            |m: &mut BchTokenData| { &mut m.bcmr_status },
         ));
         ::protobuf::reflect::GeneratedMessageDescriptorData::new_2::<BchTokenData>(
             "BchTokenData",
@@ -221,6 +419,21 @@ impl ::protobuf::Message for BchTokenData {
                 34 => {
                     self.commitment = ::std::option::Option::Some(is.read_bytes()?);
                 },
+                42 => {
+                    self.name = ::std::option::Option::Some(is.read_string()?);
+                },
+                50 => {
+                    self.symbol = ::std::option::Option::Some(is.read_string()?);
+                },
+                56 => {
+                    self.decimals = ::std::option::Option::Some(is.read_uint32()?);
+                },
+                66 => {
+                    self.description = ::std::option::Option::Some(is.read_string()?);
+                },
+                74 => {
+                    self.bcmr_status = ::std::option::Option::Some(is.read_string()?);
+                },
                 tag => {
                     ::protobuf::rt::read_unknown_or_skip_group(tag, is, self.special_fields.mut_unknown_fields())?;
                 },
@@ -245,6 +458,21 @@ impl ::protobuf::Message for BchTokenData {
         if let Some(v) = self.commitment.as_ref() {
             my_size += ::protobuf::rt::bytes_size(4, &v);
         }
+        if let Some(v) = self.name.as_ref() {
+            my_size += ::protobuf::rt::string_size(5, &v);
+        }
+        if let Some(v) = self.symbol.as_ref() {
+            my_size += ::protobuf::rt::string_size(6, &v);
+        }
+        if let Some(v) = self.decimals {
+            my_size += ::protobuf::rt::uint32_size(7, v);
+        }
+        if let Some(v) = self.description.as_ref() {
+            my_size += ::protobuf::rt::string_size(8, &v);
+        }
+        if let Some(v) = self.bcmr_status.as_ref() {
+            my_size += ::protobuf::rt::string_size(9, &v);
+        }
         my_size += ::protobuf::rt::unknown_fields_size(self.special_fields.unknown_fields());
         self.special_fields.cached_size().set(my_size as u32);
         my_size
@@ -262,6 +490,21 @@ impl ::protobuf::Message for BchTokenData {
         }
         if let Some(v) = self.commitment.as_ref() {
             os.write_bytes(4, v)?;
+        }
+        if let Some(v) = self.name.as_ref() {
+            os.write_string(5, v)?;
+        }
+        if let Some(v) = self.symbol.as_ref() {
+            os.write_string(6, v)?;
+        }
+        if let Some(v) = self.decimals {
+            os.write_uint32(7, v)?;
+        }
+        if let Some(v) = self.description.as_ref() {
+            os.write_string(8, v)?;
+        }
+        if let Some(v) = self.bcmr_status.as_ref() {
+            os.write_string(9, v)?;
         }
         os.write_unknown_fields(self.special_fields.unknown_fields())?;
         ::std::result::Result::Ok(())
@@ -284,6 +527,11 @@ impl ::protobuf::Message for BchTokenData {
         self.amount = ::std::option::Option::None;
         self.capability = ::std::option::Option::None;
         self.commitment = ::std::option::Option::None;
+        self.name = ::std::option::Option::None;
+        self.symbol = ::std::option::Option::None;
+        self.decimals = ::std::option::Option::None;
+        self.description = ::std::option::Option::None;
+        self.bcmr_status = ::std::option::Option::None;
         self.special_fields.clear();
     }
 
@@ -293,6 +541,11 @@ impl ::protobuf::Message for BchTokenData {
             amount: ::std::option::Option::None,
             capability: ::std::option::Option::None,
             commitment: ::std::option::Option::None,
+            name: ::std::option::Option::None,
+            symbol: ::std::option::Option::None,
+            decimals: ::std::option::Option::None,
+            description: ::std::option::Option::None,
+            bcmr_status: ::std::option::Option::None,
             special_fields: ::protobuf::SpecialFields::new(),
         };
         &instance
@@ -12421,6 +12674,895 @@ impl ::protobuf::reflect::ProtobufValue for AuthorizeCoinJoin {
     type RuntimeType = ::protobuf::reflect::rt::RuntimeTypeMessage<Self>;
 }
 
+// @@protoc_insertion_point(message:hw.trezor.messages.bitcoin.BchVerifyToken)
+#[derive(PartialEq,Clone,Default,Debug)]
+pub struct BchVerifyToken {
+    // message fields
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.address_n)
+    pub address_n: ::std::vec::Vec<u32>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.coin_name)
+    pub coin_name: ::std::option::Option<::std::string::String>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.multisig)
+    pub multisig: ::protobuf::MessageField<MultisigRedeemScriptType>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.script_type)
+    pub script_type: ::std::option::Option<::protobuf::EnumOrUnknown<InputScriptType>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.token)
+    pub token: ::protobuf::MessageField<BchTokenData>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.prev_tx)
+    pub prev_tx: ::std::option::Option<::std::vec::Vec<u8>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.prev_index)
+    pub prev_index: ::std::option::Option<u32>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.expected_tx_hash)
+    pub expected_tx_hash: ::std::option::Option<::std::vec::Vec<u8>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifyToken.chunkify)
+    pub chunkify: ::std::option::Option<bool>,
+    // special fields
+    // @@protoc_insertion_point(special_field:hw.trezor.messages.bitcoin.BchVerifyToken.special_fields)
+    pub special_fields: ::protobuf::SpecialFields,
+}
+
+impl<'a> ::std::default::Default for &'a BchVerifyToken {
+    fn default() -> &'a BchVerifyToken {
+        <BchVerifyToken as ::protobuf::Message>::default_instance()
+    }
+}
+
+impl BchVerifyToken {
+    pub fn new() -> BchVerifyToken {
+        ::std::default::Default::default()
+    }
+
+    // optional string coin_name = 2;
+
+    pub fn coin_name(&self) -> &str {
+        match self.coin_name.as_ref() {
+            Some(v) => v,
+            None => "Bcash",
+        }
+    }
+
+    pub fn clear_coin_name(&mut self) {
+        self.coin_name = ::std::option::Option::None;
+    }
+
+    pub fn has_coin_name(&self) -> bool {
+        self.coin_name.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_coin_name(&mut self, v: ::std::string::String) {
+        self.coin_name = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_coin_name(&mut self) -> &mut ::std::string::String {
+        if self.coin_name.is_none() {
+            self.coin_name = ::std::option::Option::Some(::std::string::String::new());
+        }
+        self.coin_name.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_coin_name(&mut self) -> ::std::string::String {
+        self.coin_name.take().unwrap_or_else(|| ::std::string::String::new())
+    }
+
+    // optional .hw.trezor.messages.bitcoin.InputScriptType script_type = 4;
+
+    pub fn script_type(&self) -> InputScriptType {
+        match self.script_type {
+            Some(e) => e.enum_value_or(InputScriptType::SPENDADDRESS),
+            None => InputScriptType::SPENDADDRESS,
+        }
+    }
+
+    pub fn clear_script_type(&mut self) {
+        self.script_type = ::std::option::Option::None;
+    }
+
+    pub fn has_script_type(&self) -> bool {
+        self.script_type.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_script_type(&mut self, v: InputScriptType) {
+        self.script_type = ::std::option::Option::Some(::protobuf::EnumOrUnknown::new(v));
+    }
+
+    // optional bytes prev_tx = 6;
+
+    pub fn prev_tx(&self) -> &[u8] {
+        match self.prev_tx.as_ref() {
+            Some(v) => v,
+            None => &[],
+        }
+    }
+
+    pub fn clear_prev_tx(&mut self) {
+        self.prev_tx = ::std::option::Option::None;
+    }
+
+    pub fn has_prev_tx(&self) -> bool {
+        self.prev_tx.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_prev_tx(&mut self, v: ::std::vec::Vec<u8>) {
+        self.prev_tx = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_prev_tx(&mut self) -> &mut ::std::vec::Vec<u8> {
+        if self.prev_tx.is_none() {
+            self.prev_tx = ::std::option::Option::Some(::std::vec::Vec::new());
+        }
+        self.prev_tx.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_prev_tx(&mut self) -> ::std::vec::Vec<u8> {
+        self.prev_tx.take().unwrap_or_else(|| ::std::vec::Vec::new())
+    }
+
+    // optional uint32 prev_index = 7;
+
+    pub fn prev_index(&self) -> u32 {
+        self.prev_index.unwrap_or(0)
+    }
+
+    pub fn clear_prev_index(&mut self) {
+        self.prev_index = ::std::option::Option::None;
+    }
+
+    pub fn has_prev_index(&self) -> bool {
+        self.prev_index.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_prev_index(&mut self, v: u32) {
+        self.prev_index = ::std::option::Option::Some(v);
+    }
+
+    // optional bytes expected_tx_hash = 8;
+
+    pub fn expected_tx_hash(&self) -> &[u8] {
+        match self.expected_tx_hash.as_ref() {
+            Some(v) => v,
+            None => &[],
+        }
+    }
+
+    pub fn clear_expected_tx_hash(&mut self) {
+        self.expected_tx_hash = ::std::option::Option::None;
+    }
+
+    pub fn has_expected_tx_hash(&self) -> bool {
+        self.expected_tx_hash.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_expected_tx_hash(&mut self, v: ::std::vec::Vec<u8>) {
+        self.expected_tx_hash = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_expected_tx_hash(&mut self) -> &mut ::std::vec::Vec<u8> {
+        if self.expected_tx_hash.is_none() {
+            self.expected_tx_hash = ::std::option::Option::Some(::std::vec::Vec::new());
+        }
+        self.expected_tx_hash.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_expected_tx_hash(&mut self) -> ::std::vec::Vec<u8> {
+        self.expected_tx_hash.take().unwrap_or_else(|| ::std::vec::Vec::new())
+    }
+
+    // optional bool chunkify = 9;
+
+    pub fn chunkify(&self) -> bool {
+        self.chunkify.unwrap_or(false)
+    }
+
+    pub fn clear_chunkify(&mut self) {
+        self.chunkify = ::std::option::Option::None;
+    }
+
+    pub fn has_chunkify(&self) -> bool {
+        self.chunkify.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_chunkify(&mut self, v: bool) {
+        self.chunkify = ::std::option::Option::Some(v);
+    }
+
+    fn generated_message_descriptor_data() -> ::protobuf::reflect::GeneratedMessageDescriptorData {
+        let mut fields = ::std::vec::Vec::with_capacity(9);
+        let mut oneofs = ::std::vec::Vec::with_capacity(0);
+        fields.push(::protobuf::reflect::rt::v2::make_vec_simpler_accessor::<_, _>(
+            "address_n",
+            |m: &BchVerifyToken| { &m.address_n },
+            |m: &mut BchVerifyToken| { &mut m.address_n },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "coin_name",
+            |m: &BchVerifyToken| { &m.coin_name },
+            |m: &mut BchVerifyToken| { &mut m.coin_name },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_message_field_accessor::<_, MultisigRedeemScriptType>(
+            "multisig",
+            |m: &BchVerifyToken| { &m.multisig },
+            |m: &mut BchVerifyToken| { &mut m.multisig },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "script_type",
+            |m: &BchVerifyToken| { &m.script_type },
+            |m: &mut BchVerifyToken| { &mut m.script_type },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_message_field_accessor::<_, BchTokenData>(
+            "token",
+            |m: &BchVerifyToken| { &m.token },
+            |m: &mut BchVerifyToken| { &mut m.token },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "prev_tx",
+            |m: &BchVerifyToken| { &m.prev_tx },
+            |m: &mut BchVerifyToken| { &mut m.prev_tx },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "prev_index",
+            |m: &BchVerifyToken| { &m.prev_index },
+            |m: &mut BchVerifyToken| { &mut m.prev_index },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "expected_tx_hash",
+            |m: &BchVerifyToken| { &m.expected_tx_hash },
+            |m: &mut BchVerifyToken| { &mut m.expected_tx_hash },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "chunkify",
+            |m: &BchVerifyToken| { &m.chunkify },
+            |m: &mut BchVerifyToken| { &mut m.chunkify },
+        ));
+        ::protobuf::reflect::GeneratedMessageDescriptorData::new_2::<BchVerifyToken>(
+            "BchVerifyToken",
+            fields,
+            oneofs,
+        )
+    }
+}
+
+impl ::protobuf::Message for BchVerifyToken {
+    const NAME: &'static str = "BchVerifyToken";
+
+    fn is_initialized(&self) -> bool {
+        for v in &self.multisig {
+            if !v.is_initialized() {
+                return false;
+            }
+        };
+        for v in &self.token {
+            if !v.is_initialized() {
+                return false;
+            }
+        };
+        true
+    }
+
+    fn merge_from(&mut self, is: &mut ::protobuf::CodedInputStream<'_>) -> ::protobuf::Result<()> {
+        while let Some(tag) = is.read_raw_tag_or_eof()? {
+            match tag {
+                10 => {
+                    is.read_repeated_packed_uint32_into(&mut self.address_n)?;
+                },
+                8 => {
+                    self.address_n.push(is.read_uint32()?);
+                },
+                18 => {
+                    self.coin_name = ::std::option::Option::Some(is.read_string()?);
+                },
+                26 => {
+                    ::protobuf::rt::read_singular_message_into_field(is, &mut self.multisig)?;
+                },
+                32 => {
+                    self.script_type = ::std::option::Option::Some(is.read_enum_or_unknown()?);
+                },
+                42 => {
+                    ::protobuf::rt::read_singular_message_into_field(is, &mut self.token)?;
+                },
+                50 => {
+                    self.prev_tx = ::std::option::Option::Some(is.read_bytes()?);
+                },
+                56 => {
+                    self.prev_index = ::std::option::Option::Some(is.read_uint32()?);
+                },
+                66 => {
+                    self.expected_tx_hash = ::std::option::Option::Some(is.read_bytes()?);
+                },
+                72 => {
+                    self.chunkify = ::std::option::Option::Some(is.read_bool()?);
+                },
+                tag => {
+                    ::protobuf::rt::read_unknown_or_skip_group(tag, is, self.special_fields.mut_unknown_fields())?;
+                },
+            };
+        }
+        ::std::result::Result::Ok(())
+    }
+
+    // Compute sizes of nested messages
+    #[allow(unused_variables)]
+    fn compute_size(&self) -> u64 {
+        let mut my_size = 0;
+        for value in &self.address_n {
+            my_size += ::protobuf::rt::uint32_size(1, *value);
+        };
+        if let Some(v) = self.coin_name.as_ref() {
+            my_size += ::protobuf::rt::string_size(2, &v);
+        }
+        if let Some(v) = self.multisig.as_ref() {
+            let len = v.compute_size();
+            my_size += 1 + ::protobuf::rt::compute_raw_varint64_size(len) + len;
+        }
+        if let Some(v) = self.script_type {
+            my_size += ::protobuf::rt::int32_size(4, v.value());
+        }
+        if let Some(v) = self.token.as_ref() {
+            let len = v.compute_size();
+            my_size += 1 + ::protobuf::rt::compute_raw_varint64_size(len) + len;
+        }
+        if let Some(v) = self.prev_tx.as_ref() {
+            my_size += ::protobuf::rt::bytes_size(6, &v);
+        }
+        if let Some(v) = self.prev_index {
+            my_size += ::protobuf::rt::uint32_size(7, v);
+        }
+        if let Some(v) = self.expected_tx_hash.as_ref() {
+            my_size += ::protobuf::rt::bytes_size(8, &v);
+        }
+        if let Some(v) = self.chunkify {
+            my_size += 1 + 1;
+        }
+        my_size += ::protobuf::rt::unknown_fields_size(self.special_fields.unknown_fields());
+        self.special_fields.cached_size().set(my_size as u32);
+        my_size
+    }
+
+    fn write_to_with_cached_sizes(&self, os: &mut ::protobuf::CodedOutputStream<'_>) -> ::protobuf::Result<()> {
+        for v in &self.address_n {
+            os.write_uint32(1, *v)?;
+        };
+        if let Some(v) = self.coin_name.as_ref() {
+            os.write_string(2, v)?;
+        }
+        if let Some(v) = self.multisig.as_ref() {
+            ::protobuf::rt::write_message_field_with_cached_size(3, v, os)?;
+        }
+        if let Some(v) = self.script_type {
+            os.write_enum(4, ::protobuf::EnumOrUnknown::value(&v))?;
+        }
+        if let Some(v) = self.token.as_ref() {
+            ::protobuf::rt::write_message_field_with_cached_size(5, v, os)?;
+        }
+        if let Some(v) = self.prev_tx.as_ref() {
+            os.write_bytes(6, v)?;
+        }
+        if let Some(v) = self.prev_index {
+            os.write_uint32(7, v)?;
+        }
+        if let Some(v) = self.expected_tx_hash.as_ref() {
+            os.write_bytes(8, v)?;
+        }
+        if let Some(v) = self.chunkify {
+            os.write_bool(9, v)?;
+        }
+        os.write_unknown_fields(self.special_fields.unknown_fields())?;
+        ::std::result::Result::Ok(())
+    }
+
+    fn special_fields(&self) -> &::protobuf::SpecialFields {
+        &self.special_fields
+    }
+
+    fn mut_special_fields(&mut self) -> &mut ::protobuf::SpecialFields {
+        &mut self.special_fields
+    }
+
+    fn new() -> BchVerifyToken {
+        BchVerifyToken::new()
+    }
+
+    fn clear(&mut self) {
+        self.address_n.clear();
+        self.coin_name = ::std::option::Option::None;
+        self.multisig.clear();
+        self.script_type = ::std::option::Option::None;
+        self.token.clear();
+        self.prev_tx = ::std::option::Option::None;
+        self.prev_index = ::std::option::Option::None;
+        self.expected_tx_hash = ::std::option::Option::None;
+        self.chunkify = ::std::option::Option::None;
+        self.special_fields.clear();
+    }
+
+    fn default_instance() -> &'static BchVerifyToken {
+        static instance: BchVerifyToken = BchVerifyToken {
+            address_n: ::std::vec::Vec::new(),
+            coin_name: ::std::option::Option::None,
+            multisig: ::protobuf::MessageField::none(),
+            script_type: ::std::option::Option::None,
+            token: ::protobuf::MessageField::none(),
+            prev_tx: ::std::option::Option::None,
+            prev_index: ::std::option::Option::None,
+            expected_tx_hash: ::std::option::Option::None,
+            chunkify: ::std::option::Option::None,
+            special_fields: ::protobuf::SpecialFields::new(),
+        };
+        &instance
+    }
+}
+
+impl ::protobuf::MessageFull for BchVerifyToken {
+    fn descriptor() -> ::protobuf::reflect::MessageDescriptor {
+        static descriptor: ::protobuf::rt::Lazy<::protobuf::reflect::MessageDescriptor> = ::protobuf::rt::Lazy::new();
+        descriptor.get(|| file_descriptor().message_by_package_relative_name("BchVerifyToken").unwrap()).clone()
+    }
+}
+
+impl ::std::fmt::Display for BchVerifyToken {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::protobuf::text_format::fmt(self, f)
+    }
+}
+
+impl ::protobuf::reflect::ProtobufValue for BchVerifyToken {
+    type RuntimeType = ::protobuf::reflect::rt::RuntimeTypeMessage<Self>;
+}
+
+// @@protoc_insertion_point(message:hw.trezor.messages.bitcoin.BchVerifiedToken)
+#[derive(PartialEq,Clone,Default,Debug)]
+pub struct BchVerifiedToken {
+    // message fields
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.address)
+    pub address: ::std::option::Option<::std::string::String>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.category)
+    pub category: ::std::option::Option<::std::vec::Vec<u8>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.tx_hash)
+    pub tx_hash: ::std::option::Option<::std::vec::Vec<u8>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.amount)
+    pub amount: ::std::option::Option<u64>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.capability)
+    pub capability: ::std::option::Option<::protobuf::EnumOrUnknown<BchTokenCapability>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.commitment)
+    pub commitment: ::std::option::Option<::std::vec::Vec<u8>>,
+    // @@protoc_insertion_point(field:hw.trezor.messages.bitcoin.BchVerifiedToken.utxo_verified)
+    pub utxo_verified: ::std::option::Option<bool>,
+    // special fields
+    // @@protoc_insertion_point(special_field:hw.trezor.messages.bitcoin.BchVerifiedToken.special_fields)
+    pub special_fields: ::protobuf::SpecialFields,
+}
+
+impl<'a> ::std::default::Default for &'a BchVerifiedToken {
+    fn default() -> &'a BchVerifiedToken {
+        <BchVerifiedToken as ::protobuf::Message>::default_instance()
+    }
+}
+
+impl BchVerifiedToken {
+    pub fn new() -> BchVerifiedToken {
+        ::std::default::Default::default()
+    }
+
+    // required string address = 1;
+
+    pub fn address(&self) -> &str {
+        match self.address.as_ref() {
+            Some(v) => v,
+            None => "",
+        }
+    }
+
+    pub fn clear_address(&mut self) {
+        self.address = ::std::option::Option::None;
+    }
+
+    pub fn has_address(&self) -> bool {
+        self.address.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_address(&mut self, v: ::std::string::String) {
+        self.address = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_address(&mut self) -> &mut ::std::string::String {
+        if self.address.is_none() {
+            self.address = ::std::option::Option::Some(::std::string::String::new());
+        }
+        self.address.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_address(&mut self) -> ::std::string::String {
+        self.address.take().unwrap_or_else(|| ::std::string::String::new())
+    }
+
+    // optional bytes category = 2;
+
+    pub fn category(&self) -> &[u8] {
+        match self.category.as_ref() {
+            Some(v) => v,
+            None => &[],
+        }
+    }
+
+    pub fn clear_category(&mut self) {
+        self.category = ::std::option::Option::None;
+    }
+
+    pub fn has_category(&self) -> bool {
+        self.category.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_category(&mut self, v: ::std::vec::Vec<u8>) {
+        self.category = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_category(&mut self) -> &mut ::std::vec::Vec<u8> {
+        if self.category.is_none() {
+            self.category = ::std::option::Option::Some(::std::vec::Vec::new());
+        }
+        self.category.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_category(&mut self) -> ::std::vec::Vec<u8> {
+        self.category.take().unwrap_or_else(|| ::std::vec::Vec::new())
+    }
+
+    // optional bytes tx_hash = 3;
+
+    pub fn tx_hash(&self) -> &[u8] {
+        match self.tx_hash.as_ref() {
+            Some(v) => v,
+            None => &[],
+        }
+    }
+
+    pub fn clear_tx_hash(&mut self) {
+        self.tx_hash = ::std::option::Option::None;
+    }
+
+    pub fn has_tx_hash(&self) -> bool {
+        self.tx_hash.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_tx_hash(&mut self, v: ::std::vec::Vec<u8>) {
+        self.tx_hash = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_tx_hash(&mut self) -> &mut ::std::vec::Vec<u8> {
+        if self.tx_hash.is_none() {
+            self.tx_hash = ::std::option::Option::Some(::std::vec::Vec::new());
+        }
+        self.tx_hash.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_tx_hash(&mut self) -> ::std::vec::Vec<u8> {
+        self.tx_hash.take().unwrap_or_else(|| ::std::vec::Vec::new())
+    }
+
+    // optional uint64 amount = 4;
+
+    pub fn amount(&self) -> u64 {
+        self.amount.unwrap_or(0)
+    }
+
+    pub fn clear_amount(&mut self) {
+        self.amount = ::std::option::Option::None;
+    }
+
+    pub fn has_amount(&self) -> bool {
+        self.amount.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_amount(&mut self, v: u64) {
+        self.amount = ::std::option::Option::Some(v);
+    }
+
+    // optional .hw.trezor.messages.bitcoin.BchTokenCapability capability = 5;
+
+    pub fn capability(&self) -> BchTokenCapability {
+        match self.capability {
+            Some(e) => e.enum_value_or(BchTokenCapability::BchTokenCapability_NONE),
+            None => BchTokenCapability::BchTokenCapability_NONE,
+        }
+    }
+
+    pub fn clear_capability(&mut self) {
+        self.capability = ::std::option::Option::None;
+    }
+
+    pub fn has_capability(&self) -> bool {
+        self.capability.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_capability(&mut self, v: BchTokenCapability) {
+        self.capability = ::std::option::Option::Some(::protobuf::EnumOrUnknown::new(v));
+    }
+
+    // optional bytes commitment = 6;
+
+    pub fn commitment(&self) -> &[u8] {
+        match self.commitment.as_ref() {
+            Some(v) => v,
+            None => &[],
+        }
+    }
+
+    pub fn clear_commitment(&mut self) {
+        self.commitment = ::std::option::Option::None;
+    }
+
+    pub fn has_commitment(&self) -> bool {
+        self.commitment.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_commitment(&mut self, v: ::std::vec::Vec<u8>) {
+        self.commitment = ::std::option::Option::Some(v);
+    }
+
+    // Mutable pointer to the field.
+    // If field is not initialized, it is initialized with default value first.
+    pub fn mut_commitment(&mut self) -> &mut ::std::vec::Vec<u8> {
+        if self.commitment.is_none() {
+            self.commitment = ::std::option::Option::Some(::std::vec::Vec::new());
+        }
+        self.commitment.as_mut().unwrap()
+    }
+
+    // Take field
+    pub fn take_commitment(&mut self) -> ::std::vec::Vec<u8> {
+        self.commitment.take().unwrap_or_else(|| ::std::vec::Vec::new())
+    }
+
+    // required bool utxo_verified = 7;
+
+    pub fn utxo_verified(&self) -> bool {
+        self.utxo_verified.unwrap_or(false)
+    }
+
+    pub fn clear_utxo_verified(&mut self) {
+        self.utxo_verified = ::std::option::Option::None;
+    }
+
+    pub fn has_utxo_verified(&self) -> bool {
+        self.utxo_verified.is_some()
+    }
+
+    // Param is passed by value, moved
+    pub fn set_utxo_verified(&mut self, v: bool) {
+        self.utxo_verified = ::std::option::Option::Some(v);
+    }
+
+    fn generated_message_descriptor_data() -> ::protobuf::reflect::GeneratedMessageDescriptorData {
+        let mut fields = ::std::vec::Vec::with_capacity(7);
+        let mut oneofs = ::std::vec::Vec::with_capacity(0);
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "address",
+            |m: &BchVerifiedToken| { &m.address },
+            |m: &mut BchVerifiedToken| { &mut m.address },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "category",
+            |m: &BchVerifiedToken| { &m.category },
+            |m: &mut BchVerifiedToken| { &mut m.category },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "tx_hash",
+            |m: &BchVerifiedToken| { &m.tx_hash },
+            |m: &mut BchVerifiedToken| { &mut m.tx_hash },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "amount",
+            |m: &BchVerifiedToken| { &m.amount },
+            |m: &mut BchVerifiedToken| { &mut m.amount },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "capability",
+            |m: &BchVerifiedToken| { &m.capability },
+            |m: &mut BchVerifiedToken| { &mut m.capability },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "commitment",
+            |m: &BchVerifiedToken| { &m.commitment },
+            |m: &mut BchVerifiedToken| { &mut m.commitment },
+        ));
+        fields.push(::protobuf::reflect::rt::v2::make_option_accessor::<_, _>(
+            "utxo_verified",
+            |m: &BchVerifiedToken| { &m.utxo_verified },
+            |m: &mut BchVerifiedToken| { &mut m.utxo_verified },
+        ));
+        ::protobuf::reflect::GeneratedMessageDescriptorData::new_2::<BchVerifiedToken>(
+            "BchVerifiedToken",
+            fields,
+            oneofs,
+        )
+    }
+}
+
+impl ::protobuf::Message for BchVerifiedToken {
+    const NAME: &'static str = "BchVerifiedToken";
+
+    fn is_initialized(&self) -> bool {
+        if self.address.is_none() {
+            return false;
+        }
+        if self.utxo_verified.is_none() {
+            return false;
+        }
+        true
+    }
+
+    fn merge_from(&mut self, is: &mut ::protobuf::CodedInputStream<'_>) -> ::protobuf::Result<()> {
+        while let Some(tag) = is.read_raw_tag_or_eof()? {
+            match tag {
+                10 => {
+                    self.address = ::std::option::Option::Some(is.read_string()?);
+                },
+                18 => {
+                    self.category = ::std::option::Option::Some(is.read_bytes()?);
+                },
+                26 => {
+                    self.tx_hash = ::std::option::Option::Some(is.read_bytes()?);
+                },
+                32 => {
+                    self.amount = ::std::option::Option::Some(is.read_uint64()?);
+                },
+                40 => {
+                    self.capability = ::std::option::Option::Some(is.read_enum_or_unknown()?);
+                },
+                50 => {
+                    self.commitment = ::std::option::Option::Some(is.read_bytes()?);
+                },
+                56 => {
+                    self.utxo_verified = ::std::option::Option::Some(is.read_bool()?);
+                },
+                tag => {
+                    ::protobuf::rt::read_unknown_or_skip_group(tag, is, self.special_fields.mut_unknown_fields())?;
+                },
+            };
+        }
+        ::std::result::Result::Ok(())
+    }
+
+    // Compute sizes of nested messages
+    #[allow(unused_variables)]
+    fn compute_size(&self) -> u64 {
+        let mut my_size = 0;
+        if let Some(v) = self.address.as_ref() {
+            my_size += ::protobuf::rt::string_size(1, &v);
+        }
+        if let Some(v) = self.category.as_ref() {
+            my_size += ::protobuf::rt::bytes_size(2, &v);
+        }
+        if let Some(v) = self.tx_hash.as_ref() {
+            my_size += ::protobuf::rt::bytes_size(3, &v);
+        }
+        if let Some(v) = self.amount {
+            my_size += ::protobuf::rt::uint64_size(4, v);
+        }
+        if let Some(v) = self.capability {
+            my_size += ::protobuf::rt::int32_size(5, v.value());
+        }
+        if let Some(v) = self.commitment.as_ref() {
+            my_size += ::protobuf::rt::bytes_size(6, &v);
+        }
+        if let Some(v) = self.utxo_verified {
+            my_size += 1 + 1;
+        }
+        my_size += ::protobuf::rt::unknown_fields_size(self.special_fields.unknown_fields());
+        self.special_fields.cached_size().set(my_size as u32);
+        my_size
+    }
+
+    fn write_to_with_cached_sizes(&self, os: &mut ::protobuf::CodedOutputStream<'_>) -> ::protobuf::Result<()> {
+        if let Some(v) = self.address.as_ref() {
+            os.write_string(1, v)?;
+        }
+        if let Some(v) = self.category.as_ref() {
+            os.write_bytes(2, v)?;
+        }
+        if let Some(v) = self.tx_hash.as_ref() {
+            os.write_bytes(3, v)?;
+        }
+        if let Some(v) = self.amount {
+            os.write_uint64(4, v)?;
+        }
+        if let Some(v) = self.capability {
+            os.write_enum(5, ::protobuf::EnumOrUnknown::value(&v))?;
+        }
+        if let Some(v) = self.commitment.as_ref() {
+            os.write_bytes(6, v)?;
+        }
+        if let Some(v) = self.utxo_verified {
+            os.write_bool(7, v)?;
+        }
+        os.write_unknown_fields(self.special_fields.unknown_fields())?;
+        ::std::result::Result::Ok(())
+    }
+
+    fn special_fields(&self) -> &::protobuf::SpecialFields {
+        &self.special_fields
+    }
+
+    fn mut_special_fields(&mut self) -> &mut ::protobuf::SpecialFields {
+        &mut self.special_fields
+    }
+
+    fn new() -> BchVerifiedToken {
+        BchVerifiedToken::new()
+    }
+
+    fn clear(&mut self) {
+        self.address = ::std::option::Option::None;
+        self.category = ::std::option::Option::None;
+        self.tx_hash = ::std::option::Option::None;
+        self.amount = ::std::option::Option::None;
+        self.capability = ::std::option::Option::None;
+        self.commitment = ::std::option::Option::None;
+        self.utxo_verified = ::std::option::Option::None;
+        self.special_fields.clear();
+    }
+
+    fn default_instance() -> &'static BchVerifiedToken {
+        static instance: BchVerifiedToken = BchVerifiedToken {
+            address: ::std::option::Option::None,
+            category: ::std::option::Option::None,
+            tx_hash: ::std::option::Option::None,
+            amount: ::std::option::Option::None,
+            capability: ::std::option::Option::None,
+            commitment: ::std::option::Option::None,
+            utxo_verified: ::std::option::Option::None,
+            special_fields: ::protobuf::SpecialFields::new(),
+        };
+        &instance
+    }
+}
+
+impl ::protobuf::MessageFull for BchVerifiedToken {
+    fn descriptor() -> ::protobuf::reflect::MessageDescriptor {
+        static descriptor: ::protobuf::rt::Lazy<::protobuf::reflect::MessageDescriptor> = ::protobuf::rt::Lazy::new();
+        descriptor.get(|| file_descriptor().message_by_package_relative_name("BchVerifiedToken").unwrap()).clone()
+    }
+}
+
+impl ::std::fmt::Display for BchVerifiedToken {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        ::protobuf::text_format::fmt(self, f)
+    }
+}
+
+impl ::protobuf::reflect::ProtobufValue for BchVerifiedToken {
+    type RuntimeType = ::protobuf::reflect::rt::RuntimeTypeMessage<Self>;
+}
+
 #[derive(Clone,Copy,PartialEq,Eq,Debug,Hash)]
 // @@protoc_insertion_point(enum:hw.trezor.messages.bitcoin.InputScriptType)
 pub enum InputScriptType {
@@ -12855,252 +13997,271 @@ impl BchTokenCapability {
 
 static file_descriptor_proto_data: &'static [u8] = b"\
     \n\x16messages-bitcoin.proto\x12\x1ahw.trezor.messages.bitcoin\x1a\x15me\
-    ssages-common.proto\x1a\roptions.proto\"\xb2\x01\n\x0cBchTokenData\x12\
+    ssages-common.proto\x1a\roptions.proto\"\xbd\x02\n\x0cBchTokenData\x12\
     \x1a\n\x08category\x18\x01\x20\x02(\x0cR\x08category\x12\x16\n\x06amount\
     \x18\x02\x20\x01(\x04R\x06amount\x12N\n\ncapability\x18\x03\x20\x01(\x0e\
     2..hw.trezor.messages.bitcoin.BchTokenCapabilityR\ncapability\x12\x1e\n\
-    \ncommitment\x18\x04\x20\x01(\x0cR\ncommitment\"\xcd\x03\n\x18MultisigRe\
-    deemScriptType\x12]\n\x07pubkeys\x18\x01\x20\x03(\x0b2C.hw.trezor.messag\
-    es.bitcoin.MultisigRedeemScriptType.HDNodePathTypeR\x07pubkeys\x12\x1e\n\
-    \nsignatures\x18\x02\x20\x03(\x0cR\nsignatures\x12\x0c\n\x01m\x18\x03\
-    \x20\x02(\rR\x01m\x12;\n\x05nodes\x18\x04\x20\x03(\x0b2%.hw.trezor.messa\
-    ges.common.HDNodeTypeR\x05nodes\x12\x1b\n\taddress_n\x18\x05\x20\x03(\rR\
-    \x08addressN\x12`\n\rpubkeys_order\x18\x06\x20\x01(\x0e20.hw.trezor.mess\
-    ages.bitcoin.MultisigPubkeysOrder:\tPRESERVEDR\x0cpubkeysOrder\x1ah\n\
-    \x0eHDNodePathType\x129\n\x04node\x18\x01\x20\x02(\x0b2%.hw.trezor.messa\
-    ges.common.HDNodeTypeR\x04node\x12\x1b\n\taddress_n\x18\x02\x20\x03(\rR\
-    \x08addressN\"\xa6\x02\n\x0cGetPublicKey\x12\x1b\n\taddress_n\x18\x01\
-    \x20\x03(\rR\x08addressN\x12(\n\x10ecdsa_curve_name\x18\x02\x20\x01(\tR\
-    \x0eecdsaCurveName\x12!\n\x0cshow_display\x18\x03\x20\x01(\x08R\x0bshowD\
-    isplay\x12$\n\tcoin_name\x18\x04\x20\x01(\t:\x07BitcoinR\x08coinName\x12\
-    Z\n\x0bscript_type\x18\x05\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.Inp\
-    utScriptType:\x0cSPENDADDRESSR\nscriptType\x12*\n\x11ignore_xpub_magic\
-    \x18\x06\x20\x01(\x08R\x0fignoreXpubMagic\"\xa5\x01\n\tPublicKey\x129\n\
-    \x04node\x18\x01\x20\x02(\x0b2%.hw.trezor.messages.common.HDNodeTypeR\
-    \x04node\x12\x12\n\x04xpub\x18\x02\x20\x02(\tR\x04xpub\x12)\n\x10root_fi\
-    ngerprint\x18\x03\x20\x01(\rR\x0frootFingerprint\x12\x1e\n\ndescriptor\
-    \x18\x04\x20\x01(\tR\ndescriptor\"\x90\x03\n\nGetAddress\x12\x1b\n\taddr\
-    ess_n\x18\x01\x20\x03(\rR\x08addressN\x12$\n\tcoin_name\x18\x02\x20\x01(\
-    \t:\x07BitcoinR\x08coinName\x12!\n\x0cshow_display\x18\x03\x20\x01(\x08R\
-    \x0bshowDisplay\x12P\n\x08multisig\x18\x04\x20\x01(\x0b24.hw.trezor.mess\
-    ages.bitcoin.MultisigRedeemScriptTypeR\x08multisig\x12Z\n\x0bscript_type\
-    \x18\x05\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptType:\x0cS\
-    PENDADDRESSR\nscriptType\x12*\n\x11ignore_xpub_magic\x18\x06\x20\x01(\
-    \x08R\x0fignoreXpubMagic\x12\x1a\n\x08chunkify\x18\x07\x20\x01(\x08R\x08\
-    chunkify\x12&\n\x0fbch_token_aware\x18\x08\x20\x01(\x08R\rbchTokenAware\
-    \"5\n\x07Address\x12\x18\n\x07address\x18\x01\x20\x02(\tR\x07address\x12\
-    \x10\n\x03mac\x18\x02\x20\x01(\x0cR\x03mac\"\x81\x02\n\x0eGetOwnershipId\
-    \x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\x08addressN\x12$\n\tcoin_name\
-    \x18\x02\x20\x01(\t:\x07BitcoinR\x08coinName\x12P\n\x08multisig\x18\x03\
-    \x20\x01(\x0b24.hw.trezor.messages.bitcoin.MultisigRedeemScriptTypeR\x08\
-    multisig\x12Z\n\x0bscript_type\x18\x04\x20\x01(\x0e2+.hw.trezor.messages\
-    .bitcoin.InputScriptType:\x0cSPENDADDRESSR\nscriptType\"0\n\x0bOwnership\
-    Id\x12!\n\x0cownership_id\x18\x01\x20\x02(\x0cR\x0bownershipId\"\x88\x02\
-    \n\x0bSignMessage\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\x08addressN\
-    \x12\x18\n\x07message\x18\x02\x20\x02(\x0cR\x07message\x12$\n\tcoin_name\
-    \x18\x03\x20\x01(\t:\x07BitcoinR\x08coinName\x12Z\n\x0bscript_type\x18\
-    \x04\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptType:\x0cSPEND\
-    ADDRESSR\nscriptType\x12$\n\x0eno_script_type\x18\x05\x20\x01(\x08R\x0cn\
-    oScriptType\x12\x1a\n\x08chunkify\x18\x06\x20\x01(\x08R\x08chunkify\"J\n\
-    \x10MessageSignature\x12\x18\n\x07address\x18\x01\x20\x02(\tR\x07address\
-    \x12\x1c\n\tsignature\x18\x02\x20\x02(\x0cR\tsignature\"\xa3\x01\n\rVeri\
-    fyMessage\x12\x18\n\x07address\x18\x01\x20\x02(\tR\x07address\x12\x1c\n\
-    \tsignature\x18\x02\x20\x02(\x0cR\tsignature\x12\x18\n\x07message\x18\
-    \x03\x20\x02(\x0cR\x07message\x12$\n\tcoin_name\x18\x04\x20\x01(\t:\x07B\
-    itcoinR\x08coinName\x12\x1a\n\x08chunkify\x18\x05\x20\x01(\x08R\x08chunk\
-    ify\"\xd9\x06\n\x06SignTx\x12#\n\routputs_count\x18\x01\x20\x02(\rR\x0co\
-    utputsCount\x12!\n\x0cinputs_count\x18\x02\x20\x02(\rR\x0binputsCount\
-    \x12$\n\tcoin_name\x18\x03\x20\x01(\t:\x07BitcoinR\x08coinName\x12\x1b\n\
-    \x07version\x18\x04\x20\x01(\r:\x011R\x07version\x12\x1e\n\tlock_time\
-    \x18\x05\x20\x01(\r:\x010R\x08lockTime\x12\x16\n\x06expiry\x18\x06\x20\
-    \x01(\rR\x06expiry\x12&\n\x0coverwintered\x18\x07\x20\x01(\x08R\x0coverw\
-    interedB\x02\x18\x01\x12(\n\x10version_group_id\x18\x08\x20\x01(\rR\x0ev\
-    ersionGroupId\x12\x1c\n\ttimestamp\x18\t\x20\x01(\rR\ttimestamp\x12\x1b\
-    \n\tbranch_id\x18\n\x20\x01(\rR\x08branchId\x12P\n\x0bamount_unit\x18\
-    \x0b\x20\x01(\x0e2&.hw.trezor.messages.bitcoin.AmountUnit:\x07BITCOINR\n\
-    amountUnit\x129\n\x15decred_staking_ticket\x18\x0c\x20\x01(\x08:\x05fals\
-    eR\x13decredStakingTicket\x12\"\n\tserialize\x18\r\x20\x01(\x08:\x04true\
-    R\tserialize\x12]\n\x10coinjoin_request\x18\x0e\x20\x01(\x0b22.hw.trezor\
-    .messages.bitcoin.SignTx.CoinJoinRequestR\x0fcoinjoinRequest\x12\x1a\n\
-    \x08chunkify\x18\x0f\x20\x01(\x08R\x08chunkify\x1a\xd2\x01\n\x0fCoinJoin\
-    Request\x12\x19\n\x08fee_rate\x18\x01\x20\x02(\rR\x07feeRate\x12(\n\x10n\
-    o_fee_threshold\x18\x02\x20\x02(\x04R\x0enoFeeThreshold\x124\n\x16min_re\
-    gistrable_amount\x18\x03\x20\x02(\x04R\x14minRegistrableAmount\x12&\n\
-    \x0fmask_public_key\x18\x04\x20\x01(\x0cR\rmaskPublicKey\x12\x1c\n\tsign\
-    ature\x18\x05\x20\x01(\x0cR\tsignature\"\xd4\x05\n\tTxRequest\x12T\n\x0c\
-    request_type\x18\x01\x20\x01(\x0e21.hw.trezor.messages.bitcoin.TxRequest\
-    .RequestTypeR\x0brequestType\x12T\n\x07details\x18\x02\x20\x01(\x0b2:.hw\
-    .trezor.messages.bitcoin.TxRequest.TxRequestDetailsTypeR\x07details\x12]\
-    \n\nserialized\x18\x03\x20\x01(\x0b2=.hw.trezor.messages.bitcoin.TxReque\
-    st.TxRequestSerializedTypeR\nserialized\x1a\xa6\x01\n\x14TxRequestDetail\
-    sType\x12#\n\rrequest_index\x18\x01\x20\x01(\rR\x0crequestIndex\x12\x17\
-    \n\x07tx_hash\x18\x02\x20\x01(\x0cR\x06txHash\x12$\n\x0eextra_data_len\
-    \x18\x03\x20\x01(\rR\x0cextraDataLen\x12*\n\x11extra_data_offset\x18\x04\
-    \x20\x01(\rR\x0fextraDataOffset\x1a\x85\x01\n\x17TxRequestSerializedType\
-    \x12'\n\x0fsignature_index\x18\x01\x20\x01(\rR\x0esignatureIndex\x12\x1c\
-    \n\tsignature\x18\x02\x20\x01(\x0cR\tsignature\x12#\n\rserialized_tx\x18\
-    \x03\x20\x01(\x0cR\x0cserializedTx\"\x8a\x01\n\x0bRequestType\x12\x0b\n\
-    \x07TXINPUT\x10\0\x12\x0c\n\x08TXOUTPUT\x10\x01\x12\n\n\x06TXMETA\x10\
-    \x02\x12\x0e\n\nTXFINISHED\x10\x03\x12\x0f\n\x0bTXEXTRADATA\x10\x04\x12\
-    \x0f\n\x0bTXORIGINPUT\x10\x05\x12\x10\n\x0cTXORIGOUTPUT\x10\x06\x12\x10\
-    \n\x0cTXPAYMENTREQ\x10\x07\"\xed\x11\n\x05TxAck\x12A\n\x02tx\x18\x01\x20\
-    \x01(\x0b21.hw.trezor.messages.bitcoin.TxAck.TransactionTypeR\x02tx\x1a\
-    \x9c\x11\n\x0fTransactionType\x12\x18\n\x07version\x18\x01\x20\x01(\rR\
-    \x07version\x12U\n\x06inputs\x18\x02\x20\x03(\x0b2=.hw.trezor.messages.b\
-    itcoin.TxAck.TransactionType.TxInputTypeR\x06inputs\x12b\n\x0bbin_output\
-    s\x18\x03\x20\x03(\x0b2A.hw.trezor.messages.bitcoin.TxAck.TransactionTyp\
-    e.TxOutputBinTypeR\nbinOutputs\x12\x1b\n\tlock_time\x18\x04\x20\x01(\rR\
-    \x08lockTime\x12X\n\x07outputs\x18\x05\x20\x03(\x0b2>.hw.trezor.messages\
-    .bitcoin.TxAck.TransactionType.TxOutputTypeR\x07outputs\x12\x1d\n\ninput\
-    s_cnt\x18\x06\x20\x01(\rR\tinputsCnt\x12\x1f\n\x0boutputs_cnt\x18\x07\
-    \x20\x01(\rR\noutputsCnt\x12\x1d\n\nextra_data\x18\x08\x20\x01(\x0cR\tex\
-    traData\x12$\n\x0eextra_data_len\x18\t\x20\x01(\rR\x0cextraDataLen\x12\
-    \x16\n\x06expiry\x18\n\x20\x01(\rR\x06expiry\x12&\n\x0coverwintered\x18\
-    \x0b\x20\x01(\x08R\x0coverwinteredB\x02\x18\x01\x12(\n\x10version_group_\
-    id\x18\x0c\x20\x01(\rR\x0eversionGroupId\x12\x1c\n\ttimestamp\x18\r\x20\
-    \x01(\rR\ttimestamp\x12\x1b\n\tbranch_id\x18\x0e\x20\x01(\rR\x08branchId\
-    \x1a\xe2\x06\n\x0bTxInputType\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\
-    \x08addressN\x12\x1b\n\tprev_hash\x18\x02\x20\x02(\x0cR\x08prevHash\x12\
-    \x1d\n\nprev_index\x18\x03\x20\x02(\rR\tprevIndex\x12\x1d\n\nscript_sig\
-    \x18\x04\x20\x01(\x0cR\tscriptSig\x12&\n\x08sequence\x18\x05\x20\x01(\r:\
-    \n4294967295R\x08sequence\x12Z\n\x0bscript_type\x18\x06\x20\x01(\x0e2+.h\
-    w.trezor.messages.bitcoin.InputScriptType:\x0cSPENDADDRESSR\nscriptType\
-    \x12P\n\x08multisig\x18\x07\x20\x01(\x0b24.hw.trezor.messages.bitcoin.Mu\
-    ltisigRedeemScriptTypeR\x08multisig\x12\x16\n\x06amount\x18\x08\x20\x01(\
-    \x04R\x06amount\x12\x1f\n\x0bdecred_tree\x18\t\x20\x01(\rR\ndecredTree\
-    \x12\x18\n\x07witness\x18\r\x20\x01(\x0cR\x07witness\x12'\n\x0fownership\
-    _proof\x18\x0e\x20\x01(\x0cR\x0eownershipProof\x12'\n\x0fcommitment_data\
-    \x18\x0f\x20\x01(\x0cR\x0ecommitmentData\x12\x1b\n\torig_hash\x18\x10\
-    \x20\x01(\x0cR\x08origHash\x12\x1d\n\norig_index\x18\x11\x20\x01(\rR\tor\
-    igIndex\x12d\n\x14decred_staking_spend\x18\x12\x20\x01(\x0e22.hw.trezor.\
-    messages.bitcoin.DecredStakingSpendTypeR\x12decredStakingSpend\x12#\n\rs\
-    cript_pubkey\x18\x13\x20\x01(\x0cR\x0cscriptPubkey\x12(\n\x0ecoinjoin_fl\
-    ags\x18\x14\x20\x01(\r:\x010R\rcoinjoinFlags\x12E\n\tbch_token\x18\x15\
-    \x20\x01(\x0b2(.hw.trezor.messages.bitcoin.BchTokenDataR\x08bchToken\x12\
-    (\n\x10bch_sighash_type\x18\x16\x20\x01(\rR\x0ebchSighashType\x1a\xc9\
-    \x01\n\x0fTxOutputBinType\x12\x16\n\x06amount\x18\x01\x20\x02(\x04R\x06a\
-    mount\x12#\n\rscript_pubkey\x18\x02\x20\x02(\x0cR\x0cscriptPubkey\x122\n\
+    \ncommitment\x18\x04\x20\x01(\x0cR\ncommitment\x12\x12\n\x04name\x18\x05\
+    \x20\x01(\tR\x04name\x12\x16\n\x06symbol\x18\x06\x20\x01(\tR\x06symbol\
+    \x12\x1a\n\x08decimals\x18\x07\x20\x01(\rR\x08decimals\x12\x20\n\x0bdesc\
+    ription\x18\x08\x20\x01(\tR\x0bdescription\x12\x1f\n\x0bbcmr_status\x18\
+    \t\x20\x01(\tR\nbcmrStatus\"\xcd\x03\n\x18MultisigRedeemScriptType\x12]\
+    \n\x07pubkeys\x18\x01\x20\x03(\x0b2C.hw.trezor.messages.bitcoin.Multisig\
+    RedeemScriptType.HDNodePathTypeR\x07pubkeys\x12\x1e\n\nsignatures\x18\
+    \x02\x20\x03(\x0cR\nsignatures\x12\x0c\n\x01m\x18\x03\x20\x02(\rR\x01m\
+    \x12;\n\x05nodes\x18\x04\x20\x03(\x0b2%.hw.trezor.messages.common.HDNode\
+    TypeR\x05nodes\x12\x1b\n\taddress_n\x18\x05\x20\x03(\rR\x08addressN\x12`\
+    \n\rpubkeys_order\x18\x06\x20\x01(\x0e20.hw.trezor.messages.bitcoin.Mult\
+    isigPubkeysOrder:\tPRESERVEDR\x0cpubkeysOrder\x1ah\n\x0eHDNodePathType\
+    \x129\n\x04node\x18\x01\x20\x02(\x0b2%.hw.trezor.messages.common.HDNodeT\
+    ypeR\x04node\x12\x1b\n\taddress_n\x18\x02\x20\x03(\rR\x08addressN\"\xa6\
+    \x02\n\x0cGetPublicKey\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\x08addre\
+    ssN\x12(\n\x10ecdsa_curve_name\x18\x02\x20\x01(\tR\x0eecdsaCurveName\x12\
+    !\n\x0cshow_display\x18\x03\x20\x01(\x08R\x0bshowDisplay\x12$\n\tcoin_na\
+    me\x18\x04\x20\x01(\t:\x07BitcoinR\x08coinName\x12Z\n\x0bscript_type\x18\
+    \x05\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptType:\x0cSPEND\
+    ADDRESSR\nscriptType\x12*\n\x11ignore_xpub_magic\x18\x06\x20\x01(\x08R\
+    \x0fignoreXpubMagic\"\xa5\x01\n\tPublicKey\x129\n\x04node\x18\x01\x20\
+    \x02(\x0b2%.hw.trezor.messages.common.HDNodeTypeR\x04node\x12\x12\n\x04x\
+    pub\x18\x02\x20\x02(\tR\x04xpub\x12)\n\x10root_fingerprint\x18\x03\x20\
+    \x01(\rR\x0frootFingerprint\x12\x1e\n\ndescriptor\x18\x04\x20\x01(\tR\nd\
+    escriptor\"\x90\x03\n\nGetAddress\x12\x1b\n\taddress_n\x18\x01\x20\x03(\
+    \rR\x08addressN\x12$\n\tcoin_name\x18\x02\x20\x01(\t:\x07BitcoinR\x08coi\
+    nName\x12!\n\x0cshow_display\x18\x03\x20\x01(\x08R\x0bshowDisplay\x12P\n\
+    \x08multisig\x18\x04\x20\x01(\x0b24.hw.trezor.messages.bitcoin.MultisigR\
+    edeemScriptTypeR\x08multisig\x12Z\n\x0bscript_type\x18\x05\x20\x01(\x0e2\
+    +.hw.trezor.messages.bitcoin.InputScriptType:\x0cSPENDADDRESSR\nscriptTy\
+    pe\x12*\n\x11ignore_xpub_magic\x18\x06\x20\x01(\x08R\x0fignoreXpubMagic\
+    \x12\x1a\n\x08chunkify\x18\x07\x20\x01(\x08R\x08chunkify\x12&\n\x0fbch_t\
+    oken_aware\x18\x08\x20\x01(\x08R\rbchTokenAware\"5\n\x07Address\x12\x18\
+    \n\x07address\x18\x01\x20\x02(\tR\x07address\x12\x10\n\x03mac\x18\x02\
+    \x20\x01(\x0cR\x03mac\"\x81\x02\n\x0eGetOwnershipId\x12\x1b\n\taddress_n\
+    \x18\x01\x20\x03(\rR\x08addressN\x12$\n\tcoin_name\x18\x02\x20\x01(\t:\
+    \x07BitcoinR\x08coinName\x12P\n\x08multisig\x18\x03\x20\x01(\x0b24.hw.tr\
+    ezor.messages.bitcoin.MultisigRedeemScriptTypeR\x08multisig\x12Z\n\x0bsc\
+    ript_type\x18\x04\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptT\
+    ype:\x0cSPENDADDRESSR\nscriptType\"0\n\x0bOwnershipId\x12!\n\x0cownershi\
+    p_id\x18\x01\x20\x02(\x0cR\x0bownershipId\"\x88\x02\n\x0bSignMessage\x12\
+    \x1b\n\taddress_n\x18\x01\x20\x03(\rR\x08addressN\x12\x18\n\x07message\
+    \x18\x02\x20\x02(\x0cR\x07message\x12$\n\tcoin_name\x18\x03\x20\x01(\t:\
+    \x07BitcoinR\x08coinName\x12Z\n\x0bscript_type\x18\x04\x20\x01(\x0e2+.hw\
+    .trezor.messages.bitcoin.InputScriptType:\x0cSPENDADDRESSR\nscriptType\
+    \x12$\n\x0eno_script_type\x18\x05\x20\x01(\x08R\x0cnoScriptType\x12\x1a\
+    \n\x08chunkify\x18\x06\x20\x01(\x08R\x08chunkify\"J\n\x10MessageSignatur\
+    e\x12\x18\n\x07address\x18\x01\x20\x02(\tR\x07address\x12\x1c\n\tsignatu\
+    re\x18\x02\x20\x02(\x0cR\tsignature\"\xa3\x01\n\rVerifyMessage\x12\x18\n\
+    \x07address\x18\x01\x20\x02(\tR\x07address\x12\x1c\n\tsignature\x18\x02\
+    \x20\x02(\x0cR\tsignature\x12\x18\n\x07message\x18\x03\x20\x02(\x0cR\x07\
+    message\x12$\n\tcoin_name\x18\x04\x20\x01(\t:\x07BitcoinR\x08coinName\
+    \x12\x1a\n\x08chunkify\x18\x05\x20\x01(\x08R\x08chunkify\"\xd9\x06\n\x06\
+    SignTx\x12#\n\routputs_count\x18\x01\x20\x02(\rR\x0coutputsCount\x12!\n\
+    \x0cinputs_count\x18\x02\x20\x02(\rR\x0binputsCount\x12$\n\tcoin_name\
+    \x18\x03\x20\x01(\t:\x07BitcoinR\x08coinName\x12\x1b\n\x07version\x18\
+    \x04\x20\x01(\r:\x011R\x07version\x12\x1e\n\tlock_time\x18\x05\x20\x01(\
+    \r:\x010R\x08lockTime\x12\x16\n\x06expiry\x18\x06\x20\x01(\rR\x06expiry\
+    \x12&\n\x0coverwintered\x18\x07\x20\x01(\x08R\x0coverwinteredB\x02\x18\
+    \x01\x12(\n\x10version_group_id\x18\x08\x20\x01(\rR\x0eversionGroupId\
+    \x12\x1c\n\ttimestamp\x18\t\x20\x01(\rR\ttimestamp\x12\x1b\n\tbranch_id\
+    \x18\n\x20\x01(\rR\x08branchId\x12P\n\x0bamount_unit\x18\x0b\x20\x01(\
+    \x0e2&.hw.trezor.messages.bitcoin.AmountUnit:\x07BITCOINR\namountUnit\
+    \x129\n\x15decred_staking_ticket\x18\x0c\x20\x01(\x08:\x05falseR\x13decr\
+    edStakingTicket\x12\"\n\tserialize\x18\r\x20\x01(\x08:\x04trueR\tseriali\
+    ze\x12]\n\x10coinjoin_request\x18\x0e\x20\x01(\x0b22.hw.trezor.messages.\
+    bitcoin.SignTx.CoinJoinRequestR\x0fcoinjoinRequest\x12\x1a\n\x08chunkify\
+    \x18\x0f\x20\x01(\x08R\x08chunkify\x1a\xd2\x01\n\x0fCoinJoinRequest\x12\
+    \x19\n\x08fee_rate\x18\x01\x20\x02(\rR\x07feeRate\x12(\n\x10no_fee_thres\
+    hold\x18\x02\x20\x02(\x04R\x0enoFeeThreshold\x124\n\x16min_registrable_a\
+    mount\x18\x03\x20\x02(\x04R\x14minRegistrableAmount\x12&\n\x0fmask_publi\
+    c_key\x18\x04\x20\x01(\x0cR\rmaskPublicKey\x12\x1c\n\tsignature\x18\x05\
+    \x20\x01(\x0cR\tsignature\"\xd4\x05\n\tTxRequest\x12T\n\x0crequest_type\
+    \x18\x01\x20\x01(\x0e21.hw.trezor.messages.bitcoin.TxRequest.RequestType\
+    R\x0brequestType\x12T\n\x07details\x18\x02\x20\x01(\x0b2:.hw.trezor.mess\
+    ages.bitcoin.TxRequest.TxRequestDetailsTypeR\x07details\x12]\n\nserializ\
+    ed\x18\x03\x20\x01(\x0b2=.hw.trezor.messages.bitcoin.TxRequest.TxRequest\
+    SerializedTypeR\nserialized\x1a\xa6\x01\n\x14TxRequestDetailsType\x12#\n\
+    \rrequest_index\x18\x01\x20\x01(\rR\x0crequestIndex\x12\x17\n\x07tx_hash\
+    \x18\x02\x20\x01(\x0cR\x06txHash\x12$\n\x0eextra_data_len\x18\x03\x20\
+    \x01(\rR\x0cextraDataLen\x12*\n\x11extra_data_offset\x18\x04\x20\x01(\rR\
+    \x0fextraDataOffset\x1a\x85\x01\n\x17TxRequestSerializedType\x12'\n\x0fs\
+    ignature_index\x18\x01\x20\x01(\rR\x0esignatureIndex\x12\x1c\n\tsignatur\
+    e\x18\x02\x20\x01(\x0cR\tsignature\x12#\n\rserialized_tx\x18\x03\x20\x01\
+    (\x0cR\x0cserializedTx\"\x8a\x01\n\x0bRequestType\x12\x0b\n\x07TXINPUT\
+    \x10\0\x12\x0c\n\x08TXOUTPUT\x10\x01\x12\n\n\x06TXMETA\x10\x02\x12\x0e\n\
+    \nTXFINISHED\x10\x03\x12\x0f\n\x0bTXEXTRADATA\x10\x04\x12\x0f\n\x0bTXORI\
+    GINPUT\x10\x05\x12\x10\n\x0cTXORIGOUTPUT\x10\x06\x12\x10\n\x0cTXPAYMENTR\
+    EQ\x10\x07\"\xed\x11\n\x05TxAck\x12A\n\x02tx\x18\x01\x20\x01(\x0b21.hw.t\
+    rezor.messages.bitcoin.TxAck.TransactionTypeR\x02tx\x1a\x9c\x11\n\x0fTra\
+    nsactionType\x12\x18\n\x07version\x18\x01\x20\x01(\rR\x07version\x12U\n\
+    \x06inputs\x18\x02\x20\x03(\x0b2=.hw.trezor.messages.bitcoin.TxAck.Trans\
+    actionType.TxInputTypeR\x06inputs\x12b\n\x0bbin_outputs\x18\x03\x20\x03(\
+    \x0b2A.hw.trezor.messages.bitcoin.TxAck.TransactionType.TxOutputBinTypeR\
+    \nbinOutputs\x12\x1b\n\tlock_time\x18\x04\x20\x01(\rR\x08lockTime\x12X\n\
+    \x07outputs\x18\x05\x20\x03(\x0b2>.hw.trezor.messages.bitcoin.TxAck.Tran\
+    sactionType.TxOutputTypeR\x07outputs\x12\x1d\n\ninputs_cnt\x18\x06\x20\
+    \x01(\rR\tinputsCnt\x12\x1f\n\x0boutputs_cnt\x18\x07\x20\x01(\rR\noutput\
+    sCnt\x12\x1d\n\nextra_data\x18\x08\x20\x01(\x0cR\textraData\x12$\n\x0eex\
+    tra_data_len\x18\t\x20\x01(\rR\x0cextraDataLen\x12\x16\n\x06expiry\x18\n\
+    \x20\x01(\rR\x06expiry\x12&\n\x0coverwintered\x18\x0b\x20\x01(\x08R\x0co\
+    verwinteredB\x02\x18\x01\x12(\n\x10version_group_id\x18\x0c\x20\x01(\rR\
+    \x0eversionGroupId\x12\x1c\n\ttimestamp\x18\r\x20\x01(\rR\ttimestamp\x12\
+    \x1b\n\tbranch_id\x18\x0e\x20\x01(\rR\x08branchId\x1a\xe2\x06\n\x0bTxInp\
+    utType\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\x08addressN\x12\x1b\n\tp\
+    rev_hash\x18\x02\x20\x02(\x0cR\x08prevHash\x12\x1d\n\nprev_index\x18\x03\
+    \x20\x02(\rR\tprevIndex\x12\x1d\n\nscript_sig\x18\x04\x20\x01(\x0cR\tscr\
+    iptSig\x12&\n\x08sequence\x18\x05\x20\x01(\r:\n4294967295R\x08sequence\
+    \x12Z\n\x0bscript_type\x18\x06\x20\x01(\x0e2+.hw.trezor.messages.bitcoin\
+    .InputScriptType:\x0cSPENDADDRESSR\nscriptType\x12P\n\x08multisig\x18\
+    \x07\x20\x01(\x0b24.hw.trezor.messages.bitcoin.MultisigRedeemScriptTypeR\
+    \x08multisig\x12\x16\n\x06amount\x18\x08\x20\x01(\x04R\x06amount\x12\x1f\
+    \n\x0bdecred_tree\x18\t\x20\x01(\rR\ndecredTree\x12\x18\n\x07witness\x18\
+    \r\x20\x01(\x0cR\x07witness\x12'\n\x0fownership_proof\x18\x0e\x20\x01(\
+    \x0cR\x0eownershipProof\x12'\n\x0fcommitment_data\x18\x0f\x20\x01(\x0cR\
+    \x0ecommitmentData\x12\x1b\n\torig_hash\x18\x10\x20\x01(\x0cR\x08origHas\
+    h\x12\x1d\n\norig_index\x18\x11\x20\x01(\rR\torigIndex\x12d\n\x14decred_\
+    staking_spend\x18\x12\x20\x01(\x0e22.hw.trezor.messages.bitcoin.DecredSt\
+    akingSpendTypeR\x12decredStakingSpend\x12#\n\rscript_pubkey\x18\x13\x20\
+    \x01(\x0cR\x0cscriptPubkey\x12(\n\x0ecoinjoin_flags\x18\x14\x20\x01(\r:\
+    \x010R\rcoinjoinFlags\x12E\n\tbch_token\x18\x15\x20\x01(\x0b2(.hw.trezor\
+    .messages.bitcoin.BchTokenDataR\x08bchToken\x12(\n\x10bch_sighash_type\
+    \x18\x16\x20\x01(\rR\x0ebchSighashType\x1a\xc9\x01\n\x0fTxOutputBinType\
+    \x12\x16\n\x06amount\x18\x01\x20\x02(\x04R\x06amount\x12#\n\rscript_pubk\
+    ey\x18\x02\x20\x02(\x0cR\x0cscriptPubkey\x122\n\x15decred_script_version\
+    \x18\x03\x20\x01(\rR\x13decredScriptVersion\x12E\n\tbch_token\x18\x04\
+    \x20\x01(\x0b2(.hw.trezor.messages.bitcoin.BchTokenDataR\x08bchToken\x1a\
+    \xe1\x03\n\x0cTxOutputType\x12\x18\n\x07address\x18\x01\x20\x01(\tR\x07a\
+    ddress\x12\x1b\n\taddress_n\x18\x02\x20\x03(\rR\x08addressN\x12\x16\n\
+    \x06amount\x18\x03\x20\x02(\x04R\x06amount\x12[\n\x0bscript_type\x18\x04\
+    \x20\x01(\x0e2,.hw.trezor.messages.bitcoin.OutputScriptType:\x0cPAYTOADD\
+    RESSR\nscriptType\x12P\n\x08multisig\x18\x05\x20\x01(\x0b24.hw.trezor.me\
+    ssages.bitcoin.MultisigRedeemScriptTypeR\x08multisig\x12$\n\x0eop_return\
+    _data\x18\x06\x20\x01(\x0cR\x0copReturnData\x12\x1b\n\torig_hash\x18\n\
+    \x20\x01(\x0cR\x08origHash\x12\x1d\n\norig_index\x18\x0b\x20\x01(\rR\tor\
+    igIndex\x12*\n\x11payment_req_index\x18\x0c\x20\x01(\rR\x0fpaymentReqInd\
+    ex\x12E\n\tbch_token\x18\r\x20\x01(\x0b2(.hw.trezor.messages.bitcoin.Bch\
+    TokenDataR\x08bchToken:\x02\x18\x01\"\xf0\x06\n\x07TxInput\x12\x1b\n\tad\
+    dress_n\x18\x01\x20\x03(\rR\x08addressN\x12\x1b\n\tprev_hash\x18\x02\x20\
+    \x02(\x0cR\x08prevHash\x12\x1d\n\nprev_index\x18\x03\x20\x02(\rR\tprevIn\
+    dex\x12\x1d\n\nscript_sig\x18\x04\x20\x01(\x0cR\tscriptSig\x12&\n\x08seq\
+    uence\x18\x05\x20\x01(\r:\n4294967295R\x08sequence\x12Z\n\x0bscript_type\
+    \x18\x06\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptType:\x0cS\
+    PENDADDRESSR\nscriptType\x12P\n\x08multisig\x18\x07\x20\x01(\x0b24.hw.tr\
+    ezor.messages.bitcoin.MultisigRedeemScriptTypeR\x08multisig\x12\x16\n\
+    \x06amount\x18\x08\x20\x02(\x04R\x06amount\x12\x1f\n\x0bdecred_tree\x18\
+    \t\x20\x01(\rR\ndecredTree\x12\x18\n\x07witness\x18\r\x20\x01(\x0cR\x07w\
+    itness\x12'\n\x0fownership_proof\x18\x0e\x20\x01(\x0cR\x0eownershipProof\
+    \x12'\n\x0fcommitment_data\x18\x0f\x20\x01(\x0cR\x0ecommitmentData\x12\
+    \x1b\n\torig_hash\x18\x10\x20\x01(\x0cR\x08origHash\x12\x1d\n\norig_inde\
+    x\x18\x11\x20\x01(\rR\torigIndex\x12d\n\x14decred_staking_spend\x18\x12\
+    \x20\x01(\x0e22.hw.trezor.messages.bitcoin.DecredStakingSpendTypeR\x12de\
+    credStakingSpend\x12#\n\rscript_pubkey\x18\x13\x20\x01(\x0cR\x0cscriptPu\
+    bkey\x12(\n\x0ecoinjoin_flags\x18\x14\x20\x01(\r:\x010R\rcoinjoinFlags\
+    \x12E\n\tbch_token\x18\x15\x20\x01(\x0b2(.hw.trezor.messages.bitcoin.Bch\
+    TokenDataR\x08bchToken\x12(\n\x10bch_sighash_type\x18\x16\x20\x01(\rR\
+    \x0ebchSighashTypeJ\x04\x08\n\x10\x0bJ\x04\x08\x0b\x10\x0cJ\x04\x08\x0c\
+    \x10\r\"\xef\x03\n\x08TxOutput\x12\x18\n\x07address\x18\x01\x20\x01(\tR\
+    \x07address\x12\x1b\n\taddress_n\x18\x02\x20\x03(\rR\x08addressN\x12\x16\
+    \n\x06amount\x18\x03\x20\x02(\x04R\x06amount\x12[\n\x0bscript_type\x18\
+    \x04\x20\x01(\x0e2,.hw.trezor.messages.bitcoin.OutputScriptType:\x0cPAYT\
+    OADDRESSR\nscriptType\x12P\n\x08multisig\x18\x05\x20\x01(\x0b24.hw.trezo\
+    r.messages.bitcoin.MultisigRedeemScriptTypeR\x08multisig\x12$\n\x0eop_re\
+    turn_data\x18\x06\x20\x01(\x0cR\x0copReturnData\x12\x1b\n\torig_hash\x18\
+    \n\x20\x01(\x0cR\x08origHash\x12\x1d\n\norig_index\x18\x0b\x20\x01(\rR\t\
+    origIndex\x12*\n\x11payment_req_index\x18\x0c\x20\x01(\rR\x0fpaymentReqI\
+    ndex\x12E\n\tbch_token\x18\r\x20\x01(\x0b2(.hw.trezor.messages.bitcoin.B\
+    chTokenDataR\x08bchTokenJ\x04\x08\x07\x10\x08J\x04\x08\x08\x10\tJ\x04\
+    \x08\t\x10\n\"\xcb\x02\n\x06PrevTx\x12\x18\n\x07version\x18\x01\x20\x02(\
+    \rR\x07version\x12\x1b\n\tlock_time\x18\x04\x20\x02(\rR\x08lockTime\x12!\
+    \n\x0cinputs_count\x18\x06\x20\x02(\rR\x0binputsCount\x12#\n\routputs_co\
+    unt\x18\x07\x20\x02(\rR\x0coutputsCount\x12'\n\x0eextra_data_len\x18\t\
+    \x20\x01(\r:\x010R\x0cextraDataLen\x12\x16\n\x06expiry\x18\n\x20\x01(\rR\
+    \x06expiry\x12(\n\x10version_group_id\x18\x0c\x20\x01(\rR\x0eversionGrou\
+    pId\x12\x1c\n\ttimestamp\x18\r\x20\x01(\rR\ttimestamp\x12\x1b\n\tbranch_\
+    id\x18\x0e\x20\x01(\rR\x08branchIdJ\x04\x08\x02\x10\x03J\x04\x08\x03\x10\
+    \x04J\x04\x08\x05\x10\x06J\x04\x08\x08\x10\tJ\x04\x08\x0b\x10\x0c\"\x89\
+    \x02\n\tPrevInput\x12\x1b\n\tprev_hash\x18\x02\x20\x02(\x0cR\x08prevHash\
+    \x12\x1d\n\nprev_index\x18\x03\x20\x02(\rR\tprevIndex\x12\x1d\n\nscript_\
+    sig\x18\x04\x20\x02(\x0cR\tscriptSig\x12\x1a\n\x08sequence\x18\x05\x20\
+    \x02(\rR\x08sequence\x12\x1f\n\x0bdecred_tree\x18\t\x20\x01(\rR\ndecredT\
+    reeJ\x04\x08\x01\x10\x02J\x04\x08\x06\x10\x07J\x04\x08\x07\x10\x08J\x04\
+    \x08\x08\x10\tJ\x04\x08\n\x10\x0bJ\x04\x08\x0b\x10\x0cJ\x04\x08\x0c\x10\
+    \rJ\x04\x08\r\x10\x0eJ\x04\x08\x0e\x10\x0fJ\x04\x08\x0f\x10\x10J\x04\x08\
+    \x10\x10\x11J\x04\x08\x11\x10\x12J\x04\x08\x12\x10\x13J\x04\x08\x13\x10\
+    \x14J\x04\x08\x14\x10\x15J\x04\x08\x15\x10\x16J\x04\x08\x16\x10\x17\"\
+    \xc4\x01\n\nPrevOutput\x12\x16\n\x06amount\x18\x01\x20\x02(\x04R\x06amou\
+    nt\x12#\n\rscript_pubkey\x18\x02\x20\x02(\x0cR\x0cscriptPubkey\x122\n\
     \x15decred_script_version\x18\x03\x20\x01(\rR\x13decredScriptVersion\x12\
     E\n\tbch_token\x18\x04\x20\x01(\x0b2(.hw.trezor.messages.bitcoin.BchToke\
-    nDataR\x08bchToken\x1a\xe1\x03\n\x0cTxOutputType\x12\x18\n\x07address\
-    \x18\x01\x20\x01(\tR\x07address\x12\x1b\n\taddress_n\x18\x02\x20\x03(\rR\
-    \x08addressN\x12\x16\n\x06amount\x18\x03\x20\x02(\x04R\x06amount\x12[\n\
-    \x0bscript_type\x18\x04\x20\x01(\x0e2,.hw.trezor.messages.bitcoin.Output\
-    ScriptType:\x0cPAYTOADDRESSR\nscriptType\x12P\n\x08multisig\x18\x05\x20\
-    \x01(\x0b24.hw.trezor.messages.bitcoin.MultisigRedeemScriptTypeR\x08mult\
-    isig\x12$\n\x0eop_return_data\x18\x06\x20\x01(\x0cR\x0copReturnData\x12\
-    \x1b\n\torig_hash\x18\n\x20\x01(\x0cR\x08origHash\x12\x1d\n\norig_index\
-    \x18\x0b\x20\x01(\rR\torigIndex\x12*\n\x11payment_req_index\x18\x0c\x20\
-    \x01(\rR\x0fpaymentReqIndex\x12E\n\tbch_token\x18\r\x20\x01(\x0b2(.hw.tr\
-    ezor.messages.bitcoin.BchTokenDataR\x08bchToken:\x02\x18\x01\"\xf0\x06\n\
-    \x07TxInput\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\x08addressN\x12\x1b\
-    \n\tprev_hash\x18\x02\x20\x02(\x0cR\x08prevHash\x12\x1d\n\nprev_index\
-    \x18\x03\x20\x02(\rR\tprevIndex\x12\x1d\n\nscript_sig\x18\x04\x20\x01(\
-    \x0cR\tscriptSig\x12&\n\x08sequence\x18\x05\x20\x01(\r:\n4294967295R\x08\
-    sequence\x12Z\n\x0bscript_type\x18\x06\x20\x01(\x0e2+.hw.trezor.messages\
-    .bitcoin.InputScriptType:\x0cSPENDADDRESSR\nscriptType\x12P\n\x08multisi\
-    g\x18\x07\x20\x01(\x0b24.hw.trezor.messages.bitcoin.MultisigRedeemScript\
-    TypeR\x08multisig\x12\x16\n\x06amount\x18\x08\x20\x02(\x04R\x06amount\
-    \x12\x1f\n\x0bdecred_tree\x18\t\x20\x01(\rR\ndecredTree\x12\x18\n\x07wit\
-    ness\x18\r\x20\x01(\x0cR\x07witness\x12'\n\x0fownership_proof\x18\x0e\
-    \x20\x01(\x0cR\x0eownershipProof\x12'\n\x0fcommitment_data\x18\x0f\x20\
-    \x01(\x0cR\x0ecommitmentData\x12\x1b\n\torig_hash\x18\x10\x20\x01(\x0cR\
-    \x08origHash\x12\x1d\n\norig_index\x18\x11\x20\x01(\rR\torigIndex\x12d\n\
-    \x14decred_staking_spend\x18\x12\x20\x01(\x0e22.hw.trezor.messages.bitco\
-    in.DecredStakingSpendTypeR\x12decredStakingSpend\x12#\n\rscript_pubkey\
-    \x18\x13\x20\x01(\x0cR\x0cscriptPubkey\x12(\n\x0ecoinjoin_flags\x18\x14\
-    \x20\x01(\r:\x010R\rcoinjoinFlags\x12E\n\tbch_token\x18\x15\x20\x01(\x0b\
-    2(.hw.trezor.messages.bitcoin.BchTokenDataR\x08bchToken\x12(\n\x10bch_si\
-    ghash_type\x18\x16\x20\x01(\rR\x0ebchSighashTypeJ\x04\x08\n\x10\x0bJ\x04\
-    \x08\x0b\x10\x0cJ\x04\x08\x0c\x10\r\"\xef\x03\n\x08TxOutput\x12\x18\n\
-    \x07address\x18\x01\x20\x01(\tR\x07address\x12\x1b\n\taddress_n\x18\x02\
-    \x20\x03(\rR\x08addressN\x12\x16\n\x06amount\x18\x03\x20\x02(\x04R\x06am\
-    ount\x12[\n\x0bscript_type\x18\x04\x20\x01(\x0e2,.hw.trezor.messages.bit\
-    coin.OutputScriptType:\x0cPAYTOADDRESSR\nscriptType\x12P\n\x08multisig\
-    \x18\x05\x20\x01(\x0b24.hw.trezor.messages.bitcoin.MultisigRedeemScriptT\
-    ypeR\x08multisig\x12$\n\x0eop_return_data\x18\x06\x20\x01(\x0cR\x0copRet\
-    urnData\x12\x1b\n\torig_hash\x18\n\x20\x01(\x0cR\x08origHash\x12\x1d\n\n\
-    orig_index\x18\x0b\x20\x01(\rR\torigIndex\x12*\n\x11payment_req_index\
-    \x18\x0c\x20\x01(\rR\x0fpaymentReqIndex\x12E\n\tbch_token\x18\r\x20\x01(\
-    \x0b2(.hw.trezor.messages.bitcoin.BchTokenDataR\x08bchTokenJ\x04\x08\x07\
-    \x10\x08J\x04\x08\x08\x10\tJ\x04\x08\t\x10\n\"\xcb\x02\n\x06PrevTx\x12\
-    \x18\n\x07version\x18\x01\x20\x02(\rR\x07version\x12\x1b\n\tlock_time\
-    \x18\x04\x20\x02(\rR\x08lockTime\x12!\n\x0cinputs_count\x18\x06\x20\x02(\
-    \rR\x0binputsCount\x12#\n\routputs_count\x18\x07\x20\x02(\rR\x0coutputsC\
-    ount\x12'\n\x0eextra_data_len\x18\t\x20\x01(\r:\x010R\x0cextraDataLen\
-    \x12\x16\n\x06expiry\x18\n\x20\x01(\rR\x06expiry\x12(\n\x10version_group\
-    _id\x18\x0c\x20\x01(\rR\x0eversionGroupId\x12\x1c\n\ttimestamp\x18\r\x20\
-    \x01(\rR\ttimestamp\x12\x1b\n\tbranch_id\x18\x0e\x20\x01(\rR\x08branchId\
-    J\x04\x08\x02\x10\x03J\x04\x08\x03\x10\x04J\x04\x08\x05\x10\x06J\x04\x08\
-    \x08\x10\tJ\x04\x08\x0b\x10\x0c\"\x89\x02\n\tPrevInput\x12\x1b\n\tprev_h\
-    ash\x18\x02\x20\x02(\x0cR\x08prevHash\x12\x1d\n\nprev_index\x18\x03\x20\
-    \x02(\rR\tprevIndex\x12\x1d\n\nscript_sig\x18\x04\x20\x02(\x0cR\tscriptS\
-    ig\x12\x1a\n\x08sequence\x18\x05\x20\x02(\rR\x08sequence\x12\x1f\n\x0bde\
-    cred_tree\x18\t\x20\x01(\rR\ndecredTreeJ\x04\x08\x01\x10\x02J\x04\x08\
-    \x06\x10\x07J\x04\x08\x07\x10\x08J\x04\x08\x08\x10\tJ\x04\x08\n\x10\x0bJ\
-    \x04\x08\x0b\x10\x0cJ\x04\x08\x0c\x10\rJ\x04\x08\r\x10\x0eJ\x04\x08\x0e\
-    \x10\x0fJ\x04\x08\x0f\x10\x10J\x04\x08\x10\x10\x11J\x04\x08\x11\x10\x12J\
-    \x04\x08\x12\x10\x13J\x04\x08\x13\x10\x14J\x04\x08\x14\x10\x15J\x04\x08\
-    \x15\x10\x16J\x04\x08\x16\x10\x17\"\xc4\x01\n\nPrevOutput\x12\x16\n\x06a\
-    mount\x18\x01\x20\x02(\x04R\x06amount\x12#\n\rscript_pubkey\x18\x02\x20\
-    \x02(\x0cR\x0cscriptPubkey\x122\n\x15decred_script_version\x18\x03\x20\
-    \x01(\rR\x13decredScriptVersion\x12E\n\tbch_token\x18\x04\x20\x01(\x0b2(\
-    .hw.trezor.messages.bitcoin.BchTokenDataR\x08bchToken\"\xac\x01\n\nTxAck\
-    Input\x12H\n\x02tx\x18\x01\x20\x02(\x0b28.hw.trezor.messages.bitcoin.TxA\
-    ckInput.TxAckInputWrapperR\x02tx\x1aN\n\x11TxAckInputWrapper\x129\n\x05i\
-    nput\x18\x02\x20\x02(\x0b2#.hw.trezor.messages.bitcoin.TxInputR\x05input\
-    :\x04\x90\xb2\x19\x16\"\xb3\x01\n\x0bTxAckOutput\x12J\n\x02tx\x18\x01\
-    \x20\x02(\x0b2:.hw.trezor.messages.bitcoin.TxAckOutput.TxAckOutputWrappe\
-    rR\x02tx\x1aR\n\x12TxAckOutputWrapper\x12<\n\x06output\x18\x05\x20\x02(\
-    \x0b2$.hw.trezor.messages.bitcoin.TxOutputR\x06output:\x04\x90\xb2\x19\
-    \x16\"I\n\rTxAckPrevMeta\x122\n\x02tx\x18\x01\x20\x02(\x0b2\".hw.trezor.\
-    messages.bitcoin.PrevTxR\x02tx:\x04\x90\xb2\x19\x16\"\xbe\x01\n\x0eTxAck\
-    PrevInput\x12P\n\x02tx\x18\x01\x20\x02(\x0b2@.hw.trezor.messages.bitcoin\
-    .TxAckPrevInput.TxAckPrevInputWrapperR\x02tx\x1aT\n\x15TxAckPrevInputWra\
-    pper\x12;\n\x05input\x18\x02\x20\x02(\x0b2%.hw.trezor.messages.bitcoin.P\
-    revInputR\x05input:\x04\x90\xb2\x19\x16\"\xc5\x01\n\x0fTxAckPrevOutput\
-    \x12R\n\x02tx\x18\x01\x20\x02(\x0b2B.hw.trezor.messages.bitcoin.TxAckPre\
-    vOutput.TxAckPrevOutputWrapperR\x02tx\x1aX\n\x16TxAckPrevOutputWrapper\
-    \x12>\n\x06output\x18\x03\x20\x02(\x0b2&.hw.trezor.messages.bitcoin.Prev\
-    OutputR\x06output:\x04\x90\xb2\x19\x16\"\xbb\x01\n\x12TxAckPrevExtraData\
-    \x12X\n\x02tx\x18\x01\x20\x02(\x0b2H.hw.trezor.messages.bitcoin.TxAckPre\
-    vExtraData.TxAckPrevExtraDataWrapperR\x02tx\x1aE\n\x19TxAckPrevExtraData\
-    Wrapper\x12(\n\x10extra_data_chunk\x18\x08\x20\x02(\x0cR\x0eextraDataChu\
-    nk:\x04\x90\xb2\x19\x16\"\x88\x03\n\x11GetOwnershipProof\x12\x1b\n\taddr\
-    ess_n\x18\x01\x20\x03(\rR\x08addressN\x12$\n\tcoin_name\x18\x02\x20\x01(\
-    \t:\x07BitcoinR\x08coinName\x12Z\n\x0bscript_type\x18\x03\x20\x01(\x0e2+\
-    .hw.trezor.messages.bitcoin.InputScriptType:\x0cSPENDWITNESSR\nscriptTyp\
-    e\x12P\n\x08multisig\x18\x04\x20\x01(\x0b24.hw.trezor.messages.bitcoin.M\
-    ultisigRedeemScriptTypeR\x08multisig\x122\n\x11user_confirmation\x18\x05\
-    \x20\x01(\x08:\x05falseR\x10userConfirmation\x12#\n\rownership_ids\x18\
-    \x06\x20\x03(\x0cR\x0cownershipIds\x12)\n\x0fcommitment_data\x18\x07\x20\
-    \x01(\x0c:\0R\x0ecommitmentData\"W\n\x0eOwnershipProof\x12'\n\x0fownersh\
-    ip_proof\x18\x01\x20\x02(\x0cR\x0eownershipProof\x12\x1c\n\tsignature\
-    \x18\x02\x20\x02(\x0cR\tsignature\"\xab\x03\n\x11AuthorizeCoinJoin\x12\
-    \x20\n\x0bcoordinator\x18\x01\x20\x02(\tR\x0bcoordinator\x12\x1d\n\nmax_\
-    rounds\x18\x02\x20\x02(\x04R\tmaxRounds\x127\n\x18max_coordinator_fee_ra\
-    te\x18\x03\x20\x02(\rR\x15maxCoordinatorFeeRate\x12+\n\x12max_fee_per_kv\
-    byte\x18\x04\x20\x02(\rR\x0fmaxFeePerKvbyte\x12\x1b\n\taddress_n\x18\x05\
-    \x20\x03(\rR\x08addressN\x12$\n\tcoin_name\x18\x06\x20\x01(\t:\x07Bitcoi\
-    nR\x08coinName\x12Z\n\x0bscript_type\x18\x07\x20\x01(\x0e2+.hw.trezor.me\
-    ssages.bitcoin.InputScriptType:\x0cSPENDADDRESSR\nscriptType\x12P\n\x0ba\
-    mount_unit\x18\x08\x20\x01(\x0e2&.hw.trezor.messages.bitcoin.AmountUnit:\
-    \x07BITCOINR\namountUnit*~\n\x0fInputScriptType\x12\x10\n\x0cSPENDADDRES\
-    S\x10\0\x12\x11\n\rSPENDMULTISIG\x10\x01\x12\x0c\n\x08EXTERNAL\x10\x02\
-    \x12\x10\n\x0cSPENDWITNESS\x10\x03\x12\x14\n\x10SPENDP2SHWITNESS\x10\x04\
-    \x12\x10\n\x0cSPENDTAPROOT\x10\x05*\x99\x01\n\x10OutputScriptType\x12\
-    \x10\n\x0cPAYTOADDRESS\x10\0\x12\x13\n\x0fPAYTOSCRIPTHASH\x10\x01\x12\
-    \x11\n\rPAYTOMULTISIG\x10\x02\x12\x11\n\rPAYTOOPRETURN\x10\x03\x12\x10\n\
-    \x0cPAYTOWITNESS\x10\x04\x12\x14\n\x10PAYTOP2SHWITNESS\x10\x05\x12\x10\n\
-    \x0cPAYTOTAPROOT\x10\x06*.\n\x16DecredStakingSpendType\x12\t\n\x05SSGen\
-    \x10\0\x12\t\n\x05SSRTX\x10\x01*J\n\nAmountUnit\x12\x0b\n\x07BITCOIN\x10\
-    \0\x12\x10\n\x0cMILLIBITCOIN\x10\x01\x12\x10\n\x0cMICROBITCOIN\x10\x02\
-    \x12\x0b\n\x07SATOSHI\x10\x03*8\n\x14MultisigPubkeysOrder\x12\r\n\tPRESE\
-    RVED\x10\0\x12\x11\n\rLEXICOGRAPHIC\x10\x01*q\n\x12BchTokenCapability\
-    \x12\x1b\n\x17BchTokenCapability_NONE\x10\0\x12\x1e\n\x1aBchTokenCapabil\
-    ity_MUTABLE\x10\x01\x12\x1e\n\x1aBchTokenCapability_MINTING\x10\x02B?\n#\
-    com.satoshilabs.trezor.lib.protobufB\x14TrezorMessageBitcoin\x80\xa6\x1d\
-    \x01\
+    nDataR\x08bchToken\"\xac\x01\n\nTxAckInput\x12H\n\x02tx\x18\x01\x20\x02(\
+    \x0b28.hw.trezor.messages.bitcoin.TxAckInput.TxAckInputWrapperR\x02tx\
+    \x1aN\n\x11TxAckInputWrapper\x129\n\x05input\x18\x02\x20\x02(\x0b2#.hw.t\
+    rezor.messages.bitcoin.TxInputR\x05input:\x04\x90\xb2\x19\x16\"\xb3\x01\
+    \n\x0bTxAckOutput\x12J\n\x02tx\x18\x01\x20\x02(\x0b2:.hw.trezor.messages\
+    .bitcoin.TxAckOutput.TxAckOutputWrapperR\x02tx\x1aR\n\x12TxAckOutputWrap\
+    per\x12<\n\x06output\x18\x05\x20\x02(\x0b2$.hw.trezor.messages.bitcoin.T\
+    xOutputR\x06output:\x04\x90\xb2\x19\x16\"I\n\rTxAckPrevMeta\x122\n\x02tx\
+    \x18\x01\x20\x02(\x0b2\".hw.trezor.messages.bitcoin.PrevTxR\x02tx:\x04\
+    \x90\xb2\x19\x16\"\xbe\x01\n\x0eTxAckPrevInput\x12P\n\x02tx\x18\x01\x20\
+    \x02(\x0b2@.hw.trezor.messages.bitcoin.TxAckPrevInput.TxAckPrevInputWrap\
+    perR\x02tx\x1aT\n\x15TxAckPrevInputWrapper\x12;\n\x05input\x18\x02\x20\
+    \x02(\x0b2%.hw.trezor.messages.bitcoin.PrevInputR\x05input:\x04\x90\xb2\
+    \x19\x16\"\xc5\x01\n\x0fTxAckPrevOutput\x12R\n\x02tx\x18\x01\x20\x02(\
+    \x0b2B.hw.trezor.messages.bitcoin.TxAckPrevOutput.TxAckPrevOutputWrapper\
+    R\x02tx\x1aX\n\x16TxAckPrevOutputWrapper\x12>\n\x06output\x18\x03\x20\
+    \x02(\x0b2&.hw.trezor.messages.bitcoin.PrevOutputR\x06output:\x04\x90\
+    \xb2\x19\x16\"\xbb\x01\n\x12TxAckPrevExtraData\x12X\n\x02tx\x18\x01\x20\
+    \x02(\x0b2H.hw.trezor.messages.bitcoin.TxAckPrevExtraData.TxAckPrevExtra\
+    DataWrapperR\x02tx\x1aE\n\x19TxAckPrevExtraDataWrapper\x12(\n\x10extra_d\
+    ata_chunk\x18\x08\x20\x02(\x0cR\x0eextraDataChunk:\x04\x90\xb2\x19\x16\"\
+    \x88\x03\n\x11GetOwnershipProof\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\
+    \x08addressN\x12$\n\tcoin_name\x18\x02\x20\x01(\t:\x07BitcoinR\x08coinNa\
+    me\x12Z\n\x0bscript_type\x18\x03\x20\x01(\x0e2+.hw.trezor.messages.bitco\
+    in.InputScriptType:\x0cSPENDWITNESSR\nscriptType\x12P\n\x08multisig\x18\
+    \x04\x20\x01(\x0b24.hw.trezor.messages.bitcoin.MultisigRedeemScriptTypeR\
+    \x08multisig\x122\n\x11user_confirmation\x18\x05\x20\x01(\x08:\x05falseR\
+    \x10userConfirmation\x12#\n\rownership_ids\x18\x06\x20\x03(\x0cR\x0cowne\
+    rshipIds\x12)\n\x0fcommitment_data\x18\x07\x20\x01(\x0c:\0R\x0ecommitmen\
+    tData\"W\n\x0eOwnershipProof\x12'\n\x0fownership_proof\x18\x01\x20\x02(\
+    \x0cR\x0eownershipProof\x12\x1c\n\tsignature\x18\x02\x20\x02(\x0cR\tsign\
+    ature\"\xab\x03\n\x11AuthorizeCoinJoin\x12\x20\n\x0bcoordinator\x18\x01\
+    \x20\x02(\tR\x0bcoordinator\x12\x1d\n\nmax_rounds\x18\x02\x20\x02(\x04R\
+    \tmaxRounds\x127\n\x18max_coordinator_fee_rate\x18\x03\x20\x02(\rR\x15ma\
+    xCoordinatorFeeRate\x12+\n\x12max_fee_per_kvbyte\x18\x04\x20\x02(\rR\x0f\
+    maxFeePerKvbyte\x12\x1b\n\taddress_n\x18\x05\x20\x03(\rR\x08addressN\x12\
+    $\n\tcoin_name\x18\x06\x20\x01(\t:\x07BitcoinR\x08coinName\x12Z\n\x0bscr\
+    ipt_type\x18\x07\x20\x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptTy\
+    pe:\x0cSPENDADDRESSR\nscriptType\x12P\n\x0bamount_unit\x18\x08\x20\x01(\
+    \x0e2&.hw.trezor.messages.bitcoin.AmountUnit:\x07BITCOINR\namountUnit\"\
+    \xbd\x03\n\x0eBchVerifyToken\x12\x1b\n\taddress_n\x18\x01\x20\x03(\rR\
+    \x08addressN\x12\"\n\tcoin_name\x18\x02\x20\x01(\t:\x05BcashR\x08coinNam\
+    e\x12P\n\x08multisig\x18\x03\x20\x01(\x0b24.hw.trezor.messages.bitcoin.M\
+    ultisigRedeemScriptTypeR\x08multisig\x12Z\n\x0bscript_type\x18\x04\x20\
+    \x01(\x0e2+.hw.trezor.messages.bitcoin.InputScriptType:\x0cSPENDADDRESSR\
+    \nscriptType\x12>\n\x05token\x18\x05\x20\x01(\x0b2(.hw.trezor.messages.b\
+    itcoin.BchTokenDataR\x05token\x12\x17\n\x07prev_tx\x18\x06\x20\x01(\x0cR\
+    \x06prevTx\x12\x1d\n\nprev_index\x18\x07\x20\x01(\rR\tprevIndex\x12(\n\
+    \x10expected_tx_hash\x18\x08\x20\x01(\x0cR\x0eexpectedTxHash\x12\x1a\n\
+    \x08chunkify\x18\t\x20\x01(\x08R\x08chunkify\"\x8e\x02\n\x10BchVerifiedT\
+    oken\x12\x18\n\x07address\x18\x01\x20\x02(\tR\x07address\x12\x1a\n\x08ca\
+    tegory\x18\x02\x20\x01(\x0cR\x08category\x12\x17\n\x07tx_hash\x18\x03\
+    \x20\x01(\x0cR\x06txHash\x12\x16\n\x06amount\x18\x04\x20\x01(\x04R\x06am\
+    ount\x12N\n\ncapability\x18\x05\x20\x01(\x0e2..hw.trezor.messages.bitcoi\
+    n.BchTokenCapabilityR\ncapability\x12\x1e\n\ncommitment\x18\x06\x20\x01(\
+    \x0cR\ncommitment\x12#\n\rutxo_verified\x18\x07\x20\x02(\x08R\x0cutxoVer\
+    ified*~\n\x0fInputScriptType\x12\x10\n\x0cSPENDADDRESS\x10\0\x12\x11\n\r\
+    SPENDMULTISIG\x10\x01\x12\x0c\n\x08EXTERNAL\x10\x02\x12\x10\n\x0cSPENDWI\
+    TNESS\x10\x03\x12\x14\n\x10SPENDP2SHWITNESS\x10\x04\x12\x10\n\x0cSPENDTA\
+    PROOT\x10\x05*\x99\x01\n\x10OutputScriptType\x12\x10\n\x0cPAYTOADDRESS\
+    \x10\0\x12\x13\n\x0fPAYTOSCRIPTHASH\x10\x01\x12\x11\n\rPAYTOMULTISIG\x10\
+    \x02\x12\x11\n\rPAYTOOPRETURN\x10\x03\x12\x10\n\x0cPAYTOWITNESS\x10\x04\
+    \x12\x14\n\x10PAYTOP2SHWITNESS\x10\x05\x12\x10\n\x0cPAYTOTAPROOT\x10\x06\
+    *.\n\x16DecredStakingSpendType\x12\t\n\x05SSGen\x10\0\x12\t\n\x05SSRTX\
+    \x10\x01*J\n\nAmountUnit\x12\x0b\n\x07BITCOIN\x10\0\x12\x10\n\x0cMILLIBI\
+    TCOIN\x10\x01\x12\x10\n\x0cMICROBITCOIN\x10\x02\x12\x0b\n\x07SATOSHI\x10\
+    \x03*8\n\x14MultisigPubkeysOrder\x12\r\n\tPRESERVED\x10\0\x12\x11\n\rLEX\
+    ICOGRAPHIC\x10\x01*q\n\x12BchTokenCapability\x12\x1b\n\x17BchTokenCapabi\
+    lity_NONE\x10\0\x12\x1e\n\x1aBchTokenCapability_MUTABLE\x10\x01\x12\x1e\
+    \n\x1aBchTokenCapability_MINTING\x10\x02B?\n#com.satoshilabs.trezor.lib.\
+    protobufB\x14TrezorMessageBitcoin\x80\xa6\x1d\x01\
 ";
 
 /// `FileDescriptorProto` object which was a source for this generated file
@@ -13120,7 +14281,7 @@ pub fn file_descriptor() -> &'static ::protobuf::reflect::FileDescriptor {
             let mut deps = ::std::vec::Vec::with_capacity(2);
             deps.push(super::messages_common::file_descriptor().clone());
             deps.push(super::options::file_descriptor().clone());
-            let mut messages = ::std::vec::Vec::with_capacity(41);
+            let mut messages = ::std::vec::Vec::with_capacity(43);
             messages.push(BchTokenData::generated_message_descriptor_data());
             messages.push(MultisigRedeemScriptType::generated_message_descriptor_data());
             messages.push(GetPublicKey::generated_message_descriptor_data());
@@ -13149,6 +14310,8 @@ pub fn file_descriptor() -> &'static ::protobuf::reflect::FileDescriptor {
             messages.push(GetOwnershipProof::generated_message_descriptor_data());
             messages.push(OwnershipProof::generated_message_descriptor_data());
             messages.push(AuthorizeCoinJoin::generated_message_descriptor_data());
+            messages.push(BchVerifyToken::generated_message_descriptor_data());
+            messages.push(BchVerifiedToken::generated_message_descriptor_data());
             messages.push(multisig_redeem_script_type::HDNodePathType::generated_message_descriptor_data());
             messages.push(sign_tx::CoinJoinRequest::generated_message_descriptor_data());
             messages.push(tx_request::TxRequestDetailsType::generated_message_descriptor_data());

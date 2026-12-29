@@ -395,6 +395,11 @@ if TYPE_CHECKING:
         amount: "int | None"
         capability: "BchTokenCapability | None"
         commitment: "AnyBytes | None"
+        name: "str | None"
+        symbol: "str | None"
+        decimals: "int | None"
+        description: "str | None"
+        bcmr_status: "str | None"
 
         def __init__(
             self,
@@ -403,6 +408,11 @@ if TYPE_CHECKING:
             amount: "int | None" = None,
             capability: "BchTokenCapability | None" = None,
             commitment: "AnyBytes | None" = None,
+            name: "str | None" = None,
+            symbol: "str | None" = None,
+            decimals: "int | None" = None,
+            description: "str | None" = None,
+            bcmr_status: "str | None" = None,
         ) -> None:
             pass
 
@@ -982,6 +992,62 @@ if TYPE_CHECKING:
 
         @classmethod
         def is_type_of(cls, msg: Any) -> TypeGuard["AuthorizeCoinJoin"]:
+            return isinstance(msg, cls)
+
+    class BchVerifyToken(protobuf.MessageType):
+        address_n: "list[int]"
+        coin_name: "str"
+        multisig: "MultisigRedeemScriptType | None"
+        script_type: "InputScriptType"
+        token: "BchTokenData | None"
+        prev_tx: "AnyBytes | None"
+        prev_index: "int | None"
+        expected_tx_hash: "AnyBytes | None"
+        chunkify: "bool | None"
+
+        def __init__(
+            self,
+            *,
+            address_n: "list[int] | None" = None,
+            coin_name: "str | None" = None,
+            multisig: "MultisigRedeemScriptType | None" = None,
+            script_type: "InputScriptType | None" = None,
+            token: "BchTokenData | None" = None,
+            prev_tx: "AnyBytes | None" = None,
+            prev_index: "int | None" = None,
+            expected_tx_hash: "AnyBytes | None" = None,
+            chunkify: "bool | None" = None,
+        ) -> None:
+            pass
+
+        @classmethod
+        def is_type_of(cls, msg: Any) -> TypeGuard["BchVerifyToken"]:
+            return isinstance(msg, cls)
+
+    class BchVerifiedToken(protobuf.MessageType):
+        address: "str"
+        category: "AnyBytes | None"
+        tx_hash: "AnyBytes | None"
+        amount: "int | None"
+        capability: "BchTokenCapability | None"
+        commitment: "AnyBytes | None"
+        utxo_verified: "bool"
+
+        def __init__(
+            self,
+            *,
+            address: "str",
+            utxo_verified: "bool",
+            category: "AnyBytes | None" = None,
+            tx_hash: "AnyBytes | None" = None,
+            amount: "int | None" = None,
+            capability: "BchTokenCapability | None" = None,
+            commitment: "AnyBytes | None" = None,
+        ) -> None:
+            pass
+
+        @classmethod
+        def is_type_of(cls, msg: Any) -> TypeGuard["BchVerifiedToken"]:
             return isinstance(msg, cls)
 
     class HDNodePathType(protobuf.MessageType):

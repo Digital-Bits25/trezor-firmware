@@ -189,6 +189,10 @@ pub enum MessageType {
     MessageType_OwnershipProof = 50,
     // @@protoc_insertion_point(enum_value:hw.trezor.messages.MessageType.MessageType_AuthorizeCoinJoin)
     MessageType_AuthorizeCoinJoin = 51,
+    // @@protoc_insertion_point(enum_value:hw.trezor.messages.MessageType.MessageType_BchVerifyToken)
+    MessageType_BchVerifyToken = 2300,
+    // @@protoc_insertion_point(enum_value:hw.trezor.messages.MessageType.MessageType_BchVerifiedToken)
+    MessageType_BchVerifiedToken = 2301,
     // @@protoc_insertion_point(enum_value:hw.trezor.messages.MessageType.MessageType_CipherKeyValue)
     MessageType_CipherKeyValue = 23,
     // @@protoc_insertion_point(enum_value:hw.trezor.messages.MessageType.MessageType_CipheredKeyValue)
@@ -699,6 +703,8 @@ impl ::protobuf::Enum for MessageType {
             49 => ::std::option::Option::Some(MessageType::MessageType_GetOwnershipProof),
             50 => ::std::option::Option::Some(MessageType::MessageType_OwnershipProof),
             51 => ::std::option::Option::Some(MessageType::MessageType_AuthorizeCoinJoin),
+            2300 => ::std::option::Option::Some(MessageType::MessageType_BchVerifyToken),
+            2301 => ::std::option::Option::Some(MessageType::MessageType_BchVerifiedToken),
             23 => ::std::option::Option::Some(MessageType::MessageType_CipherKeyValue),
             48 => ::std::option::Option::Some(MessageType::MessageType_CipheredKeyValue),
             53 => ::std::option::Option::Some(MessageType::MessageType_SignIdentity),
@@ -995,6 +1001,8 @@ impl ::protobuf::Enum for MessageType {
             "MessageType_GetOwnershipProof" => ::std::option::Option::Some(MessageType::MessageType_GetOwnershipProof),
             "MessageType_OwnershipProof" => ::std::option::Option::Some(MessageType::MessageType_OwnershipProof),
             "MessageType_AuthorizeCoinJoin" => ::std::option::Option::Some(MessageType::MessageType_AuthorizeCoinJoin),
+            "MessageType_BchVerifyToken" => ::std::option::Option::Some(MessageType::MessageType_BchVerifyToken),
+            "MessageType_BchVerifiedToken" => ::std::option::Option::Some(MessageType::MessageType_BchVerifiedToken),
             "MessageType_CipherKeyValue" => ::std::option::Option::Some(MessageType::MessageType_CipherKeyValue),
             "MessageType_CipheredKeyValue" => ::std::option::Option::Some(MessageType::MessageType_CipheredKeyValue),
             "MessageType_SignIdentity" => ::std::option::Option::Some(MessageType::MessageType_SignIdentity),
@@ -1290,6 +1298,8 @@ impl ::protobuf::Enum for MessageType {
         MessageType::MessageType_GetOwnershipProof,
         MessageType::MessageType_OwnershipProof,
         MessageType::MessageType_AuthorizeCoinJoin,
+        MessageType::MessageType_BchVerifyToken,
+        MessageType::MessageType_BchVerifiedToken,
         MessageType::MessageType_CipherKeyValue,
         MessageType::MessageType_CipheredKeyValue,
         MessageType::MessageType_SignIdentity,
@@ -1591,215 +1601,217 @@ impl ::protobuf::EnumFull for MessageType {
             MessageType::MessageType_GetOwnershipProof => 78,
             MessageType::MessageType_OwnershipProof => 79,
             MessageType::MessageType_AuthorizeCoinJoin => 80,
-            MessageType::MessageType_CipherKeyValue => 81,
-            MessageType::MessageType_CipheredKeyValue => 82,
-            MessageType::MessageType_SignIdentity => 83,
-            MessageType::MessageType_SignedIdentity => 84,
-            MessageType::MessageType_GetECDHSessionKey => 85,
-            MessageType::MessageType_ECDHSessionKey => 86,
-            MessageType::MessageType_PaymentNotification => 87,
-            MessageType::MessageType_DebugLinkDecision => 88,
-            MessageType::MessageType_DebugLinkGetState => 89,
-            MessageType::MessageType_DebugLinkState => 90,
-            MessageType::MessageType_DebugLinkStop => 91,
-            MessageType::MessageType_DebugLinkLog => 92,
-            MessageType::MessageType_DebugLinkMemoryRead => 93,
-            MessageType::MessageType_DebugLinkMemory => 94,
-            MessageType::MessageType_DebugLinkMemoryWrite => 95,
-            MessageType::MessageType_DebugLinkFlashErase => 96,
-            MessageType::MessageType_DebugLinkLayout => 97,
-            MessageType::MessageType_DebugLinkReseedRandom => 98,
-            MessageType::MessageType_DebugLinkRecordScreen => 99,
-            MessageType::MessageType_DebugLinkEraseSdCard => 100,
-            MessageType::MessageType_DebugLinkWatchLayout => 101,
-            MessageType::MessageType_DebugLinkResetDebugEvents => 102,
-            MessageType::MessageType_DebugLinkOptigaSetSecMax => 103,
-            MessageType::MessageType_DebugLinkGetGcInfo => 104,
-            MessageType::MessageType_DebugLinkGcInfo => 105,
-            MessageType::MessageType_DebugLinkGetPairingInfo => 106,
-            MessageType::MessageType_DebugLinkPairingInfo => 107,
-            MessageType::MessageType_DebugLinkSetLogFilter => 108,
-            MessageType::MessageType_DebugLinkK1N1Connected => 109,
-            MessageType::MessageType_DebugLinkK1N1Write => 110,
-            MessageType::MessageType_DebugLinkK1N1Read => 111,
-            MessageType::MessageType_DebugLinkK1N1Response => 112,
-            MessageType::MessageType_DebugLinkSetBatteryState => 113,
-            MessageType::MessageType_EthereumGetPublicKey => 114,
-            MessageType::MessageType_EthereumPublicKey => 115,
-            MessageType::MessageType_EthereumGetAddress => 116,
-            MessageType::MessageType_EthereumAddress => 117,
-            MessageType::MessageType_EthereumSignTx => 118,
-            MessageType::MessageType_EthereumSignTxEIP1559 => 119,
-            MessageType::MessageType_EthereumTxRequest => 120,
-            MessageType::MessageType_EthereumTxAck => 121,
-            MessageType::MessageType_EthereumSignMessage => 122,
-            MessageType::MessageType_EthereumVerifyMessage => 123,
-            MessageType::MessageType_EthereumMessageSignature => 124,
-            MessageType::MessageType_EthereumSignTypedData => 125,
-            MessageType::MessageType_EthereumTypedDataStructRequest => 126,
-            MessageType::MessageType_EthereumTypedDataStructAck => 127,
-            MessageType::MessageType_EthereumTypedDataValueRequest => 128,
-            MessageType::MessageType_EthereumTypedDataValueAck => 129,
-            MessageType::MessageType_EthereumTypedDataSignature => 130,
-            MessageType::MessageType_EthereumSignTypedHash => 131,
-            MessageType::MessageType_EthereumDefinitionRequest => 132,
-            MessageType::MessageType_EthereumDefinitionAck => 133,
-            MessageType::MessageType_StellarSignTx => 134,
-            MessageType::MessageType_StellarTxOpRequest => 135,
-            MessageType::MessageType_StellarGetAddress => 136,
-            MessageType::MessageType_StellarAddress => 137,
-            MessageType::MessageType_StellarCreateAccountOp => 138,
-            MessageType::MessageType_StellarPaymentOp => 139,
-            MessageType::MessageType_StellarPathPaymentStrictReceiveOp => 140,
-            MessageType::MessageType_StellarManageSellOfferOp => 141,
-            MessageType::MessageType_StellarCreatePassiveSellOfferOp => 142,
-            MessageType::MessageType_StellarSetOptionsOp => 143,
-            MessageType::MessageType_StellarChangeTrustOp => 144,
-            MessageType::MessageType_StellarAllowTrustOp => 145,
-            MessageType::MessageType_StellarAccountMergeOp => 146,
-            MessageType::MessageType_StellarManageDataOp => 147,
-            MessageType::MessageType_StellarBumpSequenceOp => 148,
-            MessageType::MessageType_StellarManageBuyOfferOp => 149,
-            MessageType::MessageType_StellarPathPaymentStrictSendOp => 150,
-            MessageType::MessageType_StellarClaimClaimableBalanceOp => 151,
-            MessageType::MessageType_StellarSignedTx => 152,
-            MessageType::MessageType_StellarInvokeHostFunctionOp => 153,
-            MessageType::MessageType_StellarTxExtRequest => 154,
-            MessageType::MessageType_StellarTxExt => 155,
-            MessageType::MessageType_StellarSignSorobanAuthorization => 156,
-            MessageType::MessageType_StellarSorobanAuthorizationSignature => 157,
-            MessageType::MessageType_CardanoGetPublicKey => 158,
-            MessageType::MessageType_CardanoPublicKey => 159,
-            MessageType::MessageType_CardanoGetAddress => 160,
-            MessageType::MessageType_CardanoAddress => 161,
-            MessageType::MessageType_CardanoTxItemAck => 162,
-            MessageType::MessageType_CardanoTxAuxiliaryDataSupplement => 163,
-            MessageType::MessageType_CardanoTxWitnessRequest => 164,
-            MessageType::MessageType_CardanoTxWitnessResponse => 165,
-            MessageType::MessageType_CardanoTxHostAck => 166,
-            MessageType::MessageType_CardanoTxBodyHash => 167,
-            MessageType::MessageType_CardanoSignTxFinished => 168,
-            MessageType::MessageType_CardanoSignTxInit => 169,
-            MessageType::MessageType_CardanoTxInput => 170,
-            MessageType::MessageType_CardanoTxOutput => 171,
-            MessageType::MessageType_CardanoAssetGroup => 172,
-            MessageType::MessageType_CardanoToken => 173,
-            MessageType::MessageType_CardanoTxCertificate => 174,
-            MessageType::MessageType_CardanoTxWithdrawal => 175,
-            MessageType::MessageType_CardanoTxAuxiliaryData => 176,
-            MessageType::MessageType_CardanoPoolOwner => 177,
-            MessageType::MessageType_CardanoPoolRelayParameters => 178,
-            MessageType::MessageType_CardanoGetNativeScriptHash => 179,
-            MessageType::MessageType_CardanoNativeScriptHash => 180,
-            MessageType::MessageType_CardanoTxMint => 181,
-            MessageType::MessageType_CardanoTxCollateralInput => 182,
-            MessageType::MessageType_CardanoTxRequiredSigner => 183,
-            MessageType::MessageType_CardanoTxInlineDatumChunk => 184,
-            MessageType::MessageType_CardanoTxReferenceScriptChunk => 185,
-            MessageType::MessageType_CardanoTxReferenceInput => 186,
-            MessageType::MessageType_CardanoSignMessageInit => 187,
-            MessageType::MessageType_CardanoMessageDataRequest => 188,
-            MessageType::MessageType_CardanoMessageDataResponse => 189,
-            MessageType::MessageType_CardanoMessageSignature => 190,
-            MessageType::MessageType_RippleGetAddress => 191,
-            MessageType::MessageType_RippleAddress => 192,
-            MessageType::MessageType_RippleSignTx => 193,
-            MessageType::MessageType_RippleSignedTx => 194,
-            MessageType::MessageType_MoneroTransactionInitRequest => 195,
-            MessageType::MessageType_MoneroTransactionInitAck => 196,
-            MessageType::MessageType_MoneroTransactionSetInputRequest => 197,
-            MessageType::MessageType_MoneroTransactionSetInputAck => 198,
-            MessageType::MessageType_MoneroTransactionInputViniRequest => 199,
-            MessageType::MessageType_MoneroTransactionInputViniAck => 200,
-            MessageType::MessageType_MoneroTransactionAllInputsSetRequest => 201,
-            MessageType::MessageType_MoneroTransactionAllInputsSetAck => 202,
-            MessageType::MessageType_MoneroTransactionSetOutputRequest => 203,
-            MessageType::MessageType_MoneroTransactionSetOutputAck => 204,
-            MessageType::MessageType_MoneroTransactionAllOutSetRequest => 205,
-            MessageType::MessageType_MoneroTransactionAllOutSetAck => 206,
-            MessageType::MessageType_MoneroTransactionSignInputRequest => 207,
-            MessageType::MessageType_MoneroTransactionSignInputAck => 208,
-            MessageType::MessageType_MoneroTransactionFinalRequest => 209,
-            MessageType::MessageType_MoneroTransactionFinalAck => 210,
-            MessageType::MessageType_MoneroKeyImageExportInitRequest => 211,
-            MessageType::MessageType_MoneroKeyImageExportInitAck => 212,
-            MessageType::MessageType_MoneroKeyImageSyncStepRequest => 213,
-            MessageType::MessageType_MoneroKeyImageSyncStepAck => 214,
-            MessageType::MessageType_MoneroKeyImageSyncFinalRequest => 215,
-            MessageType::MessageType_MoneroKeyImageSyncFinalAck => 216,
-            MessageType::MessageType_MoneroGetAddress => 217,
-            MessageType::MessageType_MoneroAddress => 218,
-            MessageType::MessageType_MoneroGetWatchKey => 219,
-            MessageType::MessageType_MoneroWatchKey => 220,
-            MessageType::MessageType_DebugMoneroDiagRequest => 221,
-            MessageType::MessageType_DebugMoneroDiagAck => 222,
-            MessageType::MessageType_MoneroGetTxKeyRequest => 223,
-            MessageType::MessageType_MoneroGetTxKeyAck => 224,
-            MessageType::MessageType_MoneroLiveRefreshStartRequest => 225,
-            MessageType::MessageType_MoneroLiveRefreshStartAck => 226,
-            MessageType::MessageType_MoneroLiveRefreshStepRequest => 227,
-            MessageType::MessageType_MoneroLiveRefreshStepAck => 228,
-            MessageType::MessageType_MoneroLiveRefreshFinalRequest => 229,
-            MessageType::MessageType_MoneroLiveRefreshFinalAck => 230,
-            MessageType::MessageType_WebAuthnListResidentCredentials => 231,
-            MessageType::MessageType_WebAuthnCredentials => 232,
-            MessageType::MessageType_WebAuthnAddResidentCredential => 233,
-            MessageType::MessageType_WebAuthnRemoveResidentCredential => 234,
-            MessageType::MessageType_WebAuthnCredentialsAck => 235,
-            MessageType::MessageType_SolanaGetPublicKey => 236,
-            MessageType::MessageType_SolanaPublicKey => 237,
-            MessageType::MessageType_SolanaGetAddress => 238,
-            MessageType::MessageType_SolanaAddress => 239,
-            MessageType::MessageType_SolanaSignTx => 240,
-            MessageType::MessageType_SolanaTxSignature => 241,
-            MessageType::MessageType_SolanaSignMessage => 242,
-            MessageType::MessageType_SolanaMessageSignature => 243,
-            MessageType::MessageType_SolanaVerifyMessage => 244,
-            MessageType::MessageType_ThpCreateNewSession => 245,
-            MessageType::MessageType_ThpCredentialRequest => 246,
-            MessageType::MessageType_ThpCredentialResponse => 247,
-            MessageType::MessageType_NostrGetPubkey => 248,
-            MessageType::MessageType_NostrPubkey => 249,
-            MessageType::MessageType_NostrSignEvent => 250,
-            MessageType::MessageType_NostrEventSignature => 251,
-            MessageType::MessageType_EvoluGetNode => 252,
-            MessageType::MessageType_EvoluNode => 253,
-            MessageType::MessageType_EvoluSignRegistrationRequest => 254,
-            MessageType::MessageType_EvoluRegistrationRequest => 255,
-            MessageType::MessageType_EvoluGetDelegatedIdentityKey => 256,
-            MessageType::MessageType_EvoluDelegatedIdentityKey => 257,
-            MessageType::MessageType_EvoluIndexManagement => 258,
-            MessageType::MessageType_EvoluIndexManagementResponse => 259,
-            MessageType::MessageType_TronGetAddress => 260,
-            MessageType::MessageType_TronAddress => 261,
-            MessageType::MessageType_TronSignTx => 262,
-            MessageType::MessageType_TronSignature => 263,
-            MessageType::MessageType_TronContractRequest => 264,
-            MessageType::MessageType_TronTransferContract => 265,
-            MessageType::MessageType_TronTriggerSmartContract => 266,
-            MessageType::MessageType_TronFreezeBalanceV2Contract => 267,
-            MessageType::MessageType_TronUnfreezeBalanceV2Contract => 268,
-            MessageType::MessageType_TronWithdrawUnfreeze => 269,
-            MessageType::MessageType_TronVoteWitnessContract => 270,
-            MessageType::MessageType_TronDelegateResourceContract => 271,
-            MessageType::MessageType_TronUnDelegateResourceContract => 272,
-            MessageType::MessageType_TronWithdrawBalance => 273,
-            MessageType::MessageType_BenchmarkListNames => 274,
-            MessageType::MessageType_BenchmarkNames => 275,
-            MessageType::MessageType_BenchmarkRun => 276,
-            MessageType::MessageType_BenchmarkResult => 277,
-            MessageType::MessageType_TelemetryGet => 278,
-            MessageType::MessageType_Telemetry => 279,
-            MessageType::MessageType_ExtAppLoad => 280,
-            MessageType::MessageType_ExtAppLoaded => 281,
-            MessageType::MessageType_ExtAppHeaderRequest => 282,
-            MessageType::MessageType_ExtAppHeaderAck => 283,
-            MessageType::MessageType_ExtAppRootPacketRequest => 284,
-            MessageType::MessageType_ExtAppRootPacketAck => 285,
-            MessageType::MessageType_ExtAppDataChunkRequest => 286,
-            MessageType::MessageType_ExtAppDataChunkAck => 287,
-            MessageType::MessageType_ExtAppMessage => 288,
-            MessageType::MessageType_ExtAppResponse => 289,
+            MessageType::MessageType_BchVerifyToken => 81,
+            MessageType::MessageType_BchVerifiedToken => 82,
+            MessageType::MessageType_CipherKeyValue => 83,
+            MessageType::MessageType_CipheredKeyValue => 84,
+            MessageType::MessageType_SignIdentity => 85,
+            MessageType::MessageType_SignedIdentity => 86,
+            MessageType::MessageType_GetECDHSessionKey => 87,
+            MessageType::MessageType_ECDHSessionKey => 88,
+            MessageType::MessageType_PaymentNotification => 89,
+            MessageType::MessageType_DebugLinkDecision => 90,
+            MessageType::MessageType_DebugLinkGetState => 91,
+            MessageType::MessageType_DebugLinkState => 92,
+            MessageType::MessageType_DebugLinkStop => 93,
+            MessageType::MessageType_DebugLinkLog => 94,
+            MessageType::MessageType_DebugLinkMemoryRead => 95,
+            MessageType::MessageType_DebugLinkMemory => 96,
+            MessageType::MessageType_DebugLinkMemoryWrite => 97,
+            MessageType::MessageType_DebugLinkFlashErase => 98,
+            MessageType::MessageType_DebugLinkLayout => 99,
+            MessageType::MessageType_DebugLinkReseedRandom => 100,
+            MessageType::MessageType_DebugLinkRecordScreen => 101,
+            MessageType::MessageType_DebugLinkEraseSdCard => 102,
+            MessageType::MessageType_DebugLinkWatchLayout => 103,
+            MessageType::MessageType_DebugLinkResetDebugEvents => 104,
+            MessageType::MessageType_DebugLinkOptigaSetSecMax => 105,
+            MessageType::MessageType_DebugLinkGetGcInfo => 106,
+            MessageType::MessageType_DebugLinkGcInfo => 107,
+            MessageType::MessageType_DebugLinkGetPairingInfo => 108,
+            MessageType::MessageType_DebugLinkPairingInfo => 109,
+            MessageType::MessageType_DebugLinkSetLogFilter => 110,
+            MessageType::MessageType_DebugLinkK1N1Connected => 111,
+            MessageType::MessageType_DebugLinkK1N1Write => 112,
+            MessageType::MessageType_DebugLinkK1N1Read => 113,
+            MessageType::MessageType_DebugLinkK1N1Response => 114,
+            MessageType::MessageType_DebugLinkSetBatteryState => 115,
+            MessageType::MessageType_EthereumGetPublicKey => 116,
+            MessageType::MessageType_EthereumPublicKey => 117,
+            MessageType::MessageType_EthereumGetAddress => 118,
+            MessageType::MessageType_EthereumAddress => 119,
+            MessageType::MessageType_EthereumSignTx => 120,
+            MessageType::MessageType_EthereumSignTxEIP1559 => 121,
+            MessageType::MessageType_EthereumTxRequest => 122,
+            MessageType::MessageType_EthereumTxAck => 123,
+            MessageType::MessageType_EthereumSignMessage => 124,
+            MessageType::MessageType_EthereumVerifyMessage => 125,
+            MessageType::MessageType_EthereumMessageSignature => 126,
+            MessageType::MessageType_EthereumSignTypedData => 127,
+            MessageType::MessageType_EthereumTypedDataStructRequest => 128,
+            MessageType::MessageType_EthereumTypedDataStructAck => 129,
+            MessageType::MessageType_EthereumTypedDataValueRequest => 130,
+            MessageType::MessageType_EthereumTypedDataValueAck => 131,
+            MessageType::MessageType_EthereumTypedDataSignature => 132,
+            MessageType::MessageType_EthereumSignTypedHash => 133,
+            MessageType::MessageType_EthereumDefinitionRequest => 134,
+            MessageType::MessageType_EthereumDefinitionAck => 135,
+            MessageType::MessageType_StellarSignTx => 136,
+            MessageType::MessageType_StellarTxOpRequest => 137,
+            MessageType::MessageType_StellarGetAddress => 138,
+            MessageType::MessageType_StellarAddress => 139,
+            MessageType::MessageType_StellarCreateAccountOp => 140,
+            MessageType::MessageType_StellarPaymentOp => 141,
+            MessageType::MessageType_StellarPathPaymentStrictReceiveOp => 142,
+            MessageType::MessageType_StellarManageSellOfferOp => 143,
+            MessageType::MessageType_StellarCreatePassiveSellOfferOp => 144,
+            MessageType::MessageType_StellarSetOptionsOp => 145,
+            MessageType::MessageType_StellarChangeTrustOp => 146,
+            MessageType::MessageType_StellarAllowTrustOp => 147,
+            MessageType::MessageType_StellarAccountMergeOp => 148,
+            MessageType::MessageType_StellarManageDataOp => 149,
+            MessageType::MessageType_StellarBumpSequenceOp => 150,
+            MessageType::MessageType_StellarManageBuyOfferOp => 151,
+            MessageType::MessageType_StellarPathPaymentStrictSendOp => 152,
+            MessageType::MessageType_StellarClaimClaimableBalanceOp => 153,
+            MessageType::MessageType_StellarSignedTx => 154,
+            MessageType::MessageType_StellarInvokeHostFunctionOp => 155,
+            MessageType::MessageType_StellarTxExtRequest => 156,
+            MessageType::MessageType_StellarTxExt => 157,
+            MessageType::MessageType_StellarSignSorobanAuthorization => 158,
+            MessageType::MessageType_StellarSorobanAuthorizationSignature => 159,
+            MessageType::MessageType_CardanoGetPublicKey => 160,
+            MessageType::MessageType_CardanoPublicKey => 161,
+            MessageType::MessageType_CardanoGetAddress => 162,
+            MessageType::MessageType_CardanoAddress => 163,
+            MessageType::MessageType_CardanoTxItemAck => 164,
+            MessageType::MessageType_CardanoTxAuxiliaryDataSupplement => 165,
+            MessageType::MessageType_CardanoTxWitnessRequest => 166,
+            MessageType::MessageType_CardanoTxWitnessResponse => 167,
+            MessageType::MessageType_CardanoTxHostAck => 168,
+            MessageType::MessageType_CardanoTxBodyHash => 169,
+            MessageType::MessageType_CardanoSignTxFinished => 170,
+            MessageType::MessageType_CardanoSignTxInit => 171,
+            MessageType::MessageType_CardanoTxInput => 172,
+            MessageType::MessageType_CardanoTxOutput => 173,
+            MessageType::MessageType_CardanoAssetGroup => 174,
+            MessageType::MessageType_CardanoToken => 175,
+            MessageType::MessageType_CardanoTxCertificate => 176,
+            MessageType::MessageType_CardanoTxWithdrawal => 177,
+            MessageType::MessageType_CardanoTxAuxiliaryData => 178,
+            MessageType::MessageType_CardanoPoolOwner => 179,
+            MessageType::MessageType_CardanoPoolRelayParameters => 180,
+            MessageType::MessageType_CardanoGetNativeScriptHash => 181,
+            MessageType::MessageType_CardanoNativeScriptHash => 182,
+            MessageType::MessageType_CardanoTxMint => 183,
+            MessageType::MessageType_CardanoTxCollateralInput => 184,
+            MessageType::MessageType_CardanoTxRequiredSigner => 185,
+            MessageType::MessageType_CardanoTxInlineDatumChunk => 186,
+            MessageType::MessageType_CardanoTxReferenceScriptChunk => 187,
+            MessageType::MessageType_CardanoTxReferenceInput => 188,
+            MessageType::MessageType_CardanoSignMessageInit => 189,
+            MessageType::MessageType_CardanoMessageDataRequest => 190,
+            MessageType::MessageType_CardanoMessageDataResponse => 191,
+            MessageType::MessageType_CardanoMessageSignature => 192,
+            MessageType::MessageType_RippleGetAddress => 193,
+            MessageType::MessageType_RippleAddress => 194,
+            MessageType::MessageType_RippleSignTx => 195,
+            MessageType::MessageType_RippleSignedTx => 196,
+            MessageType::MessageType_MoneroTransactionInitRequest => 197,
+            MessageType::MessageType_MoneroTransactionInitAck => 198,
+            MessageType::MessageType_MoneroTransactionSetInputRequest => 199,
+            MessageType::MessageType_MoneroTransactionSetInputAck => 200,
+            MessageType::MessageType_MoneroTransactionInputViniRequest => 201,
+            MessageType::MessageType_MoneroTransactionInputViniAck => 202,
+            MessageType::MessageType_MoneroTransactionAllInputsSetRequest => 203,
+            MessageType::MessageType_MoneroTransactionAllInputsSetAck => 204,
+            MessageType::MessageType_MoneroTransactionSetOutputRequest => 205,
+            MessageType::MessageType_MoneroTransactionSetOutputAck => 206,
+            MessageType::MessageType_MoneroTransactionAllOutSetRequest => 207,
+            MessageType::MessageType_MoneroTransactionAllOutSetAck => 208,
+            MessageType::MessageType_MoneroTransactionSignInputRequest => 209,
+            MessageType::MessageType_MoneroTransactionSignInputAck => 210,
+            MessageType::MessageType_MoneroTransactionFinalRequest => 211,
+            MessageType::MessageType_MoneroTransactionFinalAck => 212,
+            MessageType::MessageType_MoneroKeyImageExportInitRequest => 213,
+            MessageType::MessageType_MoneroKeyImageExportInitAck => 214,
+            MessageType::MessageType_MoneroKeyImageSyncStepRequest => 215,
+            MessageType::MessageType_MoneroKeyImageSyncStepAck => 216,
+            MessageType::MessageType_MoneroKeyImageSyncFinalRequest => 217,
+            MessageType::MessageType_MoneroKeyImageSyncFinalAck => 218,
+            MessageType::MessageType_MoneroGetAddress => 219,
+            MessageType::MessageType_MoneroAddress => 220,
+            MessageType::MessageType_MoneroGetWatchKey => 221,
+            MessageType::MessageType_MoneroWatchKey => 222,
+            MessageType::MessageType_DebugMoneroDiagRequest => 223,
+            MessageType::MessageType_DebugMoneroDiagAck => 224,
+            MessageType::MessageType_MoneroGetTxKeyRequest => 225,
+            MessageType::MessageType_MoneroGetTxKeyAck => 226,
+            MessageType::MessageType_MoneroLiveRefreshStartRequest => 227,
+            MessageType::MessageType_MoneroLiveRefreshStartAck => 228,
+            MessageType::MessageType_MoneroLiveRefreshStepRequest => 229,
+            MessageType::MessageType_MoneroLiveRefreshStepAck => 230,
+            MessageType::MessageType_MoneroLiveRefreshFinalRequest => 231,
+            MessageType::MessageType_MoneroLiveRefreshFinalAck => 232,
+            MessageType::MessageType_WebAuthnListResidentCredentials => 233,
+            MessageType::MessageType_WebAuthnCredentials => 234,
+            MessageType::MessageType_WebAuthnAddResidentCredential => 235,
+            MessageType::MessageType_WebAuthnRemoveResidentCredential => 236,
+            MessageType::MessageType_WebAuthnCredentialsAck => 237,
+            MessageType::MessageType_SolanaGetPublicKey => 238,
+            MessageType::MessageType_SolanaPublicKey => 239,
+            MessageType::MessageType_SolanaGetAddress => 240,
+            MessageType::MessageType_SolanaAddress => 241,
+            MessageType::MessageType_SolanaSignTx => 242,
+            MessageType::MessageType_SolanaTxSignature => 243,
+            MessageType::MessageType_SolanaSignMessage => 244,
+            MessageType::MessageType_SolanaMessageSignature => 245,
+            MessageType::MessageType_SolanaVerifyMessage => 246,
+            MessageType::MessageType_ThpCreateNewSession => 247,
+            MessageType::MessageType_ThpCredentialRequest => 248,
+            MessageType::MessageType_ThpCredentialResponse => 249,
+            MessageType::MessageType_NostrGetPubkey => 250,
+            MessageType::MessageType_NostrPubkey => 251,
+            MessageType::MessageType_NostrSignEvent => 252,
+            MessageType::MessageType_NostrEventSignature => 253,
+            MessageType::MessageType_EvoluGetNode => 254,
+            MessageType::MessageType_EvoluNode => 255,
+            MessageType::MessageType_EvoluSignRegistrationRequest => 256,
+            MessageType::MessageType_EvoluRegistrationRequest => 257,
+            MessageType::MessageType_EvoluGetDelegatedIdentityKey => 258,
+            MessageType::MessageType_EvoluDelegatedIdentityKey => 259,
+            MessageType::MessageType_EvoluIndexManagement => 260,
+            MessageType::MessageType_EvoluIndexManagementResponse => 261,
+            MessageType::MessageType_TronGetAddress => 262,
+            MessageType::MessageType_TronAddress => 263,
+            MessageType::MessageType_TronSignTx => 264,
+            MessageType::MessageType_TronSignature => 265,
+            MessageType::MessageType_TronContractRequest => 266,
+            MessageType::MessageType_TronTransferContract => 267,
+            MessageType::MessageType_TronTriggerSmartContract => 268,
+            MessageType::MessageType_TronFreezeBalanceV2Contract => 269,
+            MessageType::MessageType_TronUnfreezeBalanceV2Contract => 270,
+            MessageType::MessageType_TronWithdrawUnfreeze => 271,
+            MessageType::MessageType_TronVoteWitnessContract => 272,
+            MessageType::MessageType_TronDelegateResourceContract => 273,
+            MessageType::MessageType_TronUnDelegateResourceContract => 274,
+            MessageType::MessageType_TronWithdrawBalance => 275,
+            MessageType::MessageType_BenchmarkListNames => 276,
+            MessageType::MessageType_BenchmarkNames => 277,
+            MessageType::MessageType_BenchmarkRun => 278,
+            MessageType::MessageType_BenchmarkResult => 279,
+            MessageType::MessageType_TelemetryGet => 280,
+            MessageType::MessageType_Telemetry => 281,
+            MessageType::MessageType_ExtAppLoad => 282,
+            MessageType::MessageType_ExtAppLoaded => 283,
+            MessageType::MessageType_ExtAppHeaderRequest => 284,
+            MessageType::MessageType_ExtAppHeaderAck => 285,
+            MessageType::MessageType_ExtAppRootPacketRequest => 286,
+            MessageType::MessageType_ExtAppRootPacketAck => 287,
+            MessageType::MessageType_ExtAppDataChunkRequest => 288,
+            MessageType::MessageType_ExtAppDataChunkAck => 289,
+            MessageType::MessageType_ExtAppMessage => 290,
+            MessageType::MessageType_ExtAppResponse => 291,
         };
         Self::enum_descriptor().value_by_index(index)
     }
@@ -1818,7 +1830,7 @@ impl MessageType {
 }
 
 static file_descriptor_proto_data: &'static [u8] = b"\
-    \n\x0emessages.proto\x12\x12hw.trezor.messages\x1a\roptions.proto*\xf3g\
+    \n\x0emessages.proto\x12\x12hw.trezor.messages\x1a\roptions.proto*\xcbh\
     \n\x0bMessageType\x12(\n\x16MessageType_Initialize\x10\0\x1a\x0c\x80\xa6\
     \x1d\x01\xb0\xb5\x18\x01\x90\xb5\x18\x01\x12\x1e\n\x10MessageType_Ping\
     \x10\x01\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x12%\n\x13MessageType_S\
@@ -1916,210 +1928,213 @@ static file_descriptor_proto_data: &'static [u8] = b"\
     wnershipProof\x101\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x12(\n\x1aMes\
     sageType_OwnershipProof\x102\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12\
     +\n\x1dMessageType_AuthorizeCoinJoin\x103\x1a\x08\x80\xa6\x1d\x01\x90\
-    \xb5\x18\x01\x12(\n\x1aMessageType_CipherKeyValue\x10\x17\x1a\x08\x80\
-    \xa6\x1d\x01\x90\xb5\x18\x01\x12*\n\x1cMessageType_CipheredKeyValue\x100\
-    \x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12&\n\x18MessageType_SignIdent\
-    ity\x105\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x12(\n\x1aMessageType_S\
-    ignedIdentity\x106\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12+\n\x1dMes\
-    sageType_GetECDHSessionKey\x10=\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\
-    \x12(\n\x1aMessageType_ECDHSessionKey\x10>\x1a\x08\x80\xa6\x1d\x01\x98\
-    \xb5\x18\x01\x12-\n\x1fMessageType_PaymentNotification\x104\x1a\x08\x80\
-    \xa6\x1d\x01\x90\xb5\x18\x01\x123\n\x1dMessageType_DebugLinkDecision\x10\
-    d\x1a\x10\xc0\xb5\x18\x01\xb0\xb5\x18\x01\x80\xa6\x1d\x01\xa0\xb5\x18\
-    \x01\x12/\n\x1dMessageType_DebugLinkGetState\x10e\x1a\x0c\x80\xa6\x1d\
-    \x01\xb0\xb5\x18\x01\xa0\xb5\x18\x01\x12(\n\x1aMessageType_DebugLinkStat\
-    e\x10f\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x12'\n\x19MessageType_Deb\
-    ugLinkStop\x10g\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12&\n\x18Messag\
-    eType_DebugLinkLog\x10h\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x12-\n\
-    \x1fMessageType_DebugLinkMemoryRead\x10n\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\
-    \x18\x01\x12)\n\x1bMessageType_DebugLinkMemory\x10o\x1a\x08\x80\xa6\x1d\
-    \x01\xa8\xb5\x18\x01\x12.\n\x20MessageType_DebugLinkMemoryWrite\x10p\x1a\
-    \x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12-\n\x1fMessageType_DebugLinkFlas\
-    hErase\x10q\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12*\n\x1bMessageTyp\
-    e_DebugLinkLayout\x10\xa9F\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x120\
-    \n!MessageType_DebugLinkReseedRandom\x10\xaaF\x1a\x08\x80\xa6\x1d\x01\
-    \xa0\xb5\x18\x01\x120\n!MessageType_DebugLinkRecordScreen\x10\xabF\x1a\
-    \x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12/\n\x20MessageType_DebugLinkEras\
-    eSdCard\x10\xadF\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12/\n\x20Messa\
-    geType_DebugLinkWatchLayout\x10\xaeF\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\
-    \x01\x124\n%MessageType_DebugLinkResetDebugEvents\x10\xafF\x1a\x08\x80\
-    \xa6\x1d\x01\xa0\xb5\x18\x01\x123\n$MessageType_DebugLinkOptigaSetSecMax\
-    \x10\xb0F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12-\n\x1eMessageType_\
-    DebugLinkGetGcInfo\x10\xb1F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12*\
-    \n\x1bMessageType_DebugLinkGcInfo\x10\xb2F\x1a\x08\x80\xa6\x1d\x01\xa8\
-    \xb5\x18\x01\x122\n#MessageType_DebugLinkGetPairingInfo\x10\xb3F\x1a\x08\
-    \x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12/\n\x20MessageType_DebugLinkPairingI\
-    nfo\x10\xb4F\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x120\n!MessageType_\
-    DebugLinkSetLogFilter\x10\xb5F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\
-    \x121\n\"MessageType_DebugLinkK1N1Connected\x10\xb6F\x1a\x08\x80\xa6\x1d\
-    \x01\xa0\xb5\x18\x01\x12-\n\x1eMessageType_DebugLinkK1N1Write\x10\xb7F\
-    \x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x12,\n\x1dMessageType_DebugLink\
-    K1N1Read\x10\xb8F\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x120\n!Message\
-    Type_DebugLinkK1N1Response\x10\xb9F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\
-    \x01\x123\n$MessageType_DebugLinkSetBatteryState\x10\xbaF\x1a\x08\x80\
-    \xa6\x1d\x01\xa0\xb5\x18\x01\x12+\n\x20MessageType_EthereumGetPublicKey\
-    \x10\xc2\x03\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_EthereumPubli\
-    cKey\x10\xc3\x03\x1a\x04\x98\xb5\x18\x01\x12(\n\x1eMessageType_EthereumG\
-    etAddress\x108\x1a\x04\x90\xb5\x18\x01\x12%\n\x1bMessageType_EthereumAdd\
-    ress\x109\x1a\x04\x98\xb5\x18\x01\x12$\n\x1aMessageType_EthereumSignTx\
-    \x10:\x1a\x04\x90\xb5\x18\x01\x12,\n!MessageType_EthereumSignTxEIP1559\
-    \x10\xc4\x03\x1a\x04\x90\xb5\x18\x01\x12'\n\x1dMessageType_EthereumTxReq\
-    uest\x10;\x1a\x04\x98\xb5\x18\x01\x12#\n\x19MessageType_EthereumTxAck\
-    \x10<\x1a\x04\x90\xb5\x18\x01\x12)\n\x1fMessageType_EthereumSignMessage\
-    \x10@\x1a\x04\x90\xb5\x18\x01\x12+\n!MessageType_EthereumVerifyMessage\
-    \x10A\x1a\x04\x90\xb5\x18\x01\x12.\n$MessageType_EthereumMessageSignatur\
-    e\x10B\x1a\x04\x98\xb5\x18\x01\x12,\n!MessageType_EthereumSignTypedData\
-    \x10\xd0\x03\x1a\x04\x90\xb5\x18\x01\x125\n*MessageType_EthereumTypedDat\
-    aStructRequest\x10\xd1\x03\x1a\x04\x98\xb5\x18\x01\x121\n&MessageType_Et\
-    hereumTypedDataStructAck\x10\xd2\x03\x1a\x04\x90\xb5\x18\x01\x124\n)Mess\
-    ageType_EthereumTypedDataValueRequest\x10\xd3\x03\x1a\x04\x98\xb5\x18\
-    \x01\x120\n%MessageType_EthereumTypedDataValueAck\x10\xd4\x03\x1a\x04\
-    \x90\xb5\x18\x01\x121\n&MessageType_EthereumTypedDataSignature\x10\xd5\
-    \x03\x1a\x04\x98\xb5\x18\x01\x12,\n!MessageType_EthereumSignTypedHash\
-    \x10\xd6\x03\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_EthereumDefiniti\
-    onRequest\x10\xd7\x03\x1a\x04\x98\xb5\x18\x01\x12,\n!MessageType_Ethereu\
-    mDefinitionAck\x10\xd8\x03\x1a\x04\x90\xb5\x18\x01\x12$\n\x19MessageType\
-    _StellarSignTx\x10\xca\x01\x1a\x04\x90\xb5\x18\x01\x12)\n\x1eMessageType\
-    _StellarTxOpRequest\x10\xcb\x01\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessag\
-    eType_StellarGetAddress\x10\xcf\x01\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMe\
-    ssageType_StellarAddress\x10\xd0\x01\x1a\x04\x98\xb5\x18\x01\x12-\n\"Mes\
-    sageType_StellarCreateAccountOp\x10\xd2\x01\x1a\x04\x90\xb5\x18\x01\x12'\
-    \n\x1cMessageType_StellarPaymentOp\x10\xd3\x01\x1a\x04\x90\xb5\x18\x01\
-    \x128\n-MessageType_StellarPathPaymentStrictReceiveOp\x10\xd4\x01\x1a\
-    \x04\x90\xb5\x18\x01\x12/\n$MessageType_StellarManageSellOfferOp\x10\xd5\
-    \x01\x1a\x04\x90\xb5\x18\x01\x126\n+MessageType_StellarCreatePassiveSell\
-    OfferOp\x10\xd6\x01\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_Stella\
-    rSetOptionsOp\x10\xd7\x01\x1a\x04\x90\xb5\x18\x01\x12+\n\x20MessageType_\
-    StellarChangeTrustOp\x10\xd8\x01\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessa\
-    geType_StellarAllowTrustOp\x10\xd9\x01\x1a\x04\x90\xb5\x18\x01\x12,\n!Me\
-    ssageType_StellarAccountMergeOp\x10\xda\x01\x1a\x04\x90\xb5\x18\x01\x12*\
-    \n\x1fMessageType_StellarManageDataOp\x10\xdc\x01\x1a\x04\x90\xb5\x18\
-    \x01\x12,\n!MessageType_StellarBumpSequenceOp\x10\xdd\x01\x1a\x04\x90\
-    \xb5\x18\x01\x12.\n#MessageType_StellarManageBuyOfferOp\x10\xde\x01\x1a\
-    \x04\x90\xb5\x18\x01\x125\n*MessageType_StellarPathPaymentStrictSendOp\
-    \x10\xdf\x01\x1a\x04\x90\xb5\x18\x01\x125\n*MessageType_StellarClaimClai\
-    mableBalanceOp\x10\xe1\x01\x1a\x04\x90\xb5\x18\x01\x12&\n\x1bMessageType\
-    _StellarSignedTx\x10\xe6\x01\x1a\x04\x98\xb5\x18\x01\x122\n'MessageType_\
-    StellarInvokeHostFunctionOp\x10\xeb\x01\x1a\x04\x90\xb5\x18\x01\x12*\n\
-    \x1fMessageType_StellarTxExtRequest\x10\xee\x01\x1a\x04\x98\xb5\x18\x01\
-    \x12#\n\x18MessageType_StellarTxExt\x10\xef\x01\x1a\x04\x90\xb5\x18\x01\
-    \x126\n+MessageType_StellarSignSorobanAuthorization\x10\xf0\x01\x1a\x04\
-    \x90\xb5\x18\x01\x12;\n0MessageType_StellarSorobanAuthorizationSignature\
-    \x10\xf1\x01\x1a\x04\x98\xb5\x18\x01\x12*\n\x1fMessageType_CardanoGetPub\
-    licKey\x10\xb1\x02\x1a\x04\x90\xb5\x18\x01\x12'\n\x1cMessageType_Cardano\
-    PublicKey\x10\xb2\x02\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessageType_Card\
-    anoGetAddress\x10\xb3\x02\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_\
-    CardanoAddress\x10\xb4\x02\x1a\x04\x98\xb5\x18\x01\x12'\n\x1cMessageType\
-    _CardanoTxItemAck\x10\xb9\x02\x1a\x04\x98\xb5\x18\x01\x127\n,MessageType\
-    _CardanoTxAuxiliaryDataSupplement\x10\xba\x02\x1a\x04\x98\xb5\x18\x01\
-    \x12.\n#MessageType_CardanoTxWitnessRequest\x10\xbb\x02\x1a\x04\x90\xb5\
-    \x18\x01\x12/\n$MessageType_CardanoTxWitnessResponse\x10\xbc\x02\x1a\x04\
-    \x98\xb5\x18\x01\x12'\n\x1cMessageType_CardanoTxHostAck\x10\xbd\x02\x1a\
-    \x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_CardanoTxBodyHash\x10\xbe\x02\
-    \x1a\x04\x98\xb5\x18\x01\x12,\n!MessageType_CardanoSignTxFinished\x10\
-    \xbf\x02\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessageType_CardanoSignTxInit\
-    \x10\xc0\x02\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_CardanoTxInpu\
-    t\x10\xc1\x02\x1a\x04\x90\xb5\x18\x01\x12&\n\x1bMessageType_CardanoTxOut\
-    put\x10\xc2\x02\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_CardanoAss\
-    etGroup\x10\xc3\x02\x1a\x04\x90\xb5\x18\x01\x12#\n\x18MessageType_Cardan\
-    oToken\x10\xc4\x02\x1a\x04\x90\xb5\x18\x01\x12+\n\x20MessageType_Cardano\
-    TxCertificate\x10\xc5\x02\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_\
-    CardanoTxWithdrawal\x10\xc6\x02\x1a\x04\x90\xb5\x18\x01\x12-\n\"MessageT\
-    ype_CardanoTxAuxiliaryData\x10\xc7\x02\x1a\x04\x90\xb5\x18\x01\x12'\n\
-    \x1cMessageType_CardanoPoolOwner\x10\xc8\x02\x1a\x04\x90\xb5\x18\x01\x12\
-    1\n&MessageType_CardanoPoolRelayParameters\x10\xc9\x02\x1a\x04\x90\xb5\
-    \x18\x01\x121\n&MessageType_CardanoGetNativeScriptHash\x10\xca\x02\x1a\
-    \x04\x90\xb5\x18\x01\x12.\n#MessageType_CardanoNativeScriptHash\x10\xcb\
-    \x02\x1a\x04\x98\xb5\x18\x01\x12$\n\x19MessageType_CardanoTxMint\x10\xcc\
-    \x02\x1a\x04\x90\xb5\x18\x01\x12/\n$MessageType_CardanoTxCollateralInput\
-    \x10\xcd\x02\x1a\x04\x90\xb5\x18\x01\x12.\n#MessageType_CardanoTxRequire\
-    dSigner\x10\xce\x02\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_CardanoTx\
-    InlineDatumChunk\x10\xcf\x02\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_\
-    CardanoTxReferenceScriptChunk\x10\xd0\x02\x1a\x04\x90\xb5\x18\x01\x12.\n\
-    #MessageType_CardanoTxReferenceInput\x10\xd1\x02\x1a\x04\x90\xb5\x18\x01\
-    \x12-\n\"MessageType_CardanoSignMessageInit\x10\xd2\x02\x1a\x04\x90\xb5\
-    \x18\x01\x120\n%MessageType_CardanoMessageDataRequest\x10\xd3\x02\x1a\
-    \x04\x98\xb5\x18\x01\x121\n&MessageType_CardanoMessageDataResponse\x10\
-    \xd4\x02\x1a\x04\x90\xb5\x18\x01\x12.\n#MessageType_CardanoMessageSignat\
-    ure\x10\xd5\x02\x1a\x04\x98\xb5\x18\x01\x12'\n\x1cMessageType_RippleGetA\
-    ddress\x10\x90\x03\x1a\x04\x90\xb5\x18\x01\x12$\n\x19MessageType_RippleA\
-    ddress\x10\x91\x03\x1a\x04\x98\xb5\x18\x01\x12#\n\x18MessageType_RippleS\
-    ignTx\x10\x92\x03\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_RippleSi\
-    gnedTx\x10\x93\x03\x1a\x04\x98\xb5\x18\x01\x123\n(MessageType_MoneroTran\
-    sactionInitRequest\x10\xf5\x03\x1a\x04\x90\xb5\x18\x01\x12/\n$MessageTyp\
-    e_MoneroTransactionInitAck\x10\xf6\x03\x1a\x04\x98\xb5\x18\x01\x127\n,Me\
-    ssageType_MoneroTransactionSetInputRequest\x10\xf7\x03\x1a\x04\x90\xb5\
-    \x18\x01\x123\n(MessageType_MoneroTransactionSetInputAck\x10\xf8\x03\x1a\
-    \x04\x98\xb5\x18\x01\x128\n-MessageType_MoneroTransactionInputViniReques\
-    t\x10\xfb\x03\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_MoneroTransacti\
-    onInputViniAck\x10\xfc\x03\x1a\x04\x98\xb5\x18\x01\x12;\n0MessageType_Mo\
-    neroTransactionAllInputsSetRequest\x10\xfd\x03\x1a\x04\x90\xb5\x18\x01\
-    \x127\n,MessageType_MoneroTransactionAllInputsSetAck\x10\xfe\x03\x1a\x04\
-    \x98\xb5\x18\x01\x128\n-MessageType_MoneroTransactionSetOutputRequest\
-    \x10\xff\x03\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_MoneroTransactio\
-    nSetOutputAck\x10\x80\x04\x1a\x04\x98\xb5\x18\x01\x128\n-MessageType_Mon\
-    eroTransactionAllOutSetRequest\x10\x81\x04\x1a\x04\x90\xb5\x18\x01\x124\
-    \n)MessageType_MoneroTransactionAllOutSetAck\x10\x82\x04\x1a\x04\x98\xb5\
-    \x18\x01\x128\n-MessageType_MoneroTransactionSignInputRequest\x10\x83\
-    \x04\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_MoneroTransactionSignInp\
-    utAck\x10\x84\x04\x1a\x04\x98\xb5\x18\x01\x124\n)MessageType_MoneroTrans\
-    actionFinalRequest\x10\x85\x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageTyp\
-    e_MoneroTransactionFinalAck\x10\x86\x04\x1a\x04\x98\xb5\x18\x01\x126\n+M\
-    essageType_MoneroKeyImageExportInitRequest\x10\x92\x04\x1a\x04\x90\xb5\
-    \x18\x01\x122\n'MessageType_MoneroKeyImageExportInitAck\x10\x93\x04\x1a\
-    \x04\x98\xb5\x18\x01\x124\n)MessageType_MoneroKeyImageSyncStepRequest\
-    \x10\x94\x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_MoneroKeyImageSy\
-    ncStepAck\x10\x95\x04\x1a\x04\x98\xb5\x18\x01\x125\n*MessageType_MoneroK\
-    eyImageSyncFinalRequest\x10\x96\x04\x1a\x04\x90\xb5\x18\x01\x121\n&Messa\
-    geType_MoneroKeyImageSyncFinalAck\x10\x97\x04\x1a\x04\x98\xb5\x18\x01\
-    \x12'\n\x1cMessageType_MoneroGetAddress\x10\x9c\x04\x1a\x04\x90\xb5\x18\
-    \x01\x12$\n\x19MessageType_MoneroAddress\x10\x9d\x04\x1a\x04\x98\xb5\x18\
-    \x01\x12(\n\x1dMessageType_MoneroGetWatchKey\x10\x9e\x04\x1a\x04\x90\xb5\
-    \x18\x01\x12%\n\x1aMessageType_MoneroWatchKey\x10\x9f\x04\x1a\x04\x98\
-    \xb5\x18\x01\x12-\n\"MessageType_DebugMoneroDiagRequest\x10\xa2\x04\x1a\
-    \x04\x90\xb5\x18\x01\x12)\n\x1eMessageType_DebugMoneroDiagAck\x10\xa3\
-    \x04\x1a\x04\x98\xb5\x18\x01\x12,\n!MessageType_MoneroGetTxKeyRequest\
-    \x10\xa6\x04\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_MoneroGetTxKe\
-    yAck\x10\xa7\x04\x1a\x04\x98\xb5\x18\x01\x124\n)MessageType_MoneroLiveRe\
-    freshStartRequest\x10\xa8\x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType\
-    _MoneroLiveRefreshStartAck\x10\xa9\x04\x1a\x04\x98\xb5\x18\x01\x123\n(Me\
-    ssageType_MoneroLiveRefreshStepRequest\x10\xaa\x04\x1a\x04\x90\xb5\x18\
-    \x01\x12/\n$MessageType_MoneroLiveRefreshStepAck\x10\xab\x04\x1a\x04\x98\
-    \xb5\x18\x01\x124\n)MessageType_MoneroLiveRefreshFinalRequest\x10\xac\
-    \x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_MoneroLiveRefreshFinalAc\
-    k\x10\xad\x04\x1a\x04\x98\xb5\x18\x01\x126\n+MessageType_WebAuthnListRes\
-    identCredentials\x10\xa0\x06\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageTy\
-    pe_WebAuthnCredentials\x10\xa1\x06\x1a\x04\x98\xb5\x18\x01\x124\n)Messag\
-    eType_WebAuthnAddResidentCredential\x10\xa2\x06\x1a\x04\x90\xb5\x18\x01\
-    \x127\n,MessageType_WebAuthnRemoveResidentCredential\x10\xa3\x06\x1a\x04\
-    \x90\xb5\x18\x01\x12-\n\"MessageType_WebAuthnCredentialsAck\x10\xa4\x06\
-    \x1a\x04\x90\xb5\x18\x01\x12)\n\x1eMessageType_SolanaGetPublicKey\x10\
-    \x84\x07\x1a\x04\x90\xb5\x18\x01\x12&\n\x1bMessageType_SolanaPublicKey\
-    \x10\x85\x07\x1a\x04\x98\xb5\x18\x01\x12'\n\x1cMessageType_SolanaGetAddr\
-    ess\x10\x86\x07\x1a\x04\x90\xb5\x18\x01\x12$\n\x19MessageType_SolanaAddr\
-    ess\x10\x87\x07\x1a\x04\x98\xb5\x18\x01\x12#\n\x18MessageType_SolanaSign\
-    Tx\x10\x88\x07\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_SolanaTxSig\
-    nature\x10\x89\x07\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessageType_SolanaS\
-    ignMessage\x10\x8a\x07\x1a\x04\x90\xb5\x18\x01\x12-\n\"MessageType_Solan\
-    aMessageSignature\x10\x8b\x07\x1a\x04\x98\xb5\x18\x01\x12*\n\x1fMessageT\
-    ype_SolanaVerifyMessage\x10\x8c\x07\x1a\x04\x90\xb5\x18\x01\x12.\n\x1fMe\
-    ssageType_ThpCreateNewSession\x10\xe8\x07\x1a\x08\x80\xa6\x1d\x01\x90\
-    \xb5\x18\x01\x12/\n\x20MessageType_ThpCredentialRequest\x10\xf8\x07\x1a\
-    \x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x120\n!MessageType_ThpCredentialRes\
-    ponse\x10\xf9\x07\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12%\n\x1aMess\
-    ageType_NostrGetPubkey\x10\xd1\x0f\x1a\x04\x90\xb5\x18\x01\x12\"\n\x17Me\
-    ssageType_NostrPubkey\x10\xd2\x0f\x1a\x04\x98\xb5\x18\x01\x12%\n\x1aMess\
-    ageType_NostrSignEvent\x10\xd3\x0f\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMes\
-    sageType_NostrEventSignature\x10\xd4\x0f\x1a\x04\x98\xb5\x18\x01\x12'\n\
-    \x18MessageType_EvoluGetNode\x10\xb4\x10\x1a\x08\x80\xa6\x1d\x01\x90\xb5\
-    \x18\x01\x12$\n\x15MessageType_EvoluNode\x10\xb5\x10\x1a\x08\x80\xa6\x1d\
-    \x01\x98\xb5\x18\x01\x127\n(MessageType_EvoluSignRegistrationRequest\x10\
-    \xb6\x10\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x123\n$MessageType_Evol\
-    uRegistrationRequest\x10\xb7\x10\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\
-    \x127\n(MessageType_EvoluGetDelegatedIdentityKey\x10\xb8\x10\x1a\x08\x80\
-    \xa6\x1d\x01\x90\xb5\x18\x01\x124\n%MessageType_EvoluDelegatedIdentityKe\
-    y\x10\xb9\x10\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12/\n\x20MessageT\
-    ype_EvoluIndexManagement\x10\xba\x10\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\
+    \xb5\x18\x01\x12)\n\x1aMessageType_BchVerifyToken\x10\xfc\x11\x1a\x08\
+    \x80\xa6\x1d\x01\x90\xb5\x18\x01\x12+\n\x1cMessageType_BchVerifiedToken\
+    \x10\xfd\x11\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12(\n\x1aMessageTy\
+    pe_CipherKeyValue\x10\x17\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x12*\n\
+    \x1cMessageType_CipheredKeyValue\x100\x1a\x08\x80\xa6\x1d\x01\x98\xb5\
+    \x18\x01\x12&\n\x18MessageType_SignIdentity\x105\x1a\x08\x80\xa6\x1d\x01\
+    \x90\xb5\x18\x01\x12(\n\x1aMessageType_SignedIdentity\x106\x1a\x08\x80\
+    \xa6\x1d\x01\x98\xb5\x18\x01\x12+\n\x1dMessageType_GetECDHSessionKey\x10\
+    =\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x12(\n\x1aMessageType_ECDHSess\
+    ionKey\x10>\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12-\n\x1fMessageTyp\
+    e_PaymentNotification\x104\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x123\
+    \n\x1dMessageType_DebugLinkDecision\x10d\x1a\x10\xc0\xb5\x18\x01\xb0\xb5\
+    \x18\x01\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12/\n\x1dMessageType_DebugLink\
+    GetState\x10e\x1a\x0c\x80\xa6\x1d\x01\xb0\xb5\x18\x01\xa0\xb5\x18\x01\
+    \x12(\n\x1aMessageType_DebugLinkState\x10f\x1a\x08\x80\xa6\x1d\x01\xa8\
+    \xb5\x18\x01\x12'\n\x19MessageType_DebugLinkStop\x10g\x1a\x08\x80\xa6\
+    \x1d\x01\xa0\xb5\x18\x01\x12&\n\x18MessageType_DebugLinkLog\x10h\x1a\x08\
+    \x80\xa6\x1d\x01\xa8\xb5\x18\x01\x12-\n\x1fMessageType_DebugLinkMemoryRe\
+    ad\x10n\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12)\n\x1bMessageType_De\
+    bugLinkMemory\x10o\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x12.\n\x20Mes\
+    sageType_DebugLinkMemoryWrite\x10p\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\
+    \x01\x12-\n\x1fMessageType_DebugLinkFlashErase\x10q\x1a\x08\x80\xa6\x1d\
+    \x01\xa0\xb5\x18\x01\x12*\n\x1bMessageType_DebugLinkLayout\x10\xa9F\x1a\
+    \x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x120\n!MessageType_DebugLinkReseedR\
+    andom\x10\xaaF\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x120\n!MessageTyp\
+    e_DebugLinkRecordScreen\x10\xabF\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\
+    \x12/\n\x20MessageType_DebugLinkEraseSdCard\x10\xadF\x1a\x08\x80\xa6\x1d\
+    \x01\xa0\xb5\x18\x01\x12/\n\x20MessageType_DebugLinkWatchLayout\x10\xaeF\
+    \x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x124\n%MessageType_DebugLinkRes\
+    etDebugEvents\x10\xafF\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x123\n$Me\
+    ssageType_DebugLinkOptigaSetSecMax\x10\xb0F\x1a\x08\x80\xa6\x1d\x01\xa0\
+    \xb5\x18\x01\x12-\n\x1eMessageType_DebugLinkGetGcInfo\x10\xb1F\x1a\x08\
+    \x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12*\n\x1bMessageType_DebugLinkGcInfo\
+    \x10\xb2F\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\x18\x01\x122\n#MessageType_Deb\
+    ugLinkGetPairingInfo\x10\xb3F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\
+    \x12/\n\x20MessageType_DebugLinkPairingInfo\x10\xb4F\x1a\x08\x80\xa6\x1d\
+    \x01\xa8\xb5\x18\x01\x120\n!MessageType_DebugLinkSetLogFilter\x10\xb5F\
+    \x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x121\n\"MessageType_DebugLinkK1\
+    N1Connected\x10\xb6F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x12-\n\x1eM\
+    essageType_DebugLinkK1N1Write\x10\xb7F\x1a\x08\x80\xa6\x1d\x01\xa8\xb5\
+    \x18\x01\x12,\n\x1dMessageType_DebugLinkK1N1Read\x10\xb8F\x1a\x08\x80\
+    \xa6\x1d\x01\xa8\xb5\x18\x01\x120\n!MessageType_DebugLinkK1N1Response\
+    \x10\xb9F\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\x123\n$MessageType_Deb\
+    ugLinkSetBatteryState\x10\xbaF\x1a\x08\x80\xa6\x1d\x01\xa0\xb5\x18\x01\
+    \x12+\n\x20MessageType_EthereumGetPublicKey\x10\xc2\x03\x1a\x04\x90\xb5\
+    \x18\x01\x12(\n\x1dMessageType_EthereumPublicKey\x10\xc3\x03\x1a\x04\x98\
+    \xb5\x18\x01\x12(\n\x1eMessageType_EthereumGetAddress\x108\x1a\x04\x90\
+    \xb5\x18\x01\x12%\n\x1bMessageType_EthereumAddress\x109\x1a\x04\x98\xb5\
+    \x18\x01\x12$\n\x1aMessageType_EthereumSignTx\x10:\x1a\x04\x90\xb5\x18\
+    \x01\x12,\n!MessageType_EthereumSignTxEIP1559\x10\xc4\x03\x1a\x04\x90\
+    \xb5\x18\x01\x12'\n\x1dMessageType_EthereumTxRequest\x10;\x1a\x04\x98\
+    \xb5\x18\x01\x12#\n\x19MessageType_EthereumTxAck\x10<\x1a\x04\x90\xb5\
+    \x18\x01\x12)\n\x1fMessageType_EthereumSignMessage\x10@\x1a\x04\x90\xb5\
+    \x18\x01\x12+\n!MessageType_EthereumVerifyMessage\x10A\x1a\x04\x90\xb5\
+    \x18\x01\x12.\n$MessageType_EthereumMessageSignature\x10B\x1a\x04\x98\
+    \xb5\x18\x01\x12,\n!MessageType_EthereumSignTypedData\x10\xd0\x03\x1a\
+    \x04\x90\xb5\x18\x01\x125\n*MessageType_EthereumTypedDataStructRequest\
+    \x10\xd1\x03\x1a\x04\x98\xb5\x18\x01\x121\n&MessageType_EthereumTypedDat\
+    aStructAck\x10\xd2\x03\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_Ethere\
+    umTypedDataValueRequest\x10\xd3\x03\x1a\x04\x98\xb5\x18\x01\x120\n%Messa\
+    geType_EthereumTypedDataValueAck\x10\xd4\x03\x1a\x04\x90\xb5\x18\x01\x12\
+    1\n&MessageType_EthereumTypedDataSignature\x10\xd5\x03\x1a\x04\x98\xb5\
+    \x18\x01\x12,\n!MessageType_EthereumSignTypedHash\x10\xd6\x03\x1a\x04\
+    \x90\xb5\x18\x01\x120\n%MessageType_EthereumDefinitionRequest\x10\xd7\
+    \x03\x1a\x04\x98\xb5\x18\x01\x12,\n!MessageType_EthereumDefinitionAck\
+    \x10\xd8\x03\x1a\x04\x90\xb5\x18\x01\x12$\n\x19MessageType_StellarSignTx\
+    \x10\xca\x01\x1a\x04\x90\xb5\x18\x01\x12)\n\x1eMessageType_StellarTxOpRe\
+    quest\x10\xcb\x01\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessageType_StellarG\
+    etAddress\x10\xcf\x01\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_Stel\
+    larAddress\x10\xd0\x01\x1a\x04\x98\xb5\x18\x01\x12-\n\"MessageType_Stell\
+    arCreateAccountOp\x10\xd2\x01\x1a\x04\x90\xb5\x18\x01\x12'\n\x1cMessageT\
+    ype_StellarPaymentOp\x10\xd3\x01\x1a\x04\x90\xb5\x18\x01\x128\n-MessageT\
+    ype_StellarPathPaymentStrictReceiveOp\x10\xd4\x01\x1a\x04\x90\xb5\x18\
+    \x01\x12/\n$MessageType_StellarManageSellOfferOp\x10\xd5\x01\x1a\x04\x90\
+    \xb5\x18\x01\x126\n+MessageType_StellarCreatePassiveSellOfferOp\x10\xd6\
+    \x01\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_StellarSetOptionsOp\
+    \x10\xd7\x01\x1a\x04\x90\xb5\x18\x01\x12+\n\x20MessageType_StellarChange\
+    TrustOp\x10\xd8\x01\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_Stella\
+    rAllowTrustOp\x10\xd9\x01\x1a\x04\x90\xb5\x18\x01\x12,\n!MessageType_Ste\
+    llarAccountMergeOp\x10\xda\x01\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessage\
+    Type_StellarManageDataOp\x10\xdc\x01\x1a\x04\x90\xb5\x18\x01\x12,\n!Mess\
+    ageType_StellarBumpSequenceOp\x10\xdd\x01\x1a\x04\x90\xb5\x18\x01\x12.\n\
+    #MessageType_StellarManageBuyOfferOp\x10\xde\x01\x1a\x04\x90\xb5\x18\x01\
+    \x125\n*MessageType_StellarPathPaymentStrictSendOp\x10\xdf\x01\x1a\x04\
+    \x90\xb5\x18\x01\x125\n*MessageType_StellarClaimClaimableBalanceOp\x10\
+    \xe1\x01\x1a\x04\x90\xb5\x18\x01\x12&\n\x1bMessageType_StellarSignedTx\
+    \x10\xe6\x01\x1a\x04\x98\xb5\x18\x01\x122\n'MessageType_StellarInvokeHos\
+    tFunctionOp\x10\xeb\x01\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_St\
+    ellarTxExtRequest\x10\xee\x01\x1a\x04\x98\xb5\x18\x01\x12#\n\x18MessageT\
+    ype_StellarTxExt\x10\xef\x01\x1a\x04\x90\xb5\x18\x01\x126\n+MessageType_\
+    StellarSignSorobanAuthorization\x10\xf0\x01\x1a\x04\x90\xb5\x18\x01\x12;\
+    \n0MessageType_StellarSorobanAuthorizationSignature\x10\xf1\x01\x1a\x04\
+    \x98\xb5\x18\x01\x12*\n\x1fMessageType_CardanoGetPublicKey\x10\xb1\x02\
+    \x1a\x04\x90\xb5\x18\x01\x12'\n\x1cMessageType_CardanoPublicKey\x10\xb2\
+    \x02\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessageType_CardanoGetAddress\x10\
+    \xb3\x02\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_CardanoAddress\
+    \x10\xb4\x02\x1a\x04\x98\xb5\x18\x01\x12'\n\x1cMessageType_CardanoTxItem\
+    Ack\x10\xb9\x02\x1a\x04\x98\xb5\x18\x01\x127\n,MessageType_CardanoTxAuxi\
+    liaryDataSupplement\x10\xba\x02\x1a\x04\x98\xb5\x18\x01\x12.\n#MessageTy\
+    pe_CardanoTxWitnessRequest\x10\xbb\x02\x1a\x04\x90\xb5\x18\x01\x12/\n$Me\
+    ssageType_CardanoTxWitnessResponse\x10\xbc\x02\x1a\x04\x98\xb5\x18\x01\
+    \x12'\n\x1cMessageType_CardanoTxHostAck\x10\xbd\x02\x1a\x04\x90\xb5\x18\
+    \x01\x12(\n\x1dMessageType_CardanoTxBodyHash\x10\xbe\x02\x1a\x04\x98\xb5\
+    \x18\x01\x12,\n!MessageType_CardanoSignTxFinished\x10\xbf\x02\x1a\x04\
+    \x98\xb5\x18\x01\x12(\n\x1dMessageType_CardanoSignTxInit\x10\xc0\x02\x1a\
+    \x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_CardanoTxInput\x10\xc1\x02\
+    \x1a\x04\x90\xb5\x18\x01\x12&\n\x1bMessageType_CardanoTxOutput\x10\xc2\
+    \x02\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_CardanoAssetGroup\x10\
+    \xc3\x02\x1a\x04\x90\xb5\x18\x01\x12#\n\x18MessageType_CardanoToken\x10\
+    \xc4\x02\x1a\x04\x90\xb5\x18\x01\x12+\n\x20MessageType_CardanoTxCertific\
+    ate\x10\xc5\x02\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_CardanoTxW\
+    ithdrawal\x10\xc6\x02\x1a\x04\x90\xb5\x18\x01\x12-\n\"MessageType_Cardan\
+    oTxAuxiliaryData\x10\xc7\x02\x1a\x04\x90\xb5\x18\x01\x12'\n\x1cMessageTy\
+    pe_CardanoPoolOwner\x10\xc8\x02\x1a\x04\x90\xb5\x18\x01\x121\n&MessageTy\
+    pe_CardanoPoolRelayParameters\x10\xc9\x02\x1a\x04\x90\xb5\x18\x01\x121\n\
+    &MessageType_CardanoGetNativeScriptHash\x10\xca\x02\x1a\x04\x90\xb5\x18\
+    \x01\x12.\n#MessageType_CardanoNativeScriptHash\x10\xcb\x02\x1a\x04\x98\
+    \xb5\x18\x01\x12$\n\x19MessageType_CardanoTxMint\x10\xcc\x02\x1a\x04\x90\
+    \xb5\x18\x01\x12/\n$MessageType_CardanoTxCollateralInput\x10\xcd\x02\x1a\
+    \x04\x90\xb5\x18\x01\x12.\n#MessageType_CardanoTxRequiredSigner\x10\xce\
+    \x02\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_CardanoTxInlineDatumChun\
+    k\x10\xcf\x02\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_CardanoTxRefere\
+    nceScriptChunk\x10\xd0\x02\x1a\x04\x90\xb5\x18\x01\x12.\n#MessageType_Ca\
+    rdanoTxReferenceInput\x10\xd1\x02\x1a\x04\x90\xb5\x18\x01\x12-\n\"Messag\
+    eType_CardanoSignMessageInit\x10\xd2\x02\x1a\x04\x90\xb5\x18\x01\x120\n%\
+    MessageType_CardanoMessageDataRequest\x10\xd3\x02\x1a\x04\x98\xb5\x18\
+    \x01\x121\n&MessageType_CardanoMessageDataResponse\x10\xd4\x02\x1a\x04\
+    \x90\xb5\x18\x01\x12.\n#MessageType_CardanoMessageSignature\x10\xd5\x02\
+    \x1a\x04\x98\xb5\x18\x01\x12'\n\x1cMessageType_RippleGetAddress\x10\x90\
+    \x03\x1a\x04\x90\xb5\x18\x01\x12$\n\x19MessageType_RippleAddress\x10\x91\
+    \x03\x1a\x04\x98\xb5\x18\x01\x12#\n\x18MessageType_RippleSignTx\x10\x92\
+    \x03\x1a\x04\x90\xb5\x18\x01\x12%\n\x1aMessageType_RippleSignedTx\x10\
+    \x93\x03\x1a\x04\x98\xb5\x18\x01\x123\n(MessageType_MoneroTransactionIni\
+    tRequest\x10\xf5\x03\x1a\x04\x90\xb5\x18\x01\x12/\n$MessageType_MoneroTr\
+    ansactionInitAck\x10\xf6\x03\x1a\x04\x98\xb5\x18\x01\x127\n,MessageType_\
+    MoneroTransactionSetInputRequest\x10\xf7\x03\x1a\x04\x90\xb5\x18\x01\x12\
+    3\n(MessageType_MoneroTransactionSetInputAck\x10\xf8\x03\x1a\x04\x98\xb5\
+    \x18\x01\x128\n-MessageType_MoneroTransactionInputViniRequest\x10\xfb\
+    \x03\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_MoneroTransactionInputVi\
+    niAck\x10\xfc\x03\x1a\x04\x98\xb5\x18\x01\x12;\n0MessageType_MoneroTrans\
+    actionAllInputsSetRequest\x10\xfd\x03\x1a\x04\x90\xb5\x18\x01\x127\n,Mes\
+    sageType_MoneroTransactionAllInputsSetAck\x10\xfe\x03\x1a\x04\x98\xb5\
+    \x18\x01\x128\n-MessageType_MoneroTransactionSetOutputRequest\x10\xff\
+    \x03\x1a\x04\x90\xb5\x18\x01\x124\n)MessageType_MoneroTransactionSetOutp\
+    utAck\x10\x80\x04\x1a\x04\x98\xb5\x18\x01\x128\n-MessageType_MoneroTrans\
+    actionAllOutSetRequest\x10\x81\x04\x1a\x04\x90\xb5\x18\x01\x124\n)Messag\
+    eType_MoneroTransactionAllOutSetAck\x10\x82\x04\x1a\x04\x98\xb5\x18\x01\
+    \x128\n-MessageType_MoneroTransactionSignInputRequest\x10\x83\x04\x1a\
+    \x04\x90\xb5\x18\x01\x124\n)MessageType_MoneroTransactionSignInputAck\
+    \x10\x84\x04\x1a\x04\x98\xb5\x18\x01\x124\n)MessageType_MoneroTransactio\
+    nFinalRequest\x10\x85\x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_Mon\
+    eroTransactionFinalAck\x10\x86\x04\x1a\x04\x98\xb5\x18\x01\x126\n+Messag\
+    eType_MoneroKeyImageExportInitRequest\x10\x92\x04\x1a\x04\x90\xb5\x18\
+    \x01\x122\n'MessageType_MoneroKeyImageExportInitAck\x10\x93\x04\x1a\x04\
+    \x98\xb5\x18\x01\x124\n)MessageType_MoneroKeyImageSyncStepRequest\x10\
+    \x94\x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_MoneroKeyImageSyncSt\
+    epAck\x10\x95\x04\x1a\x04\x98\xb5\x18\x01\x125\n*MessageType_MoneroKeyIm\
+    ageSyncFinalRequest\x10\x96\x04\x1a\x04\x90\xb5\x18\x01\x121\n&MessageTy\
+    pe_MoneroKeyImageSyncFinalAck\x10\x97\x04\x1a\x04\x98\xb5\x18\x01\x12'\n\
+    \x1cMessageType_MoneroGetAddress\x10\x9c\x04\x1a\x04\x90\xb5\x18\x01\x12\
+    $\n\x19MessageType_MoneroAddress\x10\x9d\x04\x1a\x04\x98\xb5\x18\x01\x12\
+    (\n\x1dMessageType_MoneroGetWatchKey\x10\x9e\x04\x1a\x04\x90\xb5\x18\x01\
+    \x12%\n\x1aMessageType_MoneroWatchKey\x10\x9f\x04\x1a\x04\x98\xb5\x18\
+    \x01\x12-\n\"MessageType_DebugMoneroDiagRequest\x10\xa2\x04\x1a\x04\x90\
+    \xb5\x18\x01\x12)\n\x1eMessageType_DebugMoneroDiagAck\x10\xa3\x04\x1a\
+    \x04\x98\xb5\x18\x01\x12,\n!MessageType_MoneroGetTxKeyRequest\x10\xa6\
+    \x04\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_MoneroGetTxKeyAck\x10\
+    \xa7\x04\x1a\x04\x98\xb5\x18\x01\x124\n)MessageType_MoneroLiveRefreshSta\
+    rtRequest\x10\xa8\x04\x1a\x04\x90\xb5\x18\x01\x120\n%MessageType_MoneroL\
+    iveRefreshStartAck\x10\xa9\x04\x1a\x04\x98\xb5\x18\x01\x123\n(MessageTyp\
+    e_MoneroLiveRefreshStepRequest\x10\xaa\x04\x1a\x04\x90\xb5\x18\x01\x12/\
+    \n$MessageType_MoneroLiveRefreshStepAck\x10\xab\x04\x1a\x04\x98\xb5\x18\
+    \x01\x124\n)MessageType_MoneroLiveRefreshFinalRequest\x10\xac\x04\x1a\
+    \x04\x90\xb5\x18\x01\x120\n%MessageType_MoneroLiveRefreshFinalAck\x10\
+    \xad\x04\x1a\x04\x98\xb5\x18\x01\x126\n+MessageType_WebAuthnListResident\
+    Credentials\x10\xa0\x06\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessageType_We\
+    bAuthnCredentials\x10\xa1\x06\x1a\x04\x98\xb5\x18\x01\x124\n)MessageType\
+    _WebAuthnAddResidentCredential\x10\xa2\x06\x1a\x04\x90\xb5\x18\x01\x127\
+    \n,MessageType_WebAuthnRemoveResidentCredential\x10\xa3\x06\x1a\x04\x90\
+    \xb5\x18\x01\x12-\n\"MessageType_WebAuthnCredentialsAck\x10\xa4\x06\x1a\
+    \x04\x90\xb5\x18\x01\x12)\n\x1eMessageType_SolanaGetPublicKey\x10\x84\
+    \x07\x1a\x04\x90\xb5\x18\x01\x12&\n\x1bMessageType_SolanaPublicKey\x10\
+    \x85\x07\x1a\x04\x98\xb5\x18\x01\x12'\n\x1cMessageType_SolanaGetAddress\
+    \x10\x86\x07\x1a\x04\x90\xb5\x18\x01\x12$\n\x19MessageType_SolanaAddress\
+    \x10\x87\x07\x1a\x04\x98\xb5\x18\x01\x12#\n\x18MessageType_SolanaSignTx\
+    \x10\x88\x07\x1a\x04\x90\xb5\x18\x01\x12(\n\x1dMessageType_SolanaTxSigna\
+    ture\x10\x89\x07\x1a\x04\x98\xb5\x18\x01\x12(\n\x1dMessageType_SolanaSig\
+    nMessage\x10\x8a\x07\x1a\x04\x90\xb5\x18\x01\x12-\n\"MessageType_SolanaM\
+    essageSignature\x10\x8b\x07\x1a\x04\x98\xb5\x18\x01\x12*\n\x1fMessageTyp\
+    e_SolanaVerifyMessage\x10\x8c\x07\x1a\x04\x90\xb5\x18\x01\x12.\n\x1fMess\
+    ageType_ThpCreateNewSession\x10\xe8\x07\x1a\x08\x80\xa6\x1d\x01\x90\xb5\
+    \x18\x01\x12/\n\x20MessageType_ThpCredentialRequest\x10\xf8\x07\x1a\x08\
+    \x80\xa6\x1d\x01\x90\xb5\x18\x01\x120\n!MessageType_ThpCredentialRespons\
+    e\x10\xf9\x07\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12%\n\x1aMessageT\
+    ype_NostrGetPubkey\x10\xd1\x0f\x1a\x04\x90\xb5\x18\x01\x12\"\n\x17Messag\
+    eType_NostrPubkey\x10\xd2\x0f\x1a\x04\x98\xb5\x18\x01\x12%\n\x1aMessageT\
+    ype_NostrSignEvent\x10\xd3\x0f\x1a\x04\x90\xb5\x18\x01\x12*\n\x1fMessage\
+    Type_NostrEventSignature\x10\xd4\x0f\x1a\x04\x98\xb5\x18\x01\x12'\n\x18M\
+    essageType_EvoluGetNode\x10\xb4\x10\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\
+    \x01\x12$\n\x15MessageType_EvoluNode\x10\xb5\x10\x1a\x08\x80\xa6\x1d\x01\
+    \x98\xb5\x18\x01\x127\n(MessageType_EvoluSignRegistrationRequest\x10\xb6\
+    \x10\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\x01\x123\n$MessageType_EvoluReg\
+    istrationRequest\x10\xb7\x10\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12\
+    7\n(MessageType_EvoluGetDelegatedIdentityKey\x10\xb8\x10\x1a\x08\x80\xa6\
+    \x1d\x01\x90\xb5\x18\x01\x124\n%MessageType_EvoluDelegatedIdentityKey\
+    \x10\xb9\x10\x1a\x08\x80\xa6\x1d\x01\x98\xb5\x18\x01\x12/\n\x20MessageTy\
+    pe_EvoluIndexManagement\x10\xba\x10\x1a\x08\x80\xa6\x1d\x01\x90\xb5\x18\
     \x01\x127\n(MessageType_EvoluIndexManagementResponse\x10\xbb\x10\x1a\x08\
     \x80\xa6\x1d\x01\x98\xb5\x18\x01\x12%\n\x1aMessageType_TronGetAddress\
     \x10\x98\x11\x1a\x04\x90\xb5\x18\x01\x12\"\n\x17MessageType_TronAddress\

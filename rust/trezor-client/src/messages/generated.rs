@@ -136,6 +136,8 @@ trezor_message_impl! {
     GetOwnershipProof => MessageType_GetOwnershipProof,
     OwnershipProof => MessageType_OwnershipProof,
     AuthorizeCoinJoin => MessageType_AuthorizeCoinJoin,
+    BchVerifyToken => MessageType_BchVerifyToken,
+    BchVerifiedToken => MessageType_BchVerifiedToken,
 }
 
 #[cfg(feature = "cardano")]

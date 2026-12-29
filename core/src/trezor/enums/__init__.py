@@ -252,6 +252,7 @@ if TYPE_CHECKING:
         BchCashTokens = 101
         BchSighashUtxos = 102
         BchP2sh32 = 103
+        BchTokenMetadata = 104
 
     class SdProtectOperationType(IntEnum):
         DISABLE = 0
@@ -559,6 +560,8 @@ if TYPE_CHECKING:
         GetOwnershipProof = 49
         OwnershipProof = 50
         AuthorizeCoinJoin = 51
+        BchVerifyToken = 2300
+        BchVerifiedToken = 2301
         CipherKeyValue = 23
         CipheredKeyValue = 48
         SignIdentity = 53
